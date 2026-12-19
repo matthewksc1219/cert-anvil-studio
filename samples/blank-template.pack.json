@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.1",
+  "id": "blank-template",
+  "name": "空白通用範本（自己填）",
+  "certification": {
+    "name": "（填證書名稱）",
+    "vendor": "（供應商）",
+    "level": "（級別）",
+    "officialSyllabusUrl": "",
+    "examLanguage": "English",
+    "passingScore": "",
+    "durationMinutes": 90
+  },
+  "prerequisites": [],
+  "pathway": {
+    "stage": "custom",
+    "order": 1,
+    "next": []
+  },
+  "estimatedHours": 40,
+  "tags": [
+    "custom"
+  ],
+  "resources": [],
+  "modules": [
+    {
+      "id": "module-1",
+      "title": "模塊一（改名）",
+      "weight": 100,
+      "estimatedMinutes": 240,
+      "theory": [
+        "喺進階模式編輯器加理論要點，或匯出 JSON 直接改。"
+      ],
+      "videos": [],
+      "lab": [
+        "寫低一個練習任務。"
+      ],
+      "caseStudy": "寫一個本地案例幫記憶。",
+      "terms": [],
+      "questions": [
+        {
+          "id": "blank-q1",
+          "q": "（自創練習題範例）呢條係範例題，正確答案係第一個選項。",
+          "options": [
+            "正確選項",
+            "錯誤選項一",
+            "錯誤選項二",
+            "錯誤選項三"
+          ],
+          "answer": 0,
+          "explain": "匯出範本包改題目，或用編輯器新增。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "範例翻卡正面",
+          "back": "範例翻卡背面"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "（填理論要點）"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Example Term",
+              "zh": "範例術語",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "（填理論要點）"
+          ],
+          "searchKeywords": [
+            "（搜尋關鍵字）"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "（Lab 步驟）"
+          ],
+          "commands": [
+            {
+              "cmd": "（指令）",
+              "note": "（備註）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "管理需求",
+              "keywords": "keywords",
+              "answer": "正確功能"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": 90,
+    "questionCount": 50,
+    "questionTypes": [
+      "single",
+      "multi"
+    ],
+    "passingScore": "（填官方合格分數，唔肯定就寫未核實）",
+    "languages": [
+      "English"
+    ],
+    "delivery": "（考場／線上監考，以官方為準）",
+    "retakePolicy": "（以官方政策為準）",
+    "blueprint": [
+      {
+        "domain": "範疇一",
+        "weight": 100
+      }
+    ],
+    "officialLinks": [],
+    "lastVerified": "",
+    "status": "範本骨架"
+  },
+  "toolbox": {
+    "mindset": [
+      "（填心法）"
+    ],
+    "quickTables": [
+      {
+        "title": "速算表範例",
+        "rows": [
+          [
+            "項目",
+            "數值"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "常見情況",
+        "action": "反射動作"
+      }
+    ],
+    "resources": []
+  },
+  "mockExams": [
+    {
+      "id": "blank-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "blank-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "blank-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}

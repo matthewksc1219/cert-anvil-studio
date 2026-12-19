@@ -1,0 +1,717 @@
+{
+  "schemaVersion": "1.1",
+  "id": "itil4-demo",
+  "name": "ITIL 4 Foundation 示範包（官方格式待核實）",
+  "certification": {
+    "name": "ITIL 4 Foundation",
+    "vendor": "PeopleCert",
+    "level": "",
+    "officialSyllabusUrl": "",
+    "examLanguage": "未核實",
+    "passingScore": "未核實",
+    "durationMinutes": null
+  },
+  "prerequisites": [],
+  "pathway": {
+    "stage": "management-foundation",
+    "order": 2,
+    "next": []
+  },
+  "estimatedHours": 40,
+  "tags": [
+    "itil",
+    "service-management"
+  ],
+  "resources": [],
+  "examFormat": {
+    "durationMinutes": null,
+    "durationNote": "官方格式數字未核實（2026-12-19 官方頁擷取未成功）；examFormat 留空用預設比例，唔填估計數字，待每週排程核實後補。",
+    "questionCount": null,
+    "questionCountNote": "官方格式數字未核實（2026-12-19 官方頁擷取未成功）；examFormat 留空用預設比例，唔填估計數字，待每週排程核實後補。",
+    "questionTypes": [
+      "single",
+      "multi"
+    ],
+    "passingScore": "未核實（以官方為準）",
+    "languages": [
+      "未核實"
+    ],
+    "delivery": "未核實",
+    "retakePolicy": "以官方政策為準（未核實）",
+    "blueprint": [],
+    "blueprintNote": "官方範疇權重未核實；模塊權重只係練習分配，唔係官方權重。",
+    "officialLinks": [],
+    "lastVerified": "",
+    "status": "官方格式未核實（待每週排程核實）"
+  },
+  "toolbox": {
+    "mindset": [
+      "事件恢復、問題根源，唔好撈亂。",
+      "七指導原則背熟。"
+    ],
+    "quickTables": [
+      {
+        "title": "誠實紅線",
+        "rows": [
+          [
+            "官方時長/題數/合格分",
+            "未核實，唔估"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "見到坊間數字",
+        "action": "唔採用，等官方核實"
+      }
+    ],
+    "resources": []
+  },
+  "modules": [
+    {
+      "id": "itil-concepts",
+      "title": "服務管理概念 (Key Concepts)",
+      "weight": 25,
+      "blueprintDomain": "服務管理概念 (Key Concepts)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "服務係為客戶創造價值嘅手段，唔使客戶承擔特定成本風險。",
+        "價值由供應者同消費者共同創造。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "服務",
+          "en": "Service",
+          "note": ""
+        },
+        {
+          "zh": "價值",
+          "en": "Value",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "itil-q1",
+          "q": "（自創練習題）ITIL 服務定義核心係？",
+          "options": [
+            "為客戶創造價值",
+            "賣硬件",
+            "寫程式",
+            "修電腦"
+          ],
+          "answer": 0,
+          "explain": "價值共創。",
+          "errorType": "concept"
+        },
+        {
+          "id": "itil-q2",
+          "q": "（自創練習題）價值係點產生？",
+          "options": [
+            "供應者同消費者共同創造",
+            "供應者單方面",
+            "靠降價",
+            "靠加人手"
+          ],
+          "answer": 0,
+          "explain": "共同創造。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "服務定義？",
+          "back": "創造價值嘅手段"
+        },
+        {
+          "front": "價值共創？",
+          "back": "供應+消費雙方"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "服務係為客戶創造價值嘅手段，唔使客戶承擔特定成本風險。",
+            "價值由供應者同消費者共同創造。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Service",
+              "zh": "服務",
+              "example": ""
+            },
+            {
+              "en": "Value",
+              "zh": "價值",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "服務係為客戶創造價值嘅手段，唔使客戶承擔特定成本風險。",
+            "價值由供應者同消費者共同創造。"
+          ],
+          "searchKeywords": [
+            "ITIL 4 key concepts"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "客戶要成果唔要過程",
+              "keywords": "outcome / value",
+              "answer": "聚焦成果"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "itil-principles",
+      "title": "指導原則 (Guiding Principles)",
+      "weight": 25,
+      "blueprintDomain": "指導原則 (Guiding Principles)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "聚焦價值、從現狀開始、迭代反饋、協作可見、整體思考、簡單實用、優化自動化。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "指導原則",
+          "en": "Guiding Principle",
+          "note": ""
+        },
+        {
+          "zh": "迭代",
+          "en": "Iterate",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "itil-q3",
+          "q": "（自創練習題）邊項係 ITIL 指導原則？",
+          "options": [
+            "聚焦價值",
+            "一次做晒唔改",
+            "隱藏進度",
+            "越複雜越好"
+          ],
+          "answer": 0,
+          "explain": "聚焦價值。",
+          "errorType": "concept"
+        },
+        {
+          "id": "itil-q4",
+          "q": "（自創練習題）「從現狀開始」意思係？",
+          "options": [
+            "先評估現有服務再改進",
+            "全部推倒重來",
+            "唔做評估",
+            "只買新工具"
+          ],
+          "answer": 0,
+          "explain": "唔好浪費現有資產。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "七原則首項？",
+          "back": "聚焦價值"
+        },
+        {
+          "front": "迭代好處？",
+          "back": "細步反饋減風險"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "聚焦價值、從現狀開始、迭代反饋、協作可見、整體思考、簡單實用、優化自動化。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Guiding Principle",
+              "zh": "指導原則",
+              "example": ""
+            },
+            {
+              "en": "Iterate",
+              "zh": "迭代",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "聚焦價值、從現狀開始、迭代反饋、協作可見、整體思考、簡單實用、優化自動化。"
+          ],
+          "searchKeywords": [
+            "ITIL guiding principles"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "唔好推倒重來",
+              "keywords": "start where you are",
+              "answer": "從現狀開始"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "itil-practices",
+      "title": "管理實踐 (Management Practices)",
+      "weight": 25,
+      "blueprintDomain": "管理實踐 (Management Practices)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "事件管理盡快恢復服務；問題管理搵根本原因。",
+        "變更啟用評估風險；服務台係單一聯絡點。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "事件",
+          "en": "Incident",
+          "note": ""
+        },
+        {
+          "zh": "問題",
+          "en": "Problem",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "itil-q5",
+          "q": "（自創練習題）事件管理主要目標係？",
+          "options": [
+            "盡快恢復服務",
+            "搵根本原因",
+            "買新系統",
+            "寫報告"
+          ],
+          "answer": 0,
+          "explain": "恢復優先。",
+          "errorType": "concept"
+        },
+        {
+          "id": "itil-q6",
+          "q": "（自創練習題）邊啲屬實踐？（揀兩個）",
+          "options": [
+            "事件管理",
+            "服務台",
+            "裝修",
+            "招聘廣告"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "兩者都係實踐。",
+          "errorType": "concept",
+          "type": "multi"
+        }
+      ],
+      "cards": [
+        {
+          "front": "事件 vs 問題？",
+          "back": "事件恢復；問題搵根源"
+        },
+        {
+          "front": "服務台？",
+          "back": "單一聯絡點"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "事件管理盡快恢復服務；問題管理搵根本原因。",
+            "變更啟用評估風險；服務台係單一聯絡點。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Incident",
+              "zh": "事件",
+              "example": ""
+            },
+            {
+              "en": "Problem",
+              "zh": "問題",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "事件管理盡快恢復服務；問題管理搵根本原因。",
+            "變更啟用評估風險；服務台係單一聯絡點。"
+          ],
+          "searchKeywords": [
+            "ITIL practices"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "系統死機",
+              "keywords": "incident management",
+              "answer": "先恢復服務"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "itil-svs",
+      "title": "服務價值系統 (Service Value System)",
+      "weight": 25,
+      "blueprintDomain": "服務價值系統 (Service Value System)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "SVS 將機會/需求經價值鏈轉成價值。",
+        "持續改進貫穿全部活動。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "價值鏈",
+          "en": "Value Chain",
+          "note": ""
+        },
+        {
+          "zh": "持續改進",
+          "en": "Continual Improvement",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "itil-q7",
+          "q": "（自創練習題）SVS 輸入同輸出分別係？",
+          "options": [
+            "機會/需求 → 價值",
+            "硬件 → 軟件",
+            "電郵 → 報告",
+            "預算 → 人手"
+          ],
+          "answer": 0,
+          "explain": "需求轉價值。",
+          "errorType": "concept"
+        },
+        {
+          "id": "itil-q8",
+          "q": "（自創練習題）Yes/No：持續改進只係項目完結先做。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "持續改進係恆常活動。",
+          "errorType": "concept",
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "SVS 目的？",
+          "back": "需求轉價值"
+        },
+        {
+          "front": "持續改進？",
+          "back": "恆常唔係一次性"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "SVS 將機會/需求經價值鏈轉成價值。",
+            "持續改進貫穿全部活動。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Value Chain",
+              "zh": "價值鏈",
+              "example": ""
+            },
+            {
+              "en": "Continual Improvement",
+              "zh": "持續改進",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "SVS 將機會/需求經價值鏈轉成價值。",
+            "持續改進貫穿全部活動。"
+          ],
+          "searchKeywords": [
+            "ITIL SVS"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "不斷變好",
+              "keywords": "continual improvement",
+              "answer": "持續改進"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "itil4-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 8,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "itil4-demo-mock-2",
+      "title": "模擬考卷二（不可返回練習）",
+      "count": 8,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "itil4-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}

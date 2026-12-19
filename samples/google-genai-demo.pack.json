@@ -1,0 +1,784 @@
+{
+  "schemaVersion": "1.1",
+  "id": "google-genai-demo",
+  "name": "Google Generative AI Leader 示範包",
+  "certification": {
+    "name": "Google Cloud Generative AI Leader",
+    "vendor": "Google Cloud",
+    "level": "Leader",
+    "officialSyllabusUrl": "https://cloud.google.com/learn/certification/generative-ai-leader",
+    "examLanguage": "English 等（無中文）",
+    "passingScore": "官方未公佈",
+    "durationMinutes": 90
+  },
+  "prerequisites": [
+    "無先決條件（官方）"
+  ],
+  "pathway": {
+    "stage": "ai-foundation",
+    "order": 1,
+    "next": []
+  },
+  "estimatedHours": 30,
+  "tags": [
+    "google",
+    "ai",
+    "leader"
+  ],
+  "resources": [
+    {
+      "title": "Generative AI Leader 官方頁",
+      "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
+    },
+    {
+      "title": "官方 Exam Guide PDF",
+      "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+    },
+    {
+      "title": "官方範例題",
+      "url": "https://forms.gle/soztS7Q74AXBncATA"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": 90,
+    "questionCount": 55,
+    "questionCountNote": "官方 50–60 題（取中位供練習）",
+    "questionTypes": [
+      "single"
+    ],
+    "passingScore": "官方未公佈（未核實，唔好用坊間數字）",
+    "languages": [
+      "English",
+      "Japanese",
+      "Spanish",
+      "Portuguese（無中文）"
+    ],
+    "delivery": "線上監考 或 Pearson VUE 考場",
+    "retakePolicy": "以 Google 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Fundamentals of gen AI",
+        "weight": 30
+      },
+      {
+        "domain": "Google Cloud's gen AI offerings",
+        "weight": 35
+      },
+      {
+        "domain": "Techniques to improve gen AI model output",
+        "weight": 20
+      },
+      {
+        "domain": "Business strategies for a successful gen AI solution",
+        "weight": 15
+      }
+    ],
+    "officialLinks": [
+      {
+        "title": "Generative AI Leader 官方頁",
+        "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
+      },
+      {
+        "title": "官方 Exam Guide PDF",
+        "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+      },
+      {
+        "title": "官方範例題",
+        "url": "https://forms.gle/soztS7Q74AXBncATA"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "status": "現行（考試版本 2025-05-14 推出）"
+  },
+  "toolbox": {
+    "mindset": [
+      "英文考試無中文：術語認樣係關鍵，每日讀 10 個英文術語。",
+      "50–60 題 90 分鐘，唔好喺一題停太耐。"
+    ],
+    "quickTables": [
+      {
+        "title": "考試紅線",
+        "rows": [
+          [
+            "時長",
+            "90 分鐘"
+          ],
+          [
+            "題數",
+            "50–60"
+          ],
+          [
+            "合格",
+            "官方未公佈"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "答案跟文件",
+        "action": "Grounding/RAG"
+      },
+      {
+        "situation": "揀用例",
+        "action": "價值/可行/風險"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Generative AI Leader 官方頁",
+        "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
+      },
+      {
+        "title": "官方 Exam Guide PDF",
+        "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+      },
+      {
+        "title": "官方範例題",
+        "url": "https://forms.gle/soztS7Q74AXBncATA"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "genai-fund",
+      "title": "生成式 AI 基礎 (Fundamentals of Gen AI)",
+      "weight": 30,
+      "blueprintDomain": "Fundamentals of gen AI",
+      "estimatedMinutes": 360,
+      "theory": [
+        "LLM 以機率生成文字；幻覺係固有風險，要接地 (grounding)。",
+        "多模態模型可處理文字、影像、音訊。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "幻覺",
+          "en": "Hallucination",
+          "note": ""
+        },
+        {
+          "zh": "多模態",
+          "en": "Multimodal",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ggl-q1",
+          "q": "（自創練習題）模型自信地講錯事實，稱為？",
+          "options": [
+            "幻覺",
+            "過擬合",
+            "分群",
+            "標籤"
+          ],
+          "answer": 0,
+          "explain": "生成唔存在內容即幻覺。",
+          "errorType": "term"
+        },
+        {
+          "id": "ggl-x",
+          "q": "（自創練習題）多模態模型意思係？",
+          "options": [
+            "可處理文字影像音訊等",
+            "只處理文字",
+            "只處理數字",
+            "唔使數據"
+          ],
+          "answer": 0,
+          "explain": "多種輸入類型。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "幻覺點減？",
+          "back": "Grounding/RAG+核對"
+        },
+        {
+          "front": "生成式 AI 基礎 (Fundamentals of Gen AI)重點？",
+          "back": "LLM 以機率生成文字；幻覺係固有風險，要接地 (grounding)。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "LLM 以機率生成文字；幻覺係固有風險，要接地 (grounding)。",
+            "多模態模型可處理文字、影像、音訊。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Hallucination",
+              "zh": "幻覺",
+              "example": ""
+            },
+            {
+              "en": "Multimodal",
+              "zh": "多模態",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "LLM 以機率生成文字；幻覺係固有風險，要接地 (grounding)。",
+            "多模態模型可處理文字、影像、音訊。"
+          ],
+          "searchKeywords": [
+            "Generative AI Leader fundamentals"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "唔好作大",
+              "keywords": "grounding",
+              "answer": "接地檢索"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "gcp-offerings",
+      "title": "Google Cloud 生成式 AI 產品 (Offerings)",
+      "weight": 35,
+      "blueprintDomain": "Google Cloud's gen AI offerings",
+      "estimatedMinutes": 360,
+      "theory": [
+        "Vertex AI 係建置/部署 ML 同生成式 AI 嘅平台。",
+        "Gemini 係 Google 多模態模型家族。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "AI 平台",
+          "en": "Vertex AI",
+          "note": ""
+        },
+        {
+          "zh": "多模態模型",
+          "en": "Gemini",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ggl-q2",
+          "q": "（自創練習題）想喺 Google Cloud 統一建置同部署 AI 模型，用邊個平台？",
+          "options": [
+            "Vertex AI",
+            "試算表",
+            "電郵服務",
+            "域名註冊"
+          ],
+          "answer": 0,
+          "explain": "Vertex AI 係 ML 平台。",
+          "errorType": "term"
+        },
+        {
+          "id": "ggl-y",
+          "q": "（自創練習題）評估生成輸出應該？",
+          "options": [
+            "人手抽查加指標",
+            "只靠感覺",
+            "唔評估",
+            "只睇長度"
+          ],
+          "answer": 0,
+          "explain": "抽查+指標。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "Vertex AI 用途？",
+          "back": "建置/部署/管理模型"
+        },
+        {
+          "front": "Google Cloud 生成式 AI 產品 (Offerings)重點？",
+          "back": "Vertex AI 係建置/部署 ML 同生成式 AI 嘅平台。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "Vertex AI 係建置/部署 ML 同生成式 AI 嘅平台。",
+            "Gemini 係 Google 多模態模型家族。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Vertex AI",
+              "zh": "AI 平台",
+              "example": ""
+            },
+            {
+              "en": "Gemini",
+              "zh": "多模態模型",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "Vertex AI 係建置/部署 ML 同生成式 AI 嘅平台。",
+            "Gemini 係 Google 多模態模型家族。"
+          ],
+          "searchKeywords": [
+            "Vertex AI offerings"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "統一管理模型",
+              "keywords": "Vertex AI",
+              "answer": "AI 平台"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "improve-output",
+      "title": "改善模型輸出 (Improve Output)",
+      "weight": 20,
+      "blueprintDomain": "Techniques to improve gen AI model output",
+      "estimatedMinutes": 360,
+      "theory": [
+        "提示工程、接地、RAG、微調係改善輸出四招。",
+        "評估輸出要有人手抽查同指標，唔好只靠感覺。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "提示工程",
+          "en": "Prompt Engineering",
+          "note": ""
+        },
+        {
+          "zh": "接地",
+          "en": "Grounding",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ggl-q3",
+          "q": "（自創練習題）邊種技巧令答案跟公司文件？",
+          "options": [
+            "RAG/接地",
+            "加大隨機性",
+            "刪上下文",
+            "縮短問題"
+          ],
+          "answer": 0,
+          "explain": "接地以文件為據。",
+          "errorType": "concept"
+        },
+        {
+          "id": "ggl-z",
+          "q": "（自創練習題）試點成功後下一步係？",
+          "options": [
+            "分階段擴展並監控",
+            "即刻全公司無監控推行",
+            "停用培訓",
+            "刪評估"
+          ],
+          "answer": 0,
+          "explain": "分階段擴展。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "改善輸出四招？",
+          "back": "提示/接地/RAG/微調"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "提示工程、接地、RAG、微調係改善輸出四招。",
+            "評估輸出要有人手抽查同指標，唔好只靠感覺。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Prompt Engineering",
+              "zh": "提示工程",
+              "example": ""
+            },
+            {
+              "en": "Grounding",
+              "zh": "接地",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "提示工程、接地、RAG、微調係改善輸出四招。",
+            "評估輸出要有人手抽查同指標，唔好只靠感覺。"
+          ],
+          "searchKeywords": [
+            "improve gen AI output"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "答案要跟文件",
+              "keywords": "grounding / RAG",
+              "answer": "接地"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "business",
+      "title": "生成式 AI 商業策略 (Business Strategies)",
+      "weight": 15,
+      "blueprintDomain": "Business strategies for a successful gen AI solution",
+      "estimatedMinutes": 360,
+      "theory": [
+        "揀用例先睇價值、可行性、風險；細步試點再擴展。",
+        "變革管理：培訓同流程再設計同技術一樣重要。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "用例",
+          "en": "Use Case",
+          "note": ""
+        },
+        {
+          "zh": "試點",
+          "en": "Pilot",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ggl-q4",
+          "q": "（自創練習題）推行生成式 AI 第一步最合適係？",
+          "options": [
+            "揀高價值低風險用例做試點",
+            "全公司即刻換晒流程",
+            "唔做培訓",
+            "唔量度成效"
+          ],
+          "answer": 0,
+          "explain": "試點驗證價值同風險。",
+          "errorType": "concept"
+        },
+        {
+          "id": "business-extra1",
+          "q": "（自創練習題）關於「生成式 AI 商業策略 (Business Strategies)」，邊句最正確？",
+          "options": [
+            "揀用例先睇價值、可行性、風險；細步試點再擴展。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：揀用例先睇價值、可行性、風險；細步試點再擴展。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "用例選擇？",
+          "back": "價值×可行×風險"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "揀用例先睇價值、可行性、風險；細步試點再擴展。",
+            "變革管理：培訓同流程再設計同技術一樣重要。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Use Case",
+              "zh": "用例",
+              "example": ""
+            },
+            {
+              "en": "Pilot",
+              "zh": "試點",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "揀用例先睇價值、可行性、風險；細步試點再擴展。",
+            "變革管理：培訓同流程再設計同技術一樣重要。"
+          ],
+          "searchKeywords": [
+            "gen AI business strategy"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "先試後推",
+              "keywords": "pilot / phased rollout",
+              "answer": "試點擴展"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "google-genai-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "google-genai-demo-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "google-genai-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}

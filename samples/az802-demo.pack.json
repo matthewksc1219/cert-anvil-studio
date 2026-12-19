@@ -1,0 +1,2420 @@
+{
+  "schemaVersion": "1.1",
+  "id": "az802-demo",
+  "name": "Microsoft AZ-802 溫習資源示範包（Academy Format）",
+  "certification": {
+    "name": "Exam AZ-802: Administering Windows Server (Windows Server Hybrid Administrator Associate)",
+    "vendor": "Microsoft",
+    "level": "Associate",
+    "officialSyllabusUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+    "examLanguage": "以官方 Schedule Exam 頁為準（未核實完整清單）",
+    "passingScore": "700 / 1000",
+    "durationMinutes": null
+  },
+  "prerequisites": [
+    "Windows Server 基本操作",
+    "CCNA 網絡基礎（DNS/DHCP/IP 概念承接）"
+  ],
+  "pathway": {
+    "stage": "microsoft-server",
+    "order": 2,
+    "next": [
+      "azure-administrator",
+      "hybrid-cloud"
+    ]
+  },
+  "estimatedHours": 90,
+  "tags": [
+    "microsoft",
+    "windows-server",
+    "hybrid-cloud"
+  ],
+  "resources": [
+    {
+      "title": "AZ-802 官方考試頁",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-802/"
+    },
+    {
+      "title": "AZ-802 官方 Study Guide",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802"
+    },
+    {
+      "title": "Microsoft 官方免費 Practice Assessment 清單",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+    },
+    {
+      "title": "Windows Server 免費學習瀏覽",
+      "url": "https://learn.microsoft.com/en-us/training/browse/?products=windows-server"
+    }
+  ],
+  "modules": [
+    {
+      "id": "adds",
+      "title": "部署與管理 AD DS (Deploy and manage AD DS)",
+      "weight": 22,
+      "blueprintDomain": "Deploy and manage AD DS",
+      "estimatedMinutes": 540,
+      "theory": [
+        "OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先。",
+        "FSMO 五個角色：Schema、Domain Naming、PDC Emulator、RID、Infrastructure。",
+        "群組範圍：Domain Local／Global／Universal 嘅成員同權限範圍分別。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "群組原則物件",
+          "en": "GPO",
+          "note": ""
+        },
+        {
+          "zh": "彈性單一主機操作",
+          "en": "FSMO",
+          "note": ""
+        },
+        {
+          "zh": "組織單位",
+          "en": "OU",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q1",
+          "q": "（自創練習題）管理員要將一條 GPO 只套用到財務部電腦，最合適做法係？",
+          "options": [
+            "將財務部電腦放入專屬 OU 並連結 GPO",
+            "將 GPO 連結到成個網域",
+            "逐部電腦改本機原則",
+            "改 DNS 記錄"
+          ],
+          "answer": 0,
+          "explain": "OU 係 GPO 套用範圍嘅管理單位。",
+          "errorType": "concept",
+          "hint": "題眼：only / scope",
+          "explanationLayers": {
+            "answer": "連結 GPO 到財務部 OU",
+            "why": "OU 決定 GPO 套用邊啲物件，範圍最精準。",
+            "whyNot": "連網域會影響全部；本機原則唔可集中管理；DNS 同原則無關。",
+            "keyword": "only、scope、delegate",
+            "memory": "OU = 分部門派規則嘅信箱。"
+          }
+        },
+        {
+          "id": "adds-extra1",
+          "q": "（自創練習題）關於「部署與管理 AD DS (Deploy and manage AD DS)」，邊句最正確？",
+          "options": [
+            "OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先？",
+          "back": "OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先。",
+            "FSMO 五個角色：Schema、Domain Naming、PDC Emulator、RID、Infrastructure。",
+            "群組範圍：Domain Local／Global／Universal 嘅成員同權限範圍分別。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "部署與管理 AD DS (Deploy and manage AD DS)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "GPO",
+              "zh": "群組原則物件",
+              "example": ""
+            },
+            {
+              "en": "FSMO",
+              "zh": "彈性單一主機操作",
+              "example": ""
+            },
+            {
+              "en": "OU",
+              "zh": "組織單位",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先。",
+            "FSMO 五個角色：Schema、Domain Naming、PDC Emulator、RID、Infrastructure。",
+            "群組範圍：Domain Local／Global／Universal 嘅成員同權限範圍分別。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Deploy and manage AD DS",
+            "Microsoft Learn Deploy and manage AD DS"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "hybrid-identity",
+      "title": "混合身分與存取 (Hybrid Identity)",
+      "weight": 12,
+      "blueprintDomain": "Deploy and manage AD DS",
+      "estimatedMinutes": 540,
+      "theory": [
+        "本地 AD DS 與 Microsoft Entra ID 同步：密碼雜湊同步 vs 同盟驗證取捨。",
+        "最小權限 (Least Privilege)：俾完成工作所需最少權限。",
+        "條件式存取按裝置、位置、風險決定係咪俾登入。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "雲端身分服務",
+          "en": "Entra ID",
+          "note": ""
+        },
+        {
+          "zh": "最小權限",
+          "en": "Least Privilege",
+          "note": ""
+        },
+        {
+          "zh": "條件式存取",
+          "en": "Conditional Access",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q2",
+          "q": "（自創練習題）邊種做法最符合最小權限原則？",
+          "options": [
+            "只俾用戶完成工作所需權限",
+            "全部人做 Domain Admin",
+            "共用管理員帳戶",
+            "停用稽核日誌"
+          ],
+          "answer": 0,
+          "explain": "最小權限減低誤操作同入侵影響。",
+          "errorType": "concept",
+          "hint": "題眼：least privilege",
+          "explanationLayers": {
+            "answer": "只俾所需權限",
+            "why": "權限越少，爆炸半徑越細。",
+            "whyNot": "全員管理員、共用帳戶、停稽核都違反保安原則。",
+            "keyword": "least、minimum required",
+            "memory": "俾鎖匙唔俾成串。"
+          }
+        },
+        {
+          "id": "hybrid-identity-extra1",
+          "q": "（自創練習題）關於「混合身分與存取 (Hybrid Identity)」，邊句最正確？",
+          "options": [
+            "本地 AD DS 與 Microsoft Entra ID 同步：密碼雜湊同步 vs 同盟驗證取捨。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：本地 AD DS 與 Microsoft Entra ID 同步：密碼雜湊同步 vs 同盟驗證取捨。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "本地 AD DS 與 Microsoft Entra ID 同步？",
+          "back": "本地 AD DS 與 Microsoft Entra ID 同步：密碼雜湊同步 vs 同盟驗證取捨。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "本地 AD DS 與 Microsoft Entra ID 同步：密碼雜湊同步 vs 同盟驗證取捨。",
+            "最小權限 (Least Privilege)：俾完成工作所需最少權限。",
+            "條件式存取按裝置、位置、風險決定係咪俾登入。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "混合身分與存取 (Hybrid Identity)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "本地 AD DS 與 Microsoft Entra ID 同步：密碼雜湊同步 vs 同盟驗證取捨。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Entra ID",
+              "zh": "雲端身分服務",
+              "example": ""
+            },
+            {
+              "en": "Least Privilege",
+              "zh": "最小權限",
+              "example": ""
+            },
+            {
+              "en": "Conditional Access",
+              "zh": "條件式存取",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "本地 AD DS 與 Microsoft Entra ID 同步：密碼雜湊同步 vs 同盟驗證取捨。",
+            "最小權限 (Least Privilege)：俾完成工作所需最少權限。",
+            "條件式存取按裝置、位置、風險決定係咪俾登入。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Hybrid Identity",
+            "Microsoft Learn Deploy and manage AD DS"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "hybrid-workloads",
+      "title": "混合環境工作負載 (Hybrid Workloads)",
+      "weight": 12,
+      "blueprintDomain": "Manage Windows Server instances and workloads in a hybrid environment",
+      "estimatedMinutes": 540,
+      "theory": [
+        "Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）。",
+        "Windows Admin Center 集中管理多部伺服器。",
+        "遷移評估：先盤點相容性同依賴先搬工作負載。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "混合管理",
+          "en": "Azure Arc",
+          "note": ""
+        },
+        {
+          "zh": "工作負載",
+          "en": "Workload",
+          "note": ""
+        },
+        {
+          "zh": "盤點",
+          "en": "Inventory",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q3",
+          "q": "（自創練習題）想喺 Azure 入面統一管理本地 Windows Server 嘅原則同監控，用咩？",
+          "options": [
+            "Azure Arc",
+            "改電腦名稱",
+            "加大記憶體",
+            "停用防火牆"
+          ],
+          "answer": 0,
+          "explain": "Azure Arc 係混合管理橋樑。",
+          "errorType": "term",
+          "hint": "題眼：manage on-premises from Azure",
+          "explanationLayers": {
+            "answer": "Azure Arc",
+            "why": "Arc 將本地資源投影到 Azure 做治理。",
+            "whyNot": "改名、加 RAM、停防火牆都唔係管理方案。",
+            "keyword": "hybrid management、governance",
+            "memory": "Arc = 橋，本地機入 Azure 管。"
+          }
+        },
+        {
+          "id": "hybrid-workloads-extra1",
+          "q": "（自創練習題）關於「混合環境工作負載 (Hybrid Workloads)」，邊句最正確？",
+          "options": [
+            "Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）？",
+          "back": "Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）。",
+            "Windows Admin Center 集中管理多部伺服器。",
+            "遷移評估：先盤點相容性同依賴先搬工作負載。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "混合環境工作負載 (Hybrid Workloads)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Azure Arc",
+              "zh": "混合管理",
+              "example": ""
+            },
+            {
+              "en": "Workload",
+              "zh": "工作負載",
+              "example": ""
+            },
+            {
+              "en": "Inventory",
+              "zh": "盤點",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）。",
+            "Windows Admin Center 集中管理多部伺服器。",
+            "遷移評估：先盤點相容性同依賴先搬工作負載。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Hybrid Workloads",
+            "Microsoft Learn Manage Windows Server instances and workloads in a hybrid environment"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "network-svc",
+      "title": "網絡基礎設施 (Networking Infrastructure)",
+      "weight": 13,
+      "blueprintDomain": "Implement and manage an on-premises and hybrid networking infrastructure",
+      "estimatedMinutes": 540,
+      "theory": [
+        "DNS 記錄：A/AAAA/CNAME/MX/SRV/PTR 用途要分清。",
+        "DHCP 作用域、保留、故障轉移；IPAM 集中管理 IP 空間。",
+        "承接 CCNA：子網、VLAN、路由概念快速喚醒。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "DHCP 作用域",
+          "en": "DHCP Scope",
+          "note": ""
+        },
+        {
+          "zh": "保留地址",
+          "en": "Reservation",
+          "note": ""
+        },
+        {
+          "zh": "IP 地址管理",
+          "en": "IPAM",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q4",
+          "q": "（自創練習題）情境：新分店 50 部電腦要自動拎 IP，打印機要固定地址。最佳設計係？",
+          "options": [
+            "DHCP 作用域派發 + 打印機保留地址",
+            "全部手動設定",
+            "用 APIPA 地址",
+            "關閉 DHCP"
+          ],
+          "answer": 0,
+          "explain": "作用域自動派發，保留地址固定打印機。",
+          "errorType": "concept",
+          "type": "case",
+          "hint": "題眼：automatically + fixed address",
+          "scenario": "香港零售連鎖新分店開張：50 部 POS/電腦、3 部網絡打印機，IT 只有你一個，唔想逐部手動設定，又怕打印機 IP 變咗搵唔到。",
+          "explanationLayers": {
+            "answer": "DHCP 作用域 + 保留地址",
+            "why": "自動派發減人手，保留地址令打印機地址不變。",
+            "whyNot": "全手動易錯；APIPA 唔可路由；關 DHCP 即冇自動派發。",
+            "keyword": "automatically assign、consistent address",
+            "memory": "自動派飛，VIP 留位。"
+          }
+        },
+        {
+          "id": "network-svc-extra1",
+          "q": "（自創練習題）關於「網絡基礎設施 (Networking Infrastructure)」，邊句最正確？",
+          "options": [
+            "DNS 記錄：A/AAAA/CNAME/MX/SRV/PTR 用途要分清。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：DNS 記錄：A/AAAA/CNAME/MX/SRV/PTR 用途要分清。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "DNS 記錄？",
+          "back": "DNS 記錄：A/AAAA/CNAME/MX/SRV/PTR 用途要分清。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "DNS 記錄：A/AAAA/CNAME/MX/SRV/PTR 用途要分清。",
+            "DHCP 作用域、保留、故障轉移；IPAM 集中管理 IP 空間。",
+            "承接 CCNA：子網、VLAN、路由概念快速喚醒。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "網絡基礎設施 (Networking Infrastructure)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "DNS 記錄：A/AAAA/CNAME/MX/SRV/PTR 用途要分清。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "DHCP Scope",
+              "zh": "DHCP 作用域",
+              "example": ""
+            },
+            {
+              "en": "Reservation",
+              "zh": "保留地址",
+              "example": ""
+            },
+            {
+              "en": "IPAM",
+              "zh": "IP 地址管理",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "DNS 記錄：A/AAAA/CNAME/MX/SRV/PTR 用途要分清。",
+            "DHCP 作用域、保留、故障轉移；IPAM 集中管理 IP 空間。",
+            "承接 CCNA：子網、VLAN、路由概念快速喚醒。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Networking Infrastructure",
+            "Microsoft Learn Implement and manage an on-premises and hybrid networking infrastructure"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "storage",
+      "title": "儲存與檔案服務 (Storage and File Services)",
+      "weight": 18,
+      "blueprintDomain": "Manage storage and file services",
+      "estimatedMinutes": 540,
+      "theory": [
+        "NTFS + 共享權限疊加取較嚴格；繼承中斷要小心。",
+        "Storage Spaces 容錯層級：simple/mirror/parity 取捨。",
+        "DFS Namespace 統一路徑，Replication 複寫資料夾。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "NTFS 權限",
+          "en": "NTFS Permission",
+          "note": ""
+        },
+        {
+          "zh": "同位檢查",
+          "en": "Parity",
+          "note": ""
+        },
+        {
+          "zh": "分散式檔案系統",
+          "en": "DFS",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q5",
+          "q": "（自創練習題）共享權限「完全控制」、NTFS「讀取」，經網絡存取最終係？",
+          "options": [
+            "讀取",
+            "完全控制",
+            "寫入",
+            "無權限"
+          ],
+          "answer": 0,
+          "explain": "兩者疊加取較嚴格。",
+          "errorType": "concept",
+          "hint": "題眼：most restrictive",
+          "explanationLayers": {
+            "answer": "讀取",
+            "why": "有效權限 = 兩者交集，取較嚴格。",
+            "whyNot": "唔係取較寬鬆，亦唔會變無權限。",
+            "keyword": "effective permission、most restrictive",
+            "memory": "兩道門，窄嗰道話事。"
+          }
+        },
+        {
+          "id": "storage-extra1",
+          "q": "（自創練習題）關於「儲存與檔案服務 (Storage and File Services)」，邊句最正確？",
+          "options": [
+            "NTFS + 共享權限疊加取較嚴格；繼承中斷要小心。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：NTFS + 共享權限疊加取較嚴格；繼承中斷要小心。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "NTFS + 共享權限疊加取較嚴格；繼承中斷要小心？",
+          "back": "NTFS + 共享權限疊加取較嚴格；繼承中斷要小心。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "NTFS + 共享權限疊加取較嚴格；繼承中斷要小心。",
+            "Storage Spaces 容錯層級：simple/mirror/parity 取捨。",
+            "DFS Namespace 統一路徑，Replication 複寫資料夾。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "儲存與檔案服務 (Storage and File Services)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "NTFS + 共享權限疊加取較嚴格；繼承中斷要小心。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "NTFS Permission",
+              "zh": "NTFS 權限",
+              "example": ""
+            },
+            {
+              "en": "Parity",
+              "zh": "同位檢查",
+              "example": ""
+            },
+            {
+              "en": "DFS",
+              "zh": "分散式檔案系統",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "NTFS + 共享權限疊加取較嚴格；繼承中斷要小心。",
+            "Storage Spaces 容錯層級：simple/mirror/parity 取捨。",
+            "DFS Namespace 統一路徑，Replication 複寫資料夾。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Storage and File Services",
+            "Microsoft Learn Manage storage and file services"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "virt",
+      "title": "虛擬化 Hyper-V (Virtual Machines)",
+      "weight": 13,
+      "blueprintDomain": "Manage virtual machines",
+      "estimatedMinutes": 540,
+      "theory": [
+        "檢查點係短期快照，唔係備份；生產檢查點用 VSS。",
+        "虛擬交換器：External/Internal/Private 分別。",
+        "即時遷移 (Live Migration) 唔停機搬 VM。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "檢查點",
+          "en": "Checkpoint",
+          "note": ""
+        },
+        {
+          "zh": "即時遷移",
+          "en": "Live Migration",
+          "note": ""
+        },
+        {
+          "zh": "虛擬交換器",
+          "en": "Virtual Switch",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q6",
+          "q": "（自創練習題）Yes/No：Hyper-V 檢查點可以取代異地備份。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "檢查點依賴原虛擬硬碟，唔係獨立備份。",
+          "errorType": "concept",
+          "type": "yesno",
+          "hint": "題眼：replace backup",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "檢查點同原碟同生共死，碟壞一齊冇。",
+            "whyNot": "Yes 係常見陷阱：快照 ≠ 備份。",
+            "keyword": "checkpoint、backup、independent copy",
+            "memory": "快照係影相，備份係副本。"
+          }
+        },
+        {
+          "id": "virt-extra1",
+          "q": "（自創練習題）關於「虛擬化 Hyper-V (Virtual Machines)」，邊句最正確？",
+          "options": [
+            "檢查點係短期快照，唔係備份；生產檢查點用 VSS。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：檢查點係短期快照，唔係備份；生產檢查點用 VSS。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "檢查點係短期快照，唔係備份；生產檢查點用 VSS？",
+          "back": "檢查點係短期快照，唔係備份；生產檢查點用 VSS。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "檢查點係短期快照，唔係備份；生產檢查點用 VSS。",
+            "虛擬交換器：External/Internal/Private 分別。",
+            "即時遷移 (Live Migration) 唔停機搬 VM。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "虛擬化 Hyper-V (Virtual Machines)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "檢查點係短期快照，唔係備份；生產檢查點用 VSS。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Checkpoint",
+              "zh": "檢查點",
+              "example": ""
+            },
+            {
+              "en": "Live Migration",
+              "zh": "即時遷移",
+              "example": ""
+            },
+            {
+              "en": "Virtual Switch",
+              "zh": "虛擬交換器",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "檢查點係短期快照，唔係備份；生產檢查點用 VSS。",
+            "虛擬交換器：External/Internal/Private 分別。",
+            "即時遷移 (Live Migration) 唔停機搬 VM。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Virtual Machines",
+            "Microsoft Learn Manage virtual machines"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "ha-cluster",
+      "title": "高可用與叢集 (High Availability)",
+      "weight": 10,
+      "blueprintDomain": "Manage virtual machines",
+      "estimatedMinutes": 540,
+      "theory": [
+        "容錯移轉叢集 (Failover Cluster)：節點故障自動接手。",
+        "仲裁 (Quorum) 防腦裂：多數票先運作。",
+        "NLB 分散網絡負載，唔同於叢集接手。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "容錯移轉",
+          "en": "Failover",
+          "note": ""
+        },
+        {
+          "zh": "仲裁",
+          "en": "Quorum",
+          "note": ""
+        },
+        {
+          "zh": "節點",
+          "en": "Node",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q7",
+          "q": "（自創練習題）叢集仲裁主要防止咩問題？",
+          "options": [
+            "腦裂（兩邊同時以為自己主導）",
+            "硬碟太慢",
+            "用戶忘記密碼",
+            "DNS 過期"
+          ],
+          "answer": 0,
+          "explain": "仲裁確保只有多數一方運作。",
+          "errorType": "term",
+          "hint": "題眼：split-brain",
+          "explanationLayers": {
+            "answer": "防腦裂",
+            "why": "分區時只有攞到多數票嗰邊繼續服務。",
+            "whyNot": "速度、密碼、DNS 都唔係仲裁目的。",
+            "keyword": "quorum、majority、split-brain",
+            "memory": "過半數先開會。"
+          }
+        },
+        {
+          "id": "ha-cluster-extra1",
+          "q": "（自創練習題）關於「高可用與叢集 (High Availability)」，邊句最正確？",
+          "options": [
+            "容錯移轉叢集 (Failover Cluster)：節點故障自動接手。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：容錯移轉叢集 (Failover Cluster)：節點故障自動接手。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "容錯移轉叢集 (Failover Cluster)？",
+          "back": "容錯移轉叢集 (Failover Cluster)：節點故障自動接手。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "容錯移轉叢集 (Failover Cluster)：節點故障自動接手。",
+            "仲裁 (Quorum) 防腦裂：多數票先運作。",
+            "NLB 分散網絡負載，唔同於叢集接手。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "高可用與叢集 (High Availability)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "容錯移轉叢集 (Failover Cluster)：節點故障自動接手。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Failover",
+              "zh": "容錯移轉",
+              "example": ""
+            },
+            {
+              "en": "Quorum",
+              "zh": "仲裁",
+              "example": ""
+            },
+            {
+              "en": "Node",
+              "zh": "節點",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "容錯移轉叢集 (Failover Cluster)：節點故障自動接手。",
+            "仲裁 (Quorum) 防腦裂：多數票先運作。",
+            "NLB 分散網絡負載，唔同於叢集接手。"
+          ],
+          "searchKeywords": [
+            "AZ-802 High Availability",
+            "Microsoft Learn Manage virtual machines"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "security",
+      "title": "保安 Windows Server (Secure Infrastructure)",
+      "weight": 13,
+      "blueprintDomain": "Secure Windows Server infrastructure",
+      "estimatedMinutes": 540,
+      "theory": [
+        "Windows Defender 防火牆入站/出站規則；只開必要埠。",
+        "BitLocker 加密磁碟；Credential Guard 保護憑證。",
+        "稽核原則記錄登入同權限變更，支援事後追查。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "磁碟加密",
+          "en": "BitLocker",
+          "note": ""
+        },
+        {
+          "zh": "稽核原則",
+          "en": "Audit Policy",
+          "note": ""
+        },
+        {
+          "zh": "防火牆規則",
+          "en": "Firewall Rule",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q8",
+          "q": "（自創練習題）邊啲做法有助減少憑證被盜風險？（揀兩個）",
+          "options": [
+            "啟用 Credential Guard",
+            "共用管理員密碼",
+            "最小權限 + MFA",
+            "停用稽核"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explain": "Credential Guard 隔離憑證；最小權限+MFA 減影響。",
+          "errorType": "concept",
+          "type": "multi",
+          "hint": "題眼：choose two",
+          "explanationLayers": {
+            "answer": "Credential Guard + 最小權限/MFA",
+            "why": "一個護憑證，一個減權限同加驗證。",
+            "whyNot": "共用密碼、停稽核都令風險上升。",
+            "keyword": "choose two、credential theft",
+            "memory": "護匙 + 少俾匙 + 雙重鎖。"
+          }
+        },
+        {
+          "id": "security-extra1",
+          "q": "（自創練習題）關於「保安 Windows Server (Secure Infrastructure)」，邊句最正確？",
+          "options": [
+            "Windows Defender 防火牆入站/出站規則；只開必要埠。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：Windows Defender 防火牆入站/出站規則；只開必要埠。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "Windows Defender 防火牆入站/出站規則；只開必要埠？",
+          "back": "Windows Defender 防火牆入站/出站規則；只開必要埠。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "Windows Defender 防火牆入站/出站規則；只開必要埠。",
+            "BitLocker 加密磁碟；Credential Guard 保護憑證。",
+            "稽核原則記錄登入同權限變更，支援事後追查。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "保安 Windows Server (Secure Infrastructure)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "Windows Defender 防火牆入站/出站規則；只開必要埠。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "BitLocker",
+              "zh": "磁碟加密",
+              "example": ""
+            },
+            {
+              "en": "Audit Policy",
+              "zh": "稽核原則",
+              "example": ""
+            },
+            {
+              "en": "Firewall Rule",
+              "zh": "防火牆規則",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "Windows Defender 防火牆入站/出站規則；只開必要埠。",
+            "BitLocker 加密磁碟；Credential Guard 保護憑證。",
+            "稽核原則記錄登入同權限變更，支援事後追查。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Secure Infrastructure",
+            "Microsoft Learn Secure Windows Server infrastructure"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "monitor",
+      "title": "監控與排錯 (Monitor and Troubleshoot)",
+      "weight": 18,
+      "blueprintDomain": "Monitor and troubleshoot Windows Server environments",
+      "estimatedMinutes": 540,
+      "theory": [
+        "事件檢視器 (Event Viewer) 按來源/級別篩選錯誤。",
+        "效能監視器計數器：CPU、記憶體、磁碟佇列。",
+        "排錯流程：定義問題→收集資料→假設→驗證→記錄。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "事件檢視器",
+          "en": "Event Viewer",
+          "note": ""
+        },
+        {
+          "zh": "效能計數器",
+          "en": "Counter",
+          "note": ""
+        },
+        {
+          "zh": "基準線",
+          "en": "Baseline",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q9",
+          "q": "（自創練習題）伺服器間歇變慢，第一步最合適係？",
+          "options": [
+            "收集效能基準同事件日誌再分析",
+            "即刻重裝系統",
+            "加大頁面檔就算",
+            "停用全部服務"
+          ],
+          "answer": 0,
+          "explain": "先有數據先判斷，唔好盲目改。",
+          "errorType": "concept",
+          "hint": "題眼：first step / least disruptive",
+          "explanationLayers": {
+            "answer": "先收集數據",
+            "why": "基準+日誌指出瓶頸喺邊。",
+            "whyNot": "重裝、亂改設定、停服務都係未診斷先落藥。",
+            "keyword": "first、baseline、gather data",
+            "memory": "先量體溫，後開藥。"
+          }
+        },
+        {
+          "id": "monitor-extra1",
+          "q": "（自創練習題）關於「監控與排錯 (Monitor and Troubleshoot)」，邊句最正確？",
+          "options": [
+            "事件檢視器 (Event Viewer) 按來源/級別篩選錯誤。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：事件檢視器 (Event Viewer) 按來源/級別篩選錯誤。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "事件檢視器 (Event Viewer) 按來源/級別篩選錯誤？",
+          "back": "事件檢視器 (Event Viewer) 按來源/級別篩選錯誤。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "事件檢視器 (Event Viewer) 按來源/級別篩選錯誤。",
+            "效能監視器計數器：CPU、記憶體、磁碟佇列。",
+            "排錯流程：定義問題→收集資料→假設→驗證→記錄。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "監控與排錯 (Monitor and Troubleshoot)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "事件檢視器 (Event Viewer) 按來源/級別篩選錯誤。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Event Viewer",
+              "zh": "事件檢視器",
+              "example": ""
+            },
+            {
+              "en": "Counter",
+              "zh": "效能計數器",
+              "example": ""
+            },
+            {
+              "en": "Baseline",
+              "zh": "基準線",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "事件檢視器 (Event Viewer) 按來源/級別篩選錯誤。",
+            "效能監視器計數器：CPU、記憶體、磁碟佇列。",
+            "排錯流程：定義問題→收集資料→假設→驗證→記錄。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Monitor and Troubleshoot",
+            "Microsoft Learn Monitor and troubleshoot Windows Server environments"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "backup",
+      "title": "備份與復原 (Backup and Recovery)",
+      "weight": 10,
+      "blueprintDomain": "Monitor and troubleshoot Windows Server environments",
+      "estimatedMinutes": 540,
+      "theory": [
+        "3-2-1 原則：3 份副本、2 種媒體、1 份異地。",
+        "系統狀態備份包含 AD 資料庫同登錄。",
+        "還原演練先證明備份真係可用。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方學習路徑入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "跟官方學習路徑做一次練習環境操作，記錄 GUI 路徑同等效指令。",
+        "完成後寫低 Checkpoint：預期輸出係咩、點驗證成功。"
+      ],
+      "caseStudy": "香港機構場景：將「管理需求」翻譯成英文題幹關鍵字，再對應正確功能（見香港案例分頁轉譯表）。",
+      "terms": [
+        {
+          "zh": "系統狀態",
+          "en": "System State",
+          "note": ""
+        },
+        {
+          "zh": "還原",
+          "en": "Restore",
+          "note": ""
+        },
+        {
+          "zh": "異地",
+          "en": "Offsite",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az2-q10",
+          "q": "（自創練習題）將備份策略由弱至強排序（撳順序作答）。",
+          "options": [
+            "同一部機另一資料夾",
+            "異地副本 + 定期還原演練",
+            "外置硬碟放同一辦公室"
+          ],
+          "answer": [
+            0,
+            2,
+            1
+          ],
+          "explain": "同機最弱；異地+演練最強。",
+          "errorType": "concept",
+          "type": "ordering",
+          "hint": "題眼：weakest to strongest",
+          "explanationLayers": {
+            "answer": "同機 → 同室外置 → 異地+演練",
+            "why": "距離越遠、驗證越多，復原把握越大。",
+            "whyNot": "只備份唔演練，關鍵時刻先發現壞檔。",
+            "keyword": "3-2-1、test restore",
+            "memory": "備份要試還原先算數。"
+          }
+        },
+        {
+          "id": "backup-extra1",
+          "q": "（自創練習題）關於「備份與復原 (Backup and Recovery)」，邊句最正確？",
+          "options": [
+            "3-2-1 原則：3 份副本、2 種媒體、1 份異地。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：3-2-1 原則：3 份副本、2 種媒體、1 份異地。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "3-2-1 原則？",
+          "back": "3-2-1 原則：3 份副本、2 種媒體、1 份異地。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "3-2-1 原則：3 份副本、2 種媒體、1 份異地。",
+            "系統狀態備份包含 AD 資料庫同登錄。",
+            "還原演練先證明備份真係可用。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方 study guide 列出本範疇權重範圍，原文以官方頁為準。",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802",
+              "note": "只短引加連結，唔大段抄襲"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 / 1000（官方）"
+            },
+            {
+              "item": "題數/時長",
+              "limit": "官方未公布（未核實），唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "備份與復原 (Backup and Recovery)",
+            "nodes": [
+              {
+                "label": "考點",
+                "detail": "3-2-1 原則：3 份副本、2 種媒體、1 份異地。"
+              },
+              {
+                "label": "操作",
+                "detail": "GUI 路徑 + 指令雙修"
+              },
+              {
+                "label": "驗證",
+                "detail": "Checkpoint 預期輸出"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "System State",
+              "zh": "系統狀態",
+              "example": ""
+            },
+            {
+              "en": "Restore",
+              "zh": "還原",
+              "example": ""
+            },
+            {
+              "en": "Offsite",
+              "zh": "異地",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "3-2-1 原則：3 份副本、2 種媒體、1 份異地。",
+            "系統狀態備份包含 AD 資料庫同登錄。",
+            "還原演練先證明備份真係可用。"
+          ],
+          "searchKeywords": [
+            "AZ-802 Backup and Recovery",
+            "Microsoft Learn Monitor and troubleshoot Windows Server environments"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "GUI 路徑：Server Manager → Tools → 對應管理主控台，逐項核對設定。",
+            "用指令重做一次，比較 GUI 同指令結果。"
+          ],
+          "commands": [
+            {
+              "cmd": "Get-WindowsFeature | Where-Object Installed",
+              "note": "列出已安裝角色（示範指令，執行前核對環境）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "Get-Service",
+            "hint": "盲打查服務指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "Get-Service",
+              "Get-Servce",
+              "Get-Process"
+            ],
+            "answer": 1,
+            "explain": "Servce 串錯。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門要分開管理權限",
+              "keywords": "delegate / scope / only",
+              "answer": "OU + GPO/委派"
+            },
+            {
+              "need": "唔想逐部機設定",
+              "keywords": "centrally manage / automate",
+              "answer": "GPO / 集中管理工具"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": null,
+    "durationNote": "官方文字頁未顯示時長（未核實），模擬考用預設比例計時",
+    "questionCount": null,
+    "questionCountNote": "官方未公布固定題數（未核實）",
+    "questionTypes": [
+      "single",
+      "multi",
+      "yesno",
+      "case",
+      "ordering"
+    ],
+    "passingScore": "700 / 1000",
+    "languages": [
+      "以官方為準（未核實）"
+    ],
+    "delivery": "以官方 Schedule Exam 頁為準（未核實）",
+    "retakePolicy": "以 Microsoft 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Deploy and manage AD DS",
+        "weight": 22.5
+      },
+      {
+        "domain": "Manage Windows Server instances and workloads in a hybrid environment",
+        "weight": 12.5
+      },
+      {
+        "domain": "Manage virtual machines",
+        "weight": 12.5
+      },
+      {
+        "domain": "Implement and manage an on-premises and hybrid networking infrastructure",
+        "weight": 12.5
+      },
+      {
+        "domain": "Manage storage and file services",
+        "weight": 17.5
+      },
+      {
+        "domain": "Secure Windows Server infrastructure",
+        "weight": 12.5
+      },
+      {
+        "domain": "Monitor and troubleshoot Windows Server environments",
+        "weight": 17.5
+      }
+    ],
+    "blueprintNote": "權重係官方範圍（20–25% 等）之中位數，僅供練習報告加權；官方範圍見 study guide。",
+    "officialLinks": [
+      {
+        "title": "AZ-802 官方考試頁",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-802/"
+      },
+      {
+        "title": "AZ-802 官方 Study Guide",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802"
+      },
+      {
+        "title": "Microsoft 官方免費 Practice Assessment 清單",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+      },
+      {
+        "title": "Windows Server 免費學習瀏覽",
+        "url": "https://learn.microsoft.com/en-us/training/browse/?products=windows-server"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "status": "現行有效，未見退休公告"
+  },
+  "toolbox": {
+    "mindset": [
+      "題眼先行：圈 most/least/NOT/except/first，答案方向即刻窄一半。",
+      "GUI 路徑同指令雙修：考試問邊個工具，你要識揀最少步驟嗰個。",
+      "見到「only/centrally/automatically」通常指向 OU/GPO/集中管理。"
+    ],
+    "quickTables": [
+      {
+        "title": "合格紅線",
+        "rows": [
+          [
+            "合格分數",
+            "700/1000"
+          ],
+          [
+            "題數",
+            "官方未公布"
+          ],
+          [
+            "時長",
+            "未核實"
+          ]
+        ]
+      },
+      {
+        "title": "權限疊加",
+        "rows": [
+          [
+            "共享",
+            "NTFS",
+            "有效"
+          ],
+          [
+            "完全控制",
+            "讀取",
+            "讀取"
+          ],
+          [
+            "讀取",
+            "修改",
+            "讀取"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "用戶登入唔到",
+        "action": "查帳戶鎖定→密碼原則→時間同步→事件日誌"
+      },
+      {
+        "situation": "共享資料夾入唔到",
+        "action": "查共享權限→NTFS→繼承→網絡連通"
+      }
+    ],
+    "resources": [
+      {
+        "title": "AZ-802 官方考試頁",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-802/"
+      },
+      {
+        "title": "AZ-802 官方 Study Guide",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802"
+      },
+      {
+        "title": "Microsoft 官方免費 Practice Assessment 清單",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+      },
+      {
+        "title": "Windows Server 免費學習瀏覽",
+        "url": "https://learn.microsoft.com/en-us/training/browse/?products=windows-server"
+      }
+    ]
+  },
+  "mockExams": [
+    {
+      "id": "az802-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "az802-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "az802-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "AZ-802 合格分數？",
+      "back": "700 / 1000",
+      "moduleId": "adds"
+    },
+    {
+      "front": "檢查點係咪備份？",
+      "back": "唔係，係短期快照",
+      "moduleId": "virt"
+    }
+  ]
+}

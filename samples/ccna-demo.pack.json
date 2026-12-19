@@ -1,0 +1,745 @@
+{
+  "schemaVersion": "1.1",
+  "id": "ccna-demo",
+  "name": "Cisco CCNA 精簡示範包",
+  "certification": {
+    "name": "Cisco Certified Network Associate (CCNA) 200-301 v1.1",
+    "vendor": "Cisco",
+    "level": "Associate",
+    "officialSyllabusUrl": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf",
+    "examLanguage": "English / Japanese",
+    "passingScore": "Pass/fail 制，官方未公布數字合格線",
+    "durationMinutes": 120
+  },
+  "prerequisites": [
+    "基本電腦操作",
+    "TCP/IP 概念入門"
+  ],
+  "pathway": {
+    "stage": "network-foundation",
+    "order": 1,
+    "next": [
+      "ccnp-enterprise",
+      "network-security"
+    ]
+  },
+  "estimatedHours": 120,
+  "tags": [
+    "network",
+    "cisco",
+    "infrastructure"
+  ],
+  "resources": [
+    {
+      "title": "Cisco CCNA 官方頁",
+      "url": "https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/associate/ccna.html"
+    },
+    {
+      "title": "官方考綱 PDF v1.1",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"
+    },
+    {
+      "title": "Cisco Learning Network 考綱頁",
+      "url": "https://learningnetwork.cisco.com/s/ccna-exam-topics"
+    }
+  ],
+  "modules": [
+    {
+      "id": "net-fund",
+      "title": "網絡基礎 (Network Fundamentals)",
+      "weight": 20,
+      "estimatedMinutes": 600,
+      "theory": [
+        "OSI 與 TCP/IP 模型：分層排錯，先物理層後應用層。",
+        "IPv4 子網劃分 (Subnetting)：借位決定主機數，網絡地址與廣播地址不可分配。",
+        "以太網交換 (Ethernet Switching)：MAC 地址表學習與轉發。"
+      ],
+      "videos": [
+        {
+          "title": "Cisco 官方學習資源入口",
+          "url": "https://www.cisco.com/"
+        }
+      ],
+      "lab": [
+        "用紙筆計 192.168.10.0/26 的子網範圍、可用主機數。",
+        "畫出家中路由器—交換機—裝置拓撲並標示 IP。"
+      ],
+      "caseStudy": "香港中小企辦公室：會議室 Wi-Fi 慢，先查頻道干擾與 AP 位置，唔好一開始就換路由器——分層排錯嘅實例。",
+      "terms": [
+        {
+          "zh": "子網劃分",
+          "en": "Subnetting",
+          "note": "將大網絡切細，隔離廣播域。"
+        },
+        {
+          "zh": "廣播地址",
+          "en": "Broadcast Address",
+          "note": "子網最後一個地址，唔可分配俾主機。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccna-q1",
+          "q": "（自創練習題）192.168.10.0/26 子網最多可分配幾多個主機地址？",
+          "options": [
+            "62",
+            "64",
+            "30",
+            "126"
+          ],
+          "answer": 0,
+          "explain": "/26 主機位 6 位，2^6=64，減網絡與廣播地址 = 62。",
+          "errorType": "concept"
+        },
+        {
+          "id": "ccna-q2",
+          "q": "（自創練習題）交換機主要根據咩轉發以太網幀？",
+          "options": [
+            "MAC 地址表",
+            "IP 路由表",
+            "DNS 記錄",
+            "DHCP 租約"
+          ],
+          "answer": 0,
+          "explain": "二層交換看目的 MAC 查 MAC 地址表。",
+          "errorType": "term"
+        },
+        {
+          "id": "ccna-q8",
+          "q": "（自創練習題）將 OSI 模型由下至上排序（撳選項順序作答）。",
+          "options": [
+            "實體層 Physical",
+            "網絡層 Network",
+            "傳輸層 Transport",
+            "數據鏈路層 Data Link"
+          ],
+          "answer": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "explain": "由下至上：Physical → Data Link → Network → Transport。",
+          "errorType": "concept",
+          "type": "ordering",
+          "hint": "題眼：bottom-up"
+        }
+      ],
+      "cards": [
+        {
+          "front": "/26 有幾多可用主機？",
+          "back": "62（2^6 − 2）"
+        },
+        {
+          "front": "交換機轉發依據？",
+          "back": "目的 MAC 地址查 MAC 地址表"
+        }
+      ],
+      "blueprintDomain": "Network Fundamentals",
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "OSI 與 TCP/IP 模型：分層排錯，先物理層後應用層。",
+            "IPv4 子網劃分 (Subnetting)：借位決定主機數，網絡地址與廣播地址不可分配。",
+            "以太網交換 (Ethernet Switching)：MAC 地址表學習與轉發。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "（短引）官方考綱列 Network Fundamentals 佔 20%。",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf",
+              "note": "原文以官方 PDF 為準"
+            }
+          ],
+          "redLines": [],
+          "diagram": {
+            "title": "分層排錯",
+            "nodes": [
+              {
+                "label": "物理層",
+                "detail": "線路、埠、燈號"
+              },
+              {
+                "label": "鏈路層",
+                "detail": "MAC、VLAN、STP"
+              },
+              {
+                "label": "網絡層",
+                "detail": "IP、路由、ACL"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Subnetting",
+              "zh": "子網劃分",
+              "example": "borrow bits"
+            },
+            {
+              "en": "Broadcast",
+              "zh": "廣播",
+              "example": "broadcast address"
+            },
+            {
+              "en": "Gateway",
+              "zh": "閘道",
+              "example": "default gateway"
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "OSI 與 TCP/IP 模型：分層排錯，先物理層後應用層。",
+            "IPv4 子網劃分 (Subnetting)：借位決定主機數，網絡地址與廣播地址不可分配。",
+            "以太網交換 (Ethernet Switching)：MAC 地址表學習與轉發。"
+          ],
+          "searchKeywords": [
+            "CCNA subnetting practice",
+            "OSI model explained"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "計 /26、/27、/28 嘅網絡地址、廣播、可用範圍。"
+          ],
+          "commands": [
+            {
+              "cmd": "show ip interface brief",
+              "note": "睇介面 IP 同狀態"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "show ip route",
+            "hint": "盲打路由表指令"
+          },
+          "spotError": {
+            "prompt": "邊句指令有錯？",
+            "options": [
+              "show ip route",
+              "show ip rout",
+              "show vlan brief"
+            ],
+            "answer": 1,
+            "explain": "rout 串錯，正確係 route。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "分店要同總部互通",
+              "keywords": "inter-VLAN / routing",
+              "answer": "三層路由"
+            },
+            {
+              "need": "訪客 Wi-Fi 隔離",
+              "keywords": "isolate / separate broadcast domain",
+              "answer": "獨立 VLAN + ACL"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "routing",
+      "title": "IP 路由 (IP Routing)",
+      "weight": 25,
+      "estimatedMinutes": 720,
+      "theory": [
+        "路由表最長前綴配對 (Longest Prefix Match)。",
+        "靜態路由 vs 動態路由（OSPF）：規模與維護成本取捨。",
+        "預設閘道 (Default Gateway)：出子網必經。"
+      ],
+      "videos": [
+        {
+          "title": "Cisco 官方學習資源入口",
+          "url": "https://www.cisco.com/"
+        }
+      ],
+      "lab": [
+        "手寫一張含預設路由嘅路由表，練習最長前綴配對。"
+      ],
+      "caseStudy": "連鎖店分店經 VPN 連總部：分店路由指向總部網段，預設路由走本地寬頻，係常見分流設計。",
+      "terms": [
+        {
+          "zh": "最長前綴配對",
+          "en": "Longest Prefix Match",
+          "note": "多條路由吻合時揀最具體嗰條。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccna-q3",
+          "q": "（自創練習題）路由表同時有 10.0.0.0/8 同 10.1.0.0/16，目的 10.1.2.3 會揀邊條？",
+          "options": [
+            "10.1.0.0/16",
+            "10.0.0.0/8",
+            "隨機",
+            "兩條都唔用"
+          ],
+          "answer": 0,
+          "explain": "最長前綴配對揀 /16，較具體。",
+          "errorType": "concept"
+        },
+        {
+          "id": "routing-extra1",
+          "q": "（自創練習題）關於「IP 路由 (IP Routing)」，邊句最正確？",
+          "options": [
+            "路由表最長前綴配對 (Longest Prefix Match)。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：路由表最長前綴配對 (Longest Prefix Match)。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "最長前綴配對原則？",
+          "back": "吻合路由中揀前綴最長（最具體）嗰條"
+        }
+      ],
+      "blueprintDomain": "IP Connectivity"
+    },
+    {
+      "id": "vlan",
+      "title": "交換與 VLAN",
+      "weight": 20,
+      "estimatedMinutes": 720,
+      "theory": [
+        "VLAN 隔離廣播域，跨 VLAN 通訊要三層設備。",
+        "Trunk 攜帶多個 VLAN，Access port 只屬一個 VLAN。",
+        "STP 防環路，Root Bridge 選舉睇 Bridge ID。"
+      ],
+      "videos": [
+        {
+          "title": "Cisco 官方學習資源入口",
+          "url": "https://www.cisco.com/"
+        }
+      ],
+      "lab": [
+        "設計辦公室 VLAN：員工／訪客／打印機分開，寫低邊啲 port 係 access、邊條係 trunk。"
+      ],
+      "caseStudy": "香港學校電腦室與校務處分 VLAN，學生機唔可以直接存取校務伺服器，靠 ACL 控制。",
+      "terms": [
+        {
+          "zh": "虛擬區域網絡",
+          "en": "VLAN",
+          "note": "邏輯分隔廣播域。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccna-q4",
+          "q": "（自創練習題）兩個唔同 VLAN 嘅主機要通訊，需要咩？",
+          "options": [
+            "三層設備（路由器或三層交換機）",
+            "加大 MTU",
+            "換條更長網線",
+            "關閉 STP"
+          ],
+          "answer": 0,
+          "explain": "跨 VLAN 屬跨子網，要三層轉發。",
+          "errorType": "concept"
+        },
+        {
+          "id": "vlan-extra1",
+          "q": "（自創練習題）關於「交換與 VLAN」，邊句最正確？",
+          "options": [
+            "VLAN 隔離廣播域，跨 VLAN 通訊要三層設備。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：VLAN 隔離廣播域，跨 VLAN 通訊要三層設備。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "Trunk vs Access？",
+          "back": "Trunk 帶多 VLAN；Access 只屬一個 VLAN"
+        }
+      ],
+      "blueprintDomain": "Network Access"
+    },
+    {
+      "id": "security-auto",
+      "title": "安全與自動化入門",
+      "weight": 15,
+      "estimatedMinutes": 600,
+      "theory": [
+        "ACL 由上而下逐行配對，末尾隱含拒絕。",
+        "NAT 將私有地址轉公有地址出互聯網。",
+        "網絡自動化：用 API／JSON 描述設定，減少人手錯誤。"
+      ],
+      "videos": [
+        {
+          "title": "Cisco 官方學習資源入口",
+          "url": "https://www.cisco.com/"
+        }
+      ],
+      "lab": [
+        "寫一條 ACL 思路：容許辦公室網段去伺服器 443，拒絕其他。"
+      ],
+      "caseStudy": "茶餐廳 POS 系統只容許連支付服務商 IP，ACL 白名單減少被掃描風險。",
+      "terms": [
+        {
+          "zh": "存取控制清單",
+          "en": "ACL",
+          "note": "逐行配對，隱含拒絕。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccna-q5",
+          "q": "（自創練習題）ACL 冇任何一行配對到封包，結果係？",
+          "options": [
+            "隱含拒絕，封包被丟棄",
+            "自動容許",
+            "轉交 DNS",
+            "廣播出去"
+          ],
+          "answer": 0,
+          "explain": "ACL 末尾隱含 deny all。",
+          "errorType": "term"
+        },
+        {
+          "id": "security-auto-extra1",
+          "q": "（自創練習題）關於「安全與自動化入門」，邊句最正確？",
+          "options": [
+            "ACL 由上而下逐行配對，末尾隱含拒絕。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：ACL 由上而下逐行配對，末尾隱含拒絕。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "ACL 末尾規則？",
+          "back": "隱含拒絕（implicit deny）"
+        }
+      ],
+      "blueprintDomain": "Security Fundamentals"
+    },
+    {
+      "id": "ip-services",
+      "title": "IP 服務 (IP Services)",
+      "weight": 10,
+      "blueprintDomain": "IP Services",
+      "estimatedMinutes": 420,
+      "theory": [
+        "NAT 將私有地址轉公有地址；PAT 以端口區分多個內部主機。",
+        "DHCP DORA 流程：Discover、Offer、Request、Acknowledge。",
+        "NTP 同步時間對日誌同證書驗證好重要。"
+      ],
+      "videos": [
+        {
+          "title": "Cisco Learning Network",
+          "url": "https://learningnetwork.cisco.com/s/ccna-exam-topics"
+        }
+      ],
+      "lab": [
+        "畫 NAT 轉換表：內部本地／內部全球／外部地址對照。"
+      ],
+      "caseStudy": "香港小店 POS 同 CCTV 共用一條寬頻：PAT 令多部設備共用一個公有 IP。",
+      "terms": [
+        {
+          "zh": "端口地址轉換",
+          "en": "PAT",
+          "note": "多對一 NAT"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccna-q6",
+          "q": "（自創練習題）PAT 主要靠咩區分多個內部主機嘅連線？",
+          "options": [
+            "來源端口號",
+            "MAC 地址",
+            "VLAN ID",
+            "DNS 名稱"
+          ],
+          "answer": 0,
+          "explain": "PAT 用不同來源端口映射多個內部地址到同一公有 IP。",
+          "errorType": "term",
+          "hint": "題眼：many-to-one"
+        },
+        {
+          "id": "ip-services-extra1",
+          "q": "（自創練習題）關於「IP 服務 (IP Services)」，邊句最正確？",
+          "options": [
+            "NAT 將私有地址轉公有地址；PAT 以端口區分多個內部主機。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：NAT 將私有地址轉公有地址；PAT 以端口區分多個內部主機。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "DHCP DORA？",
+          "back": "Discover→Offer→Request→Acknowledge"
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "自動化與可編程性 (Automation and Programmability)",
+      "weight": 10,
+      "blueprintDomain": "Automation and Programmability",
+      "estimatedMinutes": 420,
+      "theory": [
+        "控制器架構（SDN）：控制平面集中，數據平面分散轉發。",
+        "REST API 用 HTTP 方法：GET 讀、POST 建、PUT/PATCH 改、DELETE 刪。",
+        "JSON 係鍵值對結構化數據格式。"
+      ],
+      "videos": [
+        {
+          "title": "Cisco Learning Network",
+          "url": "https://learningnetwork.cisco.com/s/ccna-exam-topics"
+        }
+      ],
+      "lab": [
+        "寫一段 JSON 描述一部交換機嘅 hostname 同 VLAN 清單。"
+      ],
+      "caseStudy": "連鎖店 30 間分店統一改 Wi-Fi 密碼：控制器集中下發，唔使逐間入去改。",
+      "terms": [
+        {
+          "zh": "控制平面",
+          "en": "Control Plane",
+          "note": "決定點轉發"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccna-q7",
+          "q": "（自創練習題）REST API 邊個 HTTP 方法通常用嚟讀取資源？",
+          "options": [
+            "GET",
+            "POST",
+            "DELETE",
+            "PATCH"
+          ],
+          "answer": 0,
+          "explain": "GET 係讀取，唔改變狀態。",
+          "errorType": "term",
+          "hint": "題眼：retrieve / read"
+        },
+        {
+          "id": "automation-extra1",
+          "q": "（自創練習題）關於「自動化與可編程性 (Automation and Programmability)」，邊句最正確？",
+          "options": [
+            "控制器架構（SDN）：控制平面集中，數據平面分散轉發。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：控制器架構（SDN）：控制平面集中，數據平面分散轉發。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "GET vs POST？",
+          "back": "GET 讀取；POST 建立"
+        }
+      ]
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": 120,
+    "questionCount": null,
+    "questionCountNote": "官方未公布題數（未核實）",
+    "questionTypes": [
+      "single",
+      "multi",
+      "ordering"
+    ],
+    "passingScore": "Pass/fail（官方未公布數字）",
+    "languages": [
+      "English",
+      "Japanese"
+    ],
+    "delivery": "Pearson VUE 監考環境（考場）；線上監考未核實",
+    "retakePolicy": "以 Cisco 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Network Fundamentals",
+        "weight": 20
+      },
+      {
+        "domain": "Network Access",
+        "weight": 20
+      },
+      {
+        "domain": "IP Connectivity",
+        "weight": 25
+      },
+      {
+        "domain": "IP Services",
+        "weight": 10
+      },
+      {
+        "domain": "Security Fundamentals",
+        "weight": 15
+      },
+      {
+        "domain": "Automation and Programmability",
+        "weight": 10
+      }
+    ],
+    "officialLinks": [
+      {
+        "title": "Cisco CCNA 官方頁",
+        "url": "https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/associate/ccna.html"
+      },
+      {
+        "title": "官方考綱 PDF v1.1",
+        "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"
+      },
+      {
+        "title": "Cisco Learning Network 考綱頁",
+        "url": "https://learningnetwork.cisco.com/s/ccna-exam-topics"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "status": "現行 v1.1"
+  },
+  "toolbox": {
+    "mindset": [
+      "先分層排錯：物理→鏈路→網絡→傳輸，唔好跳步。",
+      "見到 most/least/NOT 先圈起，答案通常喺題眼。",
+      "子網題先寫網絡地址同廣播地址再計主機。"
+    ],
+    "quickTables": [
+      {
+        "title": "子網速算表",
+        "rows": [
+          [
+            "前綴",
+            "可用主機"
+          ],
+          [
+            "/24",
+            "254"
+          ],
+          [
+            "/26",
+            "62"
+          ],
+          [
+            "/27",
+            "30"
+          ],
+          [
+            "/30",
+            "2"
+          ]
+        ]
+      },
+      {
+        "title": "私有地址範圍",
+        "rows": [
+          [
+            "10.0.0.0/8"
+          ],
+          [
+            "172.16.0.0/12"
+          ],
+          [
+            "192.168.0.0/16"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "ping 唔通閘道",
+        "action": "查 IP/子網遮罩→查 VLAN→查線路同埠狀態"
+      },
+      {
+        "situation": "跨 VLAN 唔通",
+        "action": "查三層介面／路由同 ACL"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Cisco CCNA 官方頁",
+        "url": "https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/associate/ccna.html"
+      },
+      {
+        "title": "官方考綱 PDF v1.1",
+        "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"
+      },
+      {
+        "title": "Cisco Learning Network 考綱頁",
+        "url": "https://learningnetwork.cisco.com/s/ccna-exam-topics"
+      }
+    ]
+  },
+  "mockExams": [
+    {
+      "id": "ccna-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "ccna-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "ccna-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "CCNA 現行版本？",
+      "back": "200-301 v1.1（120 分鐘）",
+      "moduleId": "net-fund"
+    }
+  ]
+}

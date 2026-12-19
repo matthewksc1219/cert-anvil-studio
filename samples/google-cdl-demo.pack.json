@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": "1.1",
+  "id": "google-cdl-demo",
+  "name": "Google Cloud Digital Leader 示範包",
+  "certification": {
+    "name": "Google Cloud Digital Leader",
+    "vendor": "Google Cloud",
+    "level": "Leader",
+    "officialSyllabusUrl": "https://cloud.google.com/learn/certification/cloud-digital-leader",
+    "examLanguage": "English 等（無中文）",
+    "passingScore": "官方未公佈",
+    "durationMinutes": 90
+  },
+  "prerequisites": [
+    "無先決條件（官方）"
+  ],
+  "pathway": {
+    "stage": "cloud-foundation",
+    "order": 1,
+    "next": []
+  },
+  "estimatedHours": 30,
+  "tags": [
+    "google",
+    "cloud",
+    "leader"
+  ],
+  "resources": [
+    {
+      "title": "Cloud Digital Leader 官方頁",
+      "url": "https://cloud.google.com/learn/certification/cloud-digital-leader"
+    },
+    {
+      "title": "官方 Exam Guide PDF",
+      "url": "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    },
+    {
+      "title": "官方範例題",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSedAmf77MGS7FGEaylFzY51KtBd7kkIZJIMDsV5zSRSmpKIOA/viewform"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": 90,
+    "questionCount": 55,
+    "questionCountNote": "官方 50–60 題（取中位供練習）",
+    "questionTypes": [
+      "single",
+      "multi"
+    ],
+    "passingScore": "官方未公佈（未核實）",
+    "languages": [
+      "English",
+      "Japanese",
+      "Spanish",
+      "Portuguese",
+      "French（無中文）"
+    ],
+    "delivery": "線上監考 或 Pearson VUE 考場",
+    "retakePolicy": "以 Google 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Digital Transformation with Google Cloud",
+        "weight": 18
+      },
+      {
+        "domain": "Exploring Data Transformation with Google Cloud",
+        "weight": 18
+      },
+      {
+        "domain": "Innovating with Google Cloud Artificial Intelligence",
+        "weight": 18
+      },
+      {
+        "domain": "Modernizing Infrastructure and Applications with Google Cloud",
+        "weight": 18
+      },
+      {
+        "domain": "Trust and Security with Google Cloud",
+        "weight": 18
+      },
+      {
+        "domain": "Scaling with Google Cloud Operations",
+        "weight": 10
+      }
+    ],
+    "officialLinks": [
+      {
+        "title": "Cloud Digital Leader 官方頁",
+        "url": "https://cloud.google.com/learn/certification/cloud-digital-leader"
+      },
+      {
+        "title": "官方 Exam Guide PDF",
+        "url": "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+      },
+      {
+        "title": "官方範例題",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSedAmf77MGS7FGEaylFzY51KtBd7kkIZJIMDsV5zSRSmpKIOA/viewform"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "status": "現行（exam guide 2026-08-12 版）"
+  },
+  "toolbox": {
+    "mindset": [
+      "六範疇權重接近平均，唔好偏科。",
+      "英文題幹關鍵字認樣優先。"
+    ],
+    "quickTables": [
+      {
+        "title": "考試紅線",
+        "rows": [
+          [
+            "時長",
+            "90 分鐘"
+          ],
+          [
+            "題數",
+            "50–60"
+          ],
+          [
+            "合格",
+            "官方未公佈"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "即時數據",
+        "action": "串流"
+      },
+      {
+        "situation": "唔訓練模型用 AI",
+        "action": "預訓練 API"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Cloud Digital Leader 官方頁",
+        "url": "https://cloud.google.com/learn/certification/cloud-digital-leader"
+      },
+      {
+        "title": "官方 Exam Guide PDF",
+        "url": "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+      },
+      {
+        "title": "官方範例題",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSedAmf77MGS7FGEaylFzY51KtBd7kkIZJIMDsV5zSRSmpKIOA/viewform"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "digital-transformation",
+      "title": "數碼轉型 (Digital Transformation)",
+      "weight": 18,
+      "blueprintDomain": "Digital Transformation with Google Cloud",
+      "estimatedMinutes": 360,
+      "theory": [
+        "雲端令機構由買硬件轉向按需用服務，加快創新。",
+        "用官方 exam guide 對應範疇核對學習重點。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "雲端",
+          "en": "Cloud",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "cdl-q1",
+          "q": "（自創練習題）雲端對機構最大轉變係？",
+          "options": [
+            "由資本開支轉按用量付費、加快試驗",
+            "唔使再管理任何嘢",
+            "全部免費",
+            "唔使保安"
+          ],
+          "answer": 0,
+          "explain": "按需+快速試驗係核心。",
+          "errorType": "concept"
+        },
+        {
+          "id": "digital-transformation-extra1",
+          "q": "（自創練習題）關於「數碼轉型 (Digital Transformation)」，邊句最正確？",
+          "options": [
+            "雲端令機構由買硬件轉向按需用服務，加快創新。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：雲端令機構由買硬件轉向按需用服務，加快創新。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "數碼轉型 (Digital Transformation)重點？",
+          "back": "雲端令機構由買硬件轉向按需用服務，加快創新。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "雲端令機構由買硬件轉向按需用服務，加快創新。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Cloud",
+              "zh": "雲端",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "雲端令機構由買硬件轉向按需用服務，加快創新。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "searchKeywords": [
+            "Cloud Digital Leader Digital Transformation with Google Cloud"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "管理需求",
+              "keywords": "keywords",
+              "answer": "對應雲端服務"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "data-transformation",
+      "title": "數據轉型 (Data Transformation)",
+      "weight": 18,
+      "blueprintDomain": "Exploring Data Transformation with Google Cloud",
+      "estimatedMinutes": 360,
+      "theory": [
+        "數據倉庫集中分析；串流處理即時數據。",
+        "用官方 exam guide 對應範疇核對學習重點。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "雲端",
+          "en": "Cloud",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "cdl-q2",
+          "q": "（自創練習題）要即時分析感應器數據，屬於？",
+          "options": [
+            "串流處理",
+            "批次備份",
+            "電郵歸檔",
+            "打印報表"
+          ],
+          "answer": 0,
+          "explain": "即時=串流。",
+          "errorType": "term"
+        },
+        {
+          "id": "data-transformation-extra1",
+          "q": "（自創練習題）關於「數據轉型 (Data Transformation)」，邊句最正確？",
+          "options": [
+            "數據倉庫集中分析；串流處理即時數據。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：數據倉庫集中分析；串流處理即時數據。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "數據轉型 (Data Transformation)重點？",
+          "back": "數據倉庫集中分析；串流處理即時數據。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "數據倉庫集中分析；串流處理即時數據。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Cloud",
+              "zh": "雲端",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "數據倉庫集中分析；串流處理即時數據。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "searchKeywords": [
+            "Cloud Digital Leader Exploring Data Transformation with Google Cloud"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "管理需求",
+              "keywords": "keywords",
+              "answer": "對應雲端服務"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "ai-innovation",
+      "title": "AI 創新 (AI Innovation)",
+      "weight": 18,
+      "blueprintDomain": "Innovating with Google Cloud Artificial Intelligence",
+      "estimatedMinutes": 360,
+      "theory": [
+        "預訓練 API 令機構唔使由零訓練模型都用到 AI。",
+        "用官方 exam guide 對應範疇核對學習重點。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "雲端",
+          "en": "Cloud",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "cdl-q3",
+          "q": "（自創練習題）想快速加影像辨識而唔訓練模型，用？",
+          "options": [
+            "預訓練 AI API",
+            "自己買 GPU 訓練一年",
+            "人手逐張睇",
+            "停用影像"
+          ],
+          "answer": 0,
+          "explain": "預訓練 API 最快。",
+          "errorType": "concept"
+        },
+        {
+          "id": "ai-innovation-extra1",
+          "q": "（自創練習題）關於「AI 創新 (AI Innovation)」，邊句最正確？",
+          "options": [
+            "預訓練 API 令機構唔使由零訓練模型都用到 AI。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：預訓練 API 令機構唔使由零訓練模型都用到 AI。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "AI 創新 (AI Innovation)重點？",
+          "back": "預訓練 API 令機構唔使由零訓練模型都用到 AI。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "預訓練 API 令機構唔使由零訓練模型都用到 AI。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Cloud",
+              "zh": "雲端",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "預訓練 API 令機構唔使由零訓練模型都用到 AI。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "searchKeywords": [
+            "Cloud Digital Leader Innovating with Google Cloud Artificial Intelligence"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "管理需求",
+              "keywords": "keywords",
+              "answer": "對應雲端服務"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "modernize",
+      "title": "基建現代化 (Modernizing Infrastructure)",
+      "weight": 18,
+      "blueprintDomain": "Modernizing Infrastructure and Applications with Google Cloud",
+      "estimatedMinutes": 360,
+      "theory": [
+        "容器同無伺服器減管理負擔；遷移要分階段。",
+        "用官方 exam guide 對應範疇核對學習重點。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "雲端",
+          "en": "Cloud",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "cdl-q4",
+          "q": "（自創練習題）容器主要好處係？",
+          "options": [
+            "環境一致、易部署擴展",
+            "唔使寫程式",
+            "自動免費",
+            "唔使網絡"
+          ],
+          "answer": 0,
+          "explain": "一致性+可移植。",
+          "errorType": "concept"
+        },
+        {
+          "id": "modernize-extra1",
+          "q": "（自創練習題）關於「基建現代化 (Modernizing Infrastructure)」，邊句最正確？",
+          "options": [
+            "容器同無伺服器減管理負擔；遷移要分階段。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：容器同無伺服器減管理負擔；遷移要分階段。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "基建現代化 (Modernizing Infrastructure)重點？",
+          "back": "容器同無伺服器減管理負擔；遷移要分階段。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "容器同無伺服器減管理負擔；遷移要分階段。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Cloud",
+              "zh": "雲端",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "容器同無伺服器減管理負擔；遷移要分階段。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "searchKeywords": [
+            "Cloud Digital Leader Modernizing Infrastructure and Applications with Google Cloud"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "管理需求",
+              "keywords": "keywords",
+              "answer": "對應雲端服務"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "trust-security",
+      "title": "信任與保安 (Trust and Security)",
+      "weight": 18,
+      "blueprintDomain": "Trust and Security with Google Cloud",
+      "estimatedMinutes": 360,
+      "theory": [
+        "責任分工：Google 管雲端本身，客戶管雲端入面嘅數據同存取。",
+        "用官方 exam guide 對應範疇核對學習重點。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "雲端",
+          "en": "Cloud",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "cdl-q5",
+          "q": "（自創練習題）責任分工下，邊樣係客戶責任？",
+          "options": [
+            "管理用戶存取權限",
+            "維護數據中心電力",
+            "更換硬碟",
+            "鋪海底電纜"
+          ],
+          "answer": 0,
+          "explain": "存取管理係客戶責任。",
+          "errorType": "concept"
+        },
+        {
+          "id": "trust-security-extra1",
+          "q": "（自創練習題）關於「信任與保安 (Trust and Security)」，邊句最正確？",
+          "options": [
+            "責任分工：Google 管雲端本身，客戶管雲端入面嘅數據同存取。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：責任分工：Google 管雲端本身，客戶管雲端入面嘅數據同存取。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "信任與保安 (Trust and Security)重點？",
+          "back": "責任分工：Google 管雲端本身，客戶管雲端入面嘅數據同存取。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "責任分工：Google 管雲端本身，客戶管雲端入面嘅數據同存取。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Cloud",
+              "zh": "雲端",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "責任分工：Google 管雲端本身，客戶管雲端入面嘅數據同存取。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "searchKeywords": [
+            "Cloud Digital Leader Trust and Security with Google Cloud"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "管理需求",
+              "keywords": "keywords",
+              "answer": "對應雲端服務"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "operations",
+      "title": "營運擴展 (Scaling Operations)",
+      "weight": 10,
+      "blueprintDomain": "Scaling with Google Cloud Operations",
+      "estimatedMinutes": 360,
+      "theory": [
+        "SRE 用 SLO/錯誤預算平衡可靠同發布速度。",
+        "用官方 exam guide 對應範疇核對學習重點。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "雲端",
+          "en": "Cloud",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "cdl-q6",
+          "q": "（自創練習題）錯誤預算用完通常應該？",
+          "options": [
+            "暫停新功能、專注可靠性",
+            "加快發布",
+            "刪監控",
+            "唔理"
+          ],
+          "answer": 0,
+          "explain": "預算完先保可靠。",
+          "errorType": "concept"
+        },
+        {
+          "id": "operations-extra1",
+          "q": "（自創練習題）關於「營運擴展 (Scaling Operations)」，邊句最正確？",
+          "options": [
+            "SRE 用 SLO/錯誤預算平衡可靠同發布速度。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：SRE 用 SLO/錯誤預算平衡可靠同發布速度。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "營運擴展 (Scaling Operations)重點？",
+          "back": "SRE 用 SLO/錯誤預算平衡可靠同發布速度。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "SRE 用 SLO/錯誤預算平衡可靠同發布速度。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Cloud",
+              "zh": "雲端",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "SRE 用 SLO/錯誤預算平衡可靠同發布速度。",
+            "用官方 exam guide 對應範疇核對學習重點。"
+          ],
+          "searchKeywords": [
+            "Cloud Digital Leader Scaling with Google Cloud Operations"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "管理需求",
+              "keywords": "keywords",
+              "answer": "對應雲端服務"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "google-cdl-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "google-cdl-demo-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "google-cdl-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}

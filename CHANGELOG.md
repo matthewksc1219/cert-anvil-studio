@@ -1,0 +1,15 @@
+# Changelog
+## v1.1.0（2026-12-19）
+- 配合其他官方考試設計：核實 Microsoft AZ-900/AI-901/AZ-802、Cisco CCNA v1.1、AWS AI Practitioner、Google Cloud Digital Leader/Generative AI Leader 官方格式（時長/題數/題型/合格/語言/交付/blueprint 權重/官方連結，標核實日期）；AI-901/AI-103 已上線取代 AI-900/AI-102 編號（退休確實日期未由官方原文核實，唔寫死）；AWS Cloud Practitioner/CompTIA/PMI/ITIL 官方數字未核實如實標示。
+- Schema 升 1.1（向後相容 1.0）：新增 examFormat、toolbox、modules[].tabs 五分頁、mockExams、flashcards、題型 single/multi/yesno/case/ordering、五層剖析詳解；驗證器+JSON Schema 同步。
+- 溫習資源標準格式 Academy Format（docs/ACADEMY_FORMAT.md）：頂部配速列（倒數/衝刺紅色/完成%/每日配速/進度燈/今日模塊）、四大專區 A 工具箱/B 模塊/C 模擬考場/D 翻卡錯題本、桌面左導航+iPad/手機抽屜目錄、範本包作者提示詞範本。
+- 今日批次新增 8 包（AZ-900、AWS AI Practitioner、Google GenAI Leader、Google CDL、AWS Cloud Practitioner、CompTIA Security+、Network+、ITIL 4），總數 12 包；AZ-802 升級 10 模塊完整示範；CCNA 對齊官方六範疇權重；AI 包更新 AI-901。
+- 官方考試目錄（一般卡片/進階比較表、免責聲明）、模擬考官方比例計時+flag+回顧清單+不可返回+60 秒卡題提醒+blueprint 範疇報告+弱點傳送門、翻卡按模塊篩選+Anki 分號 CSV+錯題三段式重練。
+- docs/EXAM_ROADMAP.md：已完成清單+待加入優先次序（AZ-104、CyberOps、DevNet、AWS SAA、Google ACE、ISC2 CC、PMI CAPM/PMP、AI-103）+深化計劃，供每週排程跟進。
+## v1.0.0（2026-12-19）
+- 首版：由 AZ-802／CCNA 平台抽取引擎，定位底層備考核心＋範本包格式（schemaVersion 1.0，含 certification/prerequisites/pathway/estimatedHours/tags 路線欄位）。
+- 內置 4 個示範包：CCNA、AZ-802、AI 證書（Azure AI Fundamentals 類）、空白通用範本；自創練習題，嚴禁 dumps。
+- 配速、每日任務、模塊五分頁、模擬考錯因分類、翻卡 1/3/7/14/30 日、錯題本、掌握度、信心備考、術語拆解。
+- 雙模式、三語、無障礙（字體三檔/高對比/減少動畫/低刺激/朗讀）、全站無廣告、PWA 離線。
+- AI 本機分析＋最多 5 個自帶 Agent（本地/免費優先，Key 只存裝置，匯出剔除）。
+- 整合介面：?pack=、postMessage、localStorage 交接、進度匯出格式文件化。

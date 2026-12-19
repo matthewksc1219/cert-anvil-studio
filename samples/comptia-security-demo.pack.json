@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.1",
+  "id": "comptia-security-demo",
+  "name": "CompTIA Security+ 示範包（官方格式待核實）",
+  "certification": {
+    "name": "CompTIA Security+",
+    "vendor": "CompTIA",
+    "level": "",
+    "officialSyllabusUrl": "https://www.comptia.org/certifications/security",
+    "examLanguage": "未核實",
+    "passingScore": "未核實",
+    "durationMinutes": null
+  },
+  "prerequisites": [],
+  "pathway": {
+    "stage": "security-foundation",
+    "order": 2,
+    "next": []
+  },
+  "estimatedHours": 40,
+  "tags": [
+    "security",
+    "comptia"
+  ],
+  "resources": [
+    {
+      "title": "CompTIA Security+ 官方頁",
+      "url": "https://www.comptia.org/certifications/security"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": null,
+    "durationNote": "官方格式數字未核實（2026-12-19 官方頁擷取未成功）；examFormat 留空用預設比例，唔填估計數字，待每週排程核實後補。",
+    "questionCount": null,
+    "questionCountNote": "官方格式數字未核實（2026-12-19 官方頁擷取未成功）；examFormat 留空用預設比例，唔填估計數字，待每週排程核實後補。",
+    "questionTypes": [
+      "single",
+      "multi"
+    ],
+    "passingScore": "未核實（以官方為準）",
+    "languages": [
+      "未核實"
+    ],
+    "delivery": "未核實",
+    "retakePolicy": "以官方政策為準（未核實）",
+    "blueprint": [],
+    "blueprintNote": "官方範疇權重未核實；模塊權重只係練習分配，唔係官方權重。",
+    "officialLinks": [
+      {
+        "title": "CompTIA Security+ 官方頁",
+        "url": "https://www.comptia.org/certifications/security"
+      }
+    ],
+    "lastVerified": "",
+    "status": "官方格式未核實（待每週排程核實）"
+  },
+  "toolbox": {
+    "mindset": [
+      "CIA 同零信任係地基。",
+      "官方格式未核實，唔背坊間數字。"
+    ],
+    "quickTables": [
+      {
+        "title": "誠實紅線",
+        "rows": [
+          [
+            "官方時長/題數/合格分",
+            "未核實，唔估"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "見到坊間數字",
+        "action": "唔採用，等官方核實"
+      }
+    ],
+    "resources": [
+      {
+        "title": "CompTIA Security+ 官方頁",
+        "url": "https://www.comptia.org/certifications/security"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "sec-concepts",
+      "title": "保安概念 (Security Concepts)",
+      "weight": 25,
+      "blueprintDomain": "保安概念 (Security Concepts)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "CIA 三要素：機密性、完整性、可用性。",
+        "零信任：永不信任、永遠驗證。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "機密性",
+          "en": "Confidentiality",
+          "note": ""
+        },
+        {
+          "zh": "零信任",
+          "en": "Zero Trust",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "sec-q1",
+          "q": "（自創練習題）加密主要保護 CIA 邊一項？",
+          "options": [
+            "機密性",
+            "可用性",
+            "速度",
+            "成本"
+          ],
+          "answer": 0,
+          "explain": "加密防未授權閱讀。",
+          "errorType": "concept"
+        },
+        {
+          "id": "sec-q2",
+          "q": "（自創練習題）零信任核心原則係？",
+          "options": [
+            "永不信任、永遠驗證",
+            "內網全部信任",
+            "唔使驗證",
+            "只靠防火牆"
+          ],
+          "answer": 0,
+          "explain": "每次存取都要驗證。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "CIA？",
+          "back": "機密/完整/可用"
+        },
+        {
+          "front": "零信任？",
+          "back": "永不信任永遠驗證"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "CIA 三要素：機密性、完整性、可用性。",
+            "零信任：永不信任、永遠驗證。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Confidentiality",
+              "zh": "機密性",
+              "example": ""
+            },
+            {
+              "en": "Zero Trust",
+              "zh": "零信任",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "CIA 三要素：機密性、完整性、可用性。",
+            "零信任：永不信任、永遠驗證。"
+          ],
+          "searchKeywords": [
+            "Security+ concepts"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "數據唔俾人偷睇",
+              "keywords": "confidentiality / encryption",
+              "answer": "加密"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "sec-threats",
+      "title": "威脅與漏洞 (Threats and Vulnerabilities)",
+      "weight": 25,
+      "blueprintDomain": "威脅與漏洞 (Threats and Vulnerabilities)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "釣魚用假電郵呃憑證；勒索軟件加密檔案勒索。",
+        "修補管理減已知漏洞被利用機會。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "釣魚",
+          "en": "Phishing",
+          "note": ""
+        },
+        {
+          "zh": "勒索軟件",
+          "en": "Ransomware",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "sec-q3",
+          "q": "（自創練習題）假冒銀行電郵呃密碼係？",
+          "options": [
+            "釣魚",
+            "備份",
+            "加密",
+            "負載平衡"
+          ],
+          "answer": 0,
+          "explain": "社交工程釣魚。",
+          "errorType": "term"
+        },
+        {
+          "id": "sec-q4",
+          "q": "（自創練習題）減低已知漏洞風險最直接係？",
+          "options": [
+            "及時修補更新",
+            "改桌面背景",
+            "加大螢幕",
+            "停用備份"
+          ],
+          "answer": 0,
+          "explain": "修補堵漏洞。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "釣魚防範？",
+          "back": "核對寄件者+唔撳可疑連結+MFA"
+        },
+        {
+          "front": "勒索防範？",
+          "back": "離線備份+修補+最小權限"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "釣魚用假電郵呃憑證；勒索軟件加密檔案勒索。",
+            "修補管理減已知漏洞被利用機會。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Phishing",
+              "zh": "釣魚",
+              "example": ""
+            },
+            {
+              "en": "Ransomware",
+              "zh": "勒索軟件",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "釣魚用假電郵呃憑證；勒索軟件加密檔案勒索。",
+            "修補管理減已知漏洞被利用機會。"
+          ],
+          "searchKeywords": [
+            "Security+ threats"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "收到可疑電郵",
+              "keywords": "phishing",
+              "answer": "唔撳連結、舉報"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "sec-arch",
+      "title": "保安架構 (Security Architecture)",
+      "weight": 25,
+      "blueprintDomain": "保安架構 (Security Architecture)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "網絡分段限制橫向移動。",
+        "防火牆/IDS/IPS 分別：阻擋、偵測、阻擋入侵。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "分段",
+          "en": "Segmentation",
+          "note": ""
+        },
+        {
+          "zh": "入侵防禦",
+          "en": "IPS",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "sec-q5",
+          "q": "（自創練習題）將訪客網絡同內部系統分開係？",
+          "options": [
+            "網絡分段",
+            "備份",
+            "加密硬碟",
+            "改密碼"
+          ],
+          "answer": 0,
+          "explain": "分段限影響範圍。",
+          "errorType": "concept"
+        },
+        {
+          "id": "sec-q6",
+          "q": "（自創練習題）邊啲屬保安控制？（揀兩個）",
+          "options": [
+            "MFA",
+            "防火牆規則",
+            "加大字體",
+            "換滑鼠"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "MFA 同防火牆都係控制。",
+          "errorType": "concept",
+          "type": "multi"
+        }
+      ],
+      "cards": [
+        {
+          "front": "分段好處？",
+          "back": "限橫向移動"
+        },
+        {
+          "front": "IDS vs IPS？",
+          "back": "IDS 偵測；IPS 阻擋"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "網絡分段限制橫向移動。",
+            "防火牆/IDS/IPS 分別：阻擋、偵測、阻擋入侵。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Segmentation",
+              "zh": "分段",
+              "example": ""
+            },
+            {
+              "en": "IPS",
+              "zh": "入侵防禦",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "網絡分段限制橫向移動。",
+            "防火牆/IDS/IPS 分別：阻擋、偵測、阻擋入侵。"
+          ],
+          "searchKeywords": [
+            "Security+ architecture"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "訪客 Wi-Fi 隔離",
+              "keywords": "segmentation",
+              "answer": "網絡分段"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "sec-ops",
+      "title": "保安營運 (Security Operations)",
+      "weight": 25,
+      "blueprintDomain": "保安營運 (Security Operations)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "日誌監控同事件回應流程：準備、偵測、遏制、根除、復原、教訓。",
+        "備份要離線副本防勒索。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "事件回應",
+          "en": "Incident Response",
+          "note": ""
+        },
+        {
+          "zh": "遏制",
+          "en": "Containment",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "sec-q7",
+          "q": "（自創練習題）發現入侵後遏制嘅目的係？",
+          "options": [
+            "阻止擴散",
+            "即刻刪日誌",
+            "公開密碼",
+            "停用備份"
+          ],
+          "answer": 0,
+          "explain": "先止血再根除。",
+          "errorType": "concept"
+        },
+        {
+          "id": "sec-q8",
+          "q": "（自創練習題）Yes/No：備份放同一網絡共享就足夠防勒索。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "勒索可加密共享備份，要離線副本。",
+          "errorType": "concept",
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "事件回應次序？",
+          "back": "準備→偵測→遏制→根除→復原→教訓"
+        },
+        {
+          "front": "備份防勒索？",
+          "back": "離線/不可變副本"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "日誌監控同事件回應流程：準備、偵測、遏制、根除、復原、教訓。",
+            "備份要離線副本防勒索。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Incident Response",
+              "zh": "事件回應",
+              "example": ""
+            },
+            {
+              "en": "Containment",
+              "zh": "遏制",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "日誌監控同事件回應流程：準備、偵測、遏制、根除、復原、教訓。",
+            "備份要離線副本防勒索。"
+          ],
+          "searchKeywords": [
+            "Security+ operations"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "中勒索",
+              "keywords": "containment / offline backup",
+              "answer": "遏制+離線還原"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "comptia-security-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 8,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "comptia-security-demo-mock-2",
+      "title": "模擬考卷二（不可返回練習）",
+      "count": 8,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "comptia-security-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}

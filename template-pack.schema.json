@@ -1,0 +1,437 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CertAnvil Template Pack v1.1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "certification",
+    "modules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "certification": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "level": {
+          "type": "string"
+        },
+        "officialSyllabusUrl": {
+          "type": "string"
+        },
+        "examLanguage": {
+          "type": "string"
+        },
+        "passingScore": {
+          "type": "string"
+        },
+        "durationMinutes": {
+          "type": "number"
+        }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pathway": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string"
+        },
+        "order": {
+          "type": "number"
+        },
+        "next": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "estimatedHours": {
+      "type": "number"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "estimatedMinutes": {
+            "type": "number"
+          },
+          "theory": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "url"
+              ]
+            }
+          },
+          "lab": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "caseStudy": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "zh",
+                "en"
+              ]
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "q",
+                "options",
+                "answer"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "q": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "answer": {
+                  "type": [
+                    "integer",
+                    "array"
+                  ],
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minimum": 0
+                },
+                "explain": {
+                  "type": "string"
+                },
+                "errorType": {
+                  "enum": [
+                    "concept",
+                    "term",
+                    "careless",
+                    "time"
+                  ]
+                },
+                "type": {
+                  "enum": [
+                    "single",
+                    "multi",
+                    "yesno",
+                    "case",
+                    "ordering"
+                  ]
+                },
+                "hint": {
+                  "type": "string"
+                },
+                "scenario": {
+                  "type": "string"
+                },
+                "blueprintDomain": {
+                  "type": "string"
+                },
+                "explanationLayers": {
+                  "type": "object",
+                  "properties": {
+                    "answer": {
+                      "type": "string"
+                    },
+                    "why": {
+                      "type": "string"
+                    },
+                    "whyNot": {
+                      "type": "string"
+                    },
+                    "keyword": {
+                      "type": "string"
+                    },
+                    "memory": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "front",
+                "back"
+              ]
+            }
+          },
+          "blueprintDomain": {
+            "type": "string"
+          },
+          "tabs": {
+            "type": "object",
+            "properties": {
+              "theory": {
+                "type": "object"
+              },
+              "video": {
+                "type": "object"
+              },
+              "lab": {
+                "type": "object"
+              },
+              "hkCase": {
+                "type": "object"
+              },
+              "quiz": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "examFormat": {
+      "type": "object",
+      "properties": {
+        "durationMinutes": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "questionCount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "questionTypes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "single",
+              "multi",
+              "yesno",
+              "case",
+              "ordering"
+            ]
+          }
+        },
+        "passingScore": {
+          "type": "string"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delivery": {
+          "type": "string"
+        },
+        "retakePolicy": {
+          "type": "string"
+        },
+        "blueprint": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "domain",
+              "weight"
+            ],
+            "properties": {
+              "domain": {
+                "type": "string"
+              },
+              "weight": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "officialLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "url"
+            ]
+          }
+        },
+        "lastVerified": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "toolbox": {
+      "type": "object",
+      "properties": {
+        "mindset": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quickTables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "rows"
+            ]
+          }
+        },
+        "reflexTable": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "situation",
+              "action"
+            ]
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "url"
+            ]
+          }
+        }
+      }
+    },
+    "mockExams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          },
+          "noReturn": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "flashcards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "front",
+          "back"
+        ]
+      }
+    }
+  }
+}

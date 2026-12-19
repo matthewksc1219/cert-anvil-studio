@@ -1,0 +1,736 @@
+{
+  "schemaVersion": "1.1",
+  "id": "aws-clf-demo",
+  "name": "AWS Certified Cloud Practitioner 示範包（官方格式待核實）",
+  "certification": {
+    "name": "AWS Certified Cloud Practitioner",
+    "vendor": "AWS",
+    "level": "",
+    "officialSyllabusUrl": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+    "examLanguage": "未核實",
+    "passingScore": "未核實",
+    "durationMinutes": null
+  },
+  "prerequisites": [],
+  "pathway": {
+    "stage": "cloud-foundation",
+    "order": 2,
+    "next": []
+  },
+  "estimatedHours": 40,
+  "tags": [
+    "aws",
+    "cloud",
+    "foundational"
+  ],
+  "resources": [
+    {
+      "title": "AWS Cloud Practitioner 官方頁",
+      "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": null,
+    "durationNote": "官方格式數字未核實（2026-12-19 官方頁擷取未成功）；examFormat 留空用預設比例，唔填估計數字，待每週排程核實後補。",
+    "questionCount": null,
+    "questionCountNote": "官方格式數字未核實（2026-12-19 官方頁擷取未成功）；examFormat 留空用預設比例，唔填估計數字，待每週排程核實後補。",
+    "questionTypes": [
+      "single",
+      "multi"
+    ],
+    "passingScore": "未核實（以官方為準）",
+    "languages": [
+      "未核實"
+    ],
+    "delivery": "未核實",
+    "retakePolicy": "以官方政策為準（未核實）",
+    "blueprint": [],
+    "blueprintNote": "官方範疇權重未核實；模塊權重只係練習分配，唔係官方權重。",
+    "officialLinks": [
+      {
+        "title": "AWS Cloud Practitioner 官方頁",
+        "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+      }
+    ],
+    "lastVerified": "",
+    "status": "官方格式未核實（待每週排程核實）"
+  },
+  "toolbox": {
+    "mindset": [
+      "責任分工圖背熟。",
+      "官方數字未核實前，唔好背坊間時長題數。"
+    ],
+    "quickTables": [
+      {
+        "title": "誠實紅線",
+        "rows": [
+          [
+            "官方時長/題數/合格分",
+            "未核實，唔估"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "見到坊間數字",
+        "action": "唔採用，等官方核實"
+      }
+    ],
+    "resources": [
+      {
+        "title": "AWS Cloud Practitioner 官方頁",
+        "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "clf-concepts",
+      "title": "雲端概念 (Cloud Concepts)",
+      "weight": 25,
+      "blueprintDomain": "雲端概念 (Cloud Concepts)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "按用量付費、彈性擴展、全球部署係雲端核心價值。",
+        "責任分工：AWS 管雲端本身，客戶管雲端入面嘅數據同存取。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "彈性",
+          "en": "Elasticity",
+          "note": ""
+        },
+        {
+          "zh": "責任分工",
+          "en": "Shared Responsibility",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "clf-q1",
+          "q": "（自創練習題）邊樣係客戶喺責任分工下嘅責任？",
+          "options": [
+            "管理用戶存取權限",
+            "維護數據中心電力",
+            "更換硬碟",
+            "鋪光纖"
+          ],
+          "answer": 0,
+          "explain": "存取管理係客戶責任。",
+          "errorType": "concept"
+        },
+        {
+          "id": "clf-q2",
+          "q": "（自創練習題）流量突然大增自動加資源，稱為？",
+          "options": [
+            "彈性擴展",
+            "備份",
+            "加密",
+            "稽核"
+          ],
+          "answer": 0,
+          "explain": "按需求伸縮即彈性。",
+          "errorType": "term"
+        }
+      ],
+      "cards": [
+        {
+          "front": "責任分工？",
+          "back": "AWS 管雲端；客戶管雲端內數據/存取"
+        },
+        {
+          "front": "彈性？",
+          "back": "按需求自動伸縮"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "按用量付費、彈性擴展、全球部署係雲端核心價值。",
+            "責任分工：AWS 管雲端本身，客戶管雲端入面嘅數據同存取。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Elasticity",
+              "zh": "彈性",
+              "example": ""
+            },
+            {
+              "en": "Shared Responsibility",
+              "zh": "責任分工",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "按用量付費、彈性擴展、全球部署係雲端核心價值。",
+            "責任分工：AWS 管雲端本身，客戶管雲端入面嘅數據同存取。"
+          ],
+          "searchKeywords": [
+            "AWS Cloud Practitioner concepts"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "唔想買機",
+              "keywords": "pay-as-you-go",
+              "answer": "按用量付費"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "clf-security",
+      "title": "安全與合規 (Security and Compliance)",
+      "weight": 25,
+      "blueprintDomain": "安全與合規 (Security and Compliance)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "IAM 用戶/群組/角色控制存取，最小權限原則。",
+        "MFA 為帳戶加第二重驗證。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "身分存取管理",
+          "en": "IAM",
+          "note": ""
+        },
+        {
+          "zh": "多重驗證",
+          "en": "MFA",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "clf-q3",
+          "q": "（自創練習題）邊種做法最符合最小權限？",
+          "options": [
+            "只俾工作所需權限",
+            "全部人管理員",
+            "共用帳戶",
+            "停用日誌"
+          ],
+          "answer": 0,
+          "explain": "權限越少風險越低。",
+          "errorType": "concept"
+        },
+        {
+          "id": "clf-q4",
+          "q": "（自創練習題）MFA 主要防咩？",
+          "options": [
+            "密碼被盜後直接登入",
+            "硬碟故障",
+            "網絡延遲",
+            "成本上升"
+          ],
+          "answer": 0,
+          "explain": "第二重驗證擋盜用。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "IAM 角色用途？",
+          "back": "俾服務/用戶臨時權限"
+        },
+        {
+          "front": "MFA？",
+          "back": "多重驗證"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "IAM 用戶/群組/角色控制存取，最小權限原則。",
+            "MFA 為帳戶加第二重驗證。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "IAM",
+              "zh": "身分存取管理",
+              "example": ""
+            },
+            {
+              "en": "MFA",
+              "zh": "多重驗證",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "IAM 用戶/群組/角色控制存取，最小權限原則。",
+            "MFA 為帳戶加第二重驗證。"
+          ],
+          "searchKeywords": [
+            "AWS IAM basics"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "怕帳戶被盜",
+              "keywords": "MFA / least privilege",
+              "answer": "多重驗證+最小權限"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "clf-tech",
+      "title": "雲端技術與服務 (Technology and Services)",
+      "weight": 25,
+      "blueprintDomain": "雲端技術與服務 (Technology and Services)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "計算、儲存、資料庫、網絡係四大服務類別。",
+        "物件儲存適合檔案/備份；區塊儲存俾虛擬機磁碟。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "物件儲存",
+          "en": "Object Storage",
+          "note": ""
+        },
+        {
+          "zh": "計算",
+          "en": "Compute",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "clf-q5",
+          "q": "（自創練習題）大量相片檔案長期儲存最適合？",
+          "options": [
+            "物件儲存",
+            "記憶體",
+            "CPU 快取",
+            "打印機"
+          ],
+          "answer": 0,
+          "explain": "物件儲存平同耐用。",
+          "errorType": "concept"
+        },
+        {
+          "id": "clf-q6",
+          "q": "（自創練習題）邊啲屬計算服務概念？（揀兩個）",
+          "options": [
+            "虛擬機",
+            "無伺服器函數",
+            "物件儲存",
+            "域名"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "VM 同函數都係計算。",
+          "errorType": "concept",
+          "type": "multi"
+        }
+      ],
+      "cards": [
+        {
+          "front": "物件儲存用途？",
+          "back": "檔案/備份/靜態網站"
+        },
+        {
+          "front": "無伺服器？",
+          "back": "唔管理伺服器行程式碼"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "計算、儲存、資料庫、網絡係四大服務類別。",
+            "物件儲存適合檔案/備份；區塊儲存俾虛擬機磁碟。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Object Storage",
+              "zh": "物件儲存",
+              "example": ""
+            },
+            {
+              "en": "Compute",
+              "zh": "計算",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "計算、儲存、資料庫、網絡係四大服務類別。",
+            "物件儲存適合檔案/備份；區塊儲存俾虛擬機磁碟。"
+          ],
+          "searchKeywords": [
+            "AWS services overview"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "存大量檔案",
+              "keywords": "object storage",
+              "answer": "物件儲存"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "clf-billing",
+      "title": "帳單與支援 (Billing and Support)",
+      "weight": 25,
+      "blueprintDomain": "帳單與支援 (Billing and Support)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "預算警報防超支；標籤分攤成本到部門。",
+        "支援計劃級別影響回應時間同服務範圍。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "預算警報",
+          "en": "Budget Alert",
+          "note": ""
+        },
+        {
+          "zh": "標籤",
+          "en": "Tag",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "clf-q7",
+          "q": "（自創練習題）想知邊個部門用最多雲端費，用咩？",
+          "options": [
+            "成本標籤分攤",
+            "改密碼",
+            "加大記憶體",
+            "停用監控"
+          ],
+          "answer": 0,
+          "explain": "標籤分部門計成本。",
+          "errorType": "concept"
+        },
+        {
+          "id": "clf-q8",
+          "q": "（自創練習題）Yes/No：預算警報可以自動停晒所有服務防超支。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "警報係通知，唔係自動停服務保證。",
+          "errorType": "concept",
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "防超支？",
+          "back": "預算+警報+標籤"
+        },
+        {
+          "front": "標籤用途？",
+          "back": "分攤/管理資源"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "預算警報防超支；標籤分攤成本到部門。",
+            "支援計劃級別影響回應時間同服務範圍。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Budget Alert",
+              "zh": "預算警報",
+              "example": ""
+            },
+            {
+              "en": "Tag",
+              "zh": "標籤",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "預算警報防超支；標籤分攤成本到部門。",
+            "支援計劃級別影響回應時間同服務範圍。"
+          ],
+          "searchKeywords": [
+            "AWS billing basics"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "怕超支",
+              "keywords": "budget alert",
+              "answer": "預算警報"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "aws-clf-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 8,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "aws-clf-demo-mock-2",
+      "title": "模擬考卷二（不可返回練習）",
+      "count": 8,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "aws-clf-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}

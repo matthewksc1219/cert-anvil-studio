@@ -1,0 +1,718 @@
+{
+  "schemaVersion": "1.1",
+  "id": "az900-demo",
+  "name": "Microsoft AZ-900 Azure Fundamentals 示範包",
+  "certification": {
+    "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+    "vendor": "Microsoft",
+    "level": "Fundamentals",
+    "officialSyllabusUrl": "https://aka.ms/AZ900-StudyGuide",
+    "examLanguage": "以官方為準",
+    "passingScore": "700 / 1000",
+    "durationMinutes": null
+  },
+  "prerequisites": [
+    "基本電腦操作"
+  ],
+  "pathway": {
+    "stage": "cloud-foundation",
+    "order": 1,
+    "next": []
+  },
+  "estimatedHours": 30,
+  "tags": [
+    "microsoft",
+    "azure",
+    "cloud",
+    "fundamentals"
+  ],
+  "resources": [
+    {
+      "title": "AZ-900 官方考試頁",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-900/"
+    },
+    {
+      "title": "AZ-900 官方 Study Guide",
+      "url": "https://aka.ms/AZ900-StudyGuide"
+    },
+    {
+      "title": "Microsoft 官方免費 Practice Assessment 清單",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+    },
+    {
+      "title": "Azure Fundamentals 學習路徑",
+      "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": null,
+    "durationNote": "官方文字頁未顯示（未核實）",
+    "questionCount": null,
+    "questionCountNote": "官方未公布固定題數（未核實）",
+    "questionTypes": [
+      "single",
+      "multi",
+      "yesno",
+      "case"
+    ],
+    "passingScore": "700 / 1000",
+    "languages": [
+      "以官方 Schedule Exam 頁為準（未核實完整清單）"
+    ],
+    "delivery": "以官方為準（未核實）",
+    "retakePolicy": "以 Microsoft 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Describe cloud concepts",
+        "weight": 27.5
+      },
+      {
+        "domain": "Describe Azure architecture and services",
+        "weight": 37.5
+      },
+      {
+        "domain": "Describe Azure management and governance",
+        "weight": 32.5
+      }
+    ],
+    "blueprintNote": "官方範圍 25–30 / 35–40 / 30–35%（2026-07-20 版），中位數供練習加權。",
+    "officialLinks": [
+      {
+        "title": "AZ-900 官方考試頁",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-900/"
+      },
+      {
+        "title": "AZ-900 官方 Study Guide",
+        "url": "https://aka.ms/AZ900-StudyGuide"
+      },
+      {
+        "title": "Microsoft 官方免費 Practice Assessment 清單",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+      },
+      {
+        "title": "Azure Fundamentals 學習路徑",
+        "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "status": "現行（考綱 2026-07-20 版）"
+  },
+  "toolbox": {
+    "mindset": [
+      "責任分工圖背熟：IaaS/PaaS/SaaS 邊個管邊層。",
+      "見到 prevent/enforce 諗 Policy；見到 who can 諗 RBAC。"
+    ],
+    "quickTables": [
+      {
+        "title": "服務模式",
+        "rows": [
+          [
+            "IaaS",
+            "用戶管 OS 以上"
+          ],
+          [
+            "PaaS",
+            "用戶管應用同數據"
+          ],
+          [
+            "SaaS",
+            "用戶只用軟件"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "怕超支",
+        "action": "預算警報+標籤"
+      },
+      {
+        "situation": "怕唔合規",
+        "action": "Azure Policy"
+      }
+    ],
+    "resources": [
+      {
+        "title": "AZ-900 官方考試頁",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-900/"
+      },
+      {
+        "title": "AZ-900 官方 Study Guide",
+        "url": "https://aka.ms/AZ900-StudyGuide"
+      },
+      {
+        "title": "Microsoft 官方免費 Practice Assessment 清單",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+      },
+      {
+        "title": "Azure Fundamentals 學習路徑",
+        "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "cloud-concepts",
+      "title": "雲端概念 (Cloud Concepts)",
+      "weight": 28,
+      "blueprintDomain": "Describe cloud concepts",
+      "estimatedMinutes": 360,
+      "theory": [
+        "CapEx vs OpEx：雲端將資本開支轉營運開支，按用量付費。",
+        "IaaS/PaaS/SaaS 責任分工：越往 SaaS 用戶管理越少。",
+        "高可用、彈性擴展、災難復原係雲端核心好處。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "可擴展性",
+          "en": "Scalability",
+          "note": ""
+        },
+        {
+          "zh": "彈性",
+          "en": "Elasticity",
+          "note": ""
+        },
+        {
+          "zh": "資本開支",
+          "en": "CapEx",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az9-q1",
+          "q": "（自創練習題）邊種係 OpEx 例子？",
+          "options": [
+            "每月雲端訂閱費",
+            "買入伺服器硬件",
+            "裝修機房",
+            "購入十年授權"
+          ],
+          "answer": 0,
+          "explain": "按月付費屬營運開支。",
+          "errorType": "concept",
+          "hint": "題眼：operational expenditure"
+        },
+        {
+          "id": "az9-q2",
+          "q": "（自創練習題）Yes/No：SaaS 用戶要自己維護底層作業系統。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "SaaS 由供應商維護平台同軟件。",
+          "errorType": "concept",
+          "type": "yesno"
+        },
+        {
+          "id": "az9-x",
+          "q": "（自創練習題）邊種雲端模式由供應商管理最多？",
+          "options": [
+            "SaaS",
+            "IaaS",
+            "本地機房",
+            "自建伺服器"
+          ],
+          "answer": 0,
+          "explain": "SaaS 用戶管理最少。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "CapEx vs OpEx？",
+          "back": "CapEx 一次買入；OpEx 按用量付"
+        },
+        {
+          "front": "雲端概念 (Cloud Concepts)重點？",
+          "back": "CapEx vs OpEx：雲端將資本開支轉營運開支，按用量付費。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "CapEx vs OpEx：雲端將資本開支轉營運開支，按用量付費。",
+            "IaaS/PaaS/SaaS 責任分工：越往 SaaS 用戶管理越少。",
+            "高可用、彈性擴展、災難復原係雲端核心好處。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Scalability",
+              "zh": "可擴展性",
+              "example": ""
+            },
+            {
+              "en": "Elasticity",
+              "zh": "彈性",
+              "example": ""
+            },
+            {
+              "en": "CapEx",
+              "zh": "資本開支",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "CapEx vs OpEx：雲端將資本開支轉營運開支，按用量付費。",
+            "IaaS/PaaS/SaaS 責任分工：越往 SaaS 用戶管理越少。",
+            "高可用、彈性擴展、災難復原係雲端核心好處。"
+          ],
+          "searchKeywords": [
+            "AZ-900 cloud concepts"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "唔想買機想按月俾",
+              "keywords": "pay-as-you-go / OpEx",
+              "answer": "雲端訂閱"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "azure-services",
+      "title": "Azure 架構與服務 (Architecture and Services)",
+      "weight": 38,
+      "blueprintDomain": "Describe Azure architecture and services",
+      "estimatedMinutes": 360,
+      "theory": [
+        "Region/AZ：可用區隔離故障，跨區複寫防災難。",
+        "計算：VM、App Service、Functions（無伺服器）取捨。",
+        "儲存：Blob（物件）、Files、Queue、Table 用途分別。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "可用區",
+          "en": "Availability Zone",
+          "note": ""
+        },
+        {
+          "zh": "無伺服器",
+          "en": "Serverless",
+          "note": ""
+        },
+        {
+          "zh": "物件儲存",
+          "en": "Blob Storage",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az9-q3",
+          "q": "（自創練習題）只想行一段事件觸發程式碼、唔管理伺服器，揀咩？",
+          "options": [
+            "Azure Functions",
+            "虛擬機",
+            "專用主機",
+            "本機伺服器"
+          ],
+          "answer": 0,
+          "explain": "Functions 係無伺服器事件驅動。",
+          "errorType": "term",
+          "hint": "題眼：event-driven / serverless"
+        },
+        {
+          "id": "az9-q4",
+          "q": "（自創練習題）邊啲有助高可用？（揀兩個）",
+          "options": [
+            "跨可用區部署",
+            "單一 VM 放單一機架",
+            "負載平衡",
+            "停用監控"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explain": "跨 AZ + 負載平衡減單點故障。",
+          "errorType": "concept",
+          "type": "multi"
+        },
+        {
+          "id": "az9-y",
+          "q": "（自創練習題）想按部門分攤雲端成本，用咩？",
+          "options": [
+            "資源標籤",
+            "改密碼",
+            "加大頻寬",
+            "停用日誌"
+          ],
+          "answer": 0,
+          "explain": "標籤分攤成本。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "AZ 用途？",
+          "back": "同一 Region 內故障隔離"
+        },
+        {
+          "front": "Azure 架構與服務 (Architecture and Services)重點？",
+          "back": "Region/AZ：可用區隔離故障，跨區複寫防災難。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "Region/AZ：可用區隔離故障，跨區複寫防災難。",
+            "計算：VM、App Service、Functions（無伺服器）取捨。",
+            "儲存：Blob（物件）、Files、Queue、Table 用途分別。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Availability Zone",
+              "zh": "可用區",
+              "example": ""
+            },
+            {
+              "en": "Serverless",
+              "zh": "無伺服器",
+              "example": ""
+            },
+            {
+              "en": "Blob Storage",
+              "zh": "物件儲存",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "Region/AZ：可用區隔離故障，跨區複寫防災難。",
+            "計算：VM、App Service、Functions（無伺服器）取捨。",
+            "儲存：Blob（物件）、Files、Queue、Table 用途分別。"
+          ],
+          "searchKeywords": [
+            "AZ-900 Azure services"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "網站唔可以死",
+              "keywords": "high availability / redundancy",
+              "answer": "跨 AZ + 負載平衡"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "governance",
+      "title": "管理與治理 (Management and Governance)",
+      "weight": 34,
+      "blueprintDomain": "Describe Azure management and governance",
+      "estimatedMinutes": 360,
+      "theory": [
+        "Azure Policy 強制規則；RBAC 控制邊個可以做咩。",
+        "成本管理：預算警報、標籤分攤成本。",
+        "Resource Group 係資源管理容器，唔係權限邊界本身。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "角色型存取控制",
+          "en": "RBAC",
+          "note": ""
+        },
+        {
+          "zh": "原則",
+          "en": "Policy",
+          "note": ""
+        },
+        {
+          "zh": "預算警報",
+          "en": "Budget Alert",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az9-q5",
+          "q": "（自創練習題）想防止任何人建立唔合規地區嘅資源，用咩？",
+          "options": [
+            "Azure Policy",
+            "加大預算",
+            "改資源名稱",
+            "停用日誌"
+          ],
+          "answer": 0,
+          "explain": "Policy 可拒絕唔合規部署。",
+          "errorType": "concept",
+          "hint": "題眼：prevent / enforce compliance"
+        },
+        {
+          "id": "governance-extra1",
+          "q": "（自創練習題）關於「管理與治理 (Management and Governance)」，邊句最正確？",
+          "options": [
+            "Azure Policy 強制規則；RBAC 控制邊個可以做咩。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：Azure Policy 強制規則；RBAC 控制邊個可以做咩。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "Policy vs RBAC？",
+          "back": "Policy 管資源規則；RBAC 管人嘅權限"
+        },
+        {
+          "front": "管理與治理 (Management and Governance)重點？",
+          "back": "Azure Policy 強制規則；RBAC 控制邊個可以做咩。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "Azure Policy 強制規則；RBAC 控制邊個可以做咩。",
+            "成本管理：預算警報、標籤分攤成本。",
+            "Resource Group 係資源管理容器，唔係權限邊界本身。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "RBAC",
+              "zh": "角色型存取控制",
+              "example": ""
+            },
+            {
+              "en": "Policy",
+              "zh": "原則",
+              "example": ""
+            },
+            {
+              "en": "Budget Alert",
+              "zh": "預算警報",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "Azure Policy 強制規則；RBAC 控制邊個可以做咩。",
+            "成本管理：預算警報、標籤分攤成本。",
+            "Resource Group 係資源管理容器，唔係權限邊界本身。"
+          ],
+          "searchKeywords": [
+            "AZ-900 governance"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "怕超支",
+              "keywords": "budget / cost alert",
+              "answer": "成本管理預算警報"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "az900-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "az900-demo-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "az900-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}

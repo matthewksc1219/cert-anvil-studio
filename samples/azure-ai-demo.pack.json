@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "1.1",
+  "id": "azure-ai-demo",
+  "name": "Microsoft AI-901 Azure AI Fundamentals 示範包",
+  "certification": {
+    "name": "Microsoft Certified: Azure AI Fundamentals (AI-901)",
+    "vendor": "Microsoft",
+    "level": "Fundamentals",
+    "officialSyllabusUrl": "https://aka.ms/AI901-StudyGuide",
+    "examLanguage": "英文版 2026-04-15 更新；其他語言以官方為準（未核實完整清單）",
+    "passingScore": "700 / 1000",
+    "durationMinutes": null
+  },
+  "prerequisites": [
+    "基本雲端概念",
+    "唔需要編程經驗（入門級）"
+  ],
+  "pathway": {
+    "stage": "ai-foundation",
+    "order": 1,
+    "next": [
+      "azure-ai-engineer",
+      "generative-ai"
+    ]
+  },
+  "estimatedHours": 25,
+  "tags": [
+    "ai",
+    "microsoft",
+    "azure",
+    "generative-ai"
+  ],
+  "resources": [
+    {
+      "title": "AI-901 官方考試頁",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/"
+    },
+    {
+      "title": "AI-901 官方 Study Guide",
+      "url": "https://aka.ms/AI901-StudyGuide"
+    },
+    {
+      "title": "Microsoft 官方免費 Practice Assessment 清單",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+    }
+  ],
+  "modules": [
+    {
+      "id": "ai-workloads",
+      "title": "AI 工作負載與負責任 AI",
+      "weight": 25,
+      "estimatedMinutes": 300,
+      "theory": [
+        "AI 工作負載分類：預測、分類、生成、電腦視覺、自然語言。",
+        "負責任 AI 原則：公平、可靠、私隱、包容、透明、問責。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "將 5 個日常應用分類到 AI 工作負載類型。"
+      ],
+      "caseStudy": "香港零售店用 AI 預測存貨：要檢查訓練數據有冇偏差，唔好歧視某區分店。",
+      "terms": [
+        {
+          "zh": "負責任 AI",
+          "en": "Responsible AI",
+          "note": "公平、私隱、透明等原則。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ai-q1",
+          "q": "（自創練習題）邊項最符合負責任 AI 嘅「透明」原則？",
+          "options": [
+            "向用戶說明系統點樣用佢哋嘅數據做決定",
+            "隱藏模型存在",
+            "只俾管理層睇結果",
+            "唔記錄任何日誌"
+          ],
+          "answer": 0,
+          "explain": "透明即說明數據用途與決策方式。",
+          "errorType": "concept"
+        },
+        {
+          "id": "ai-workloads-extra1",
+          "q": "（自創練習題）關於「AI 工作負載與負責任 AI」，邊句最正確？",
+          "options": [
+            "AI 工作負載分類：預測、分類、生成、電腦視覺、自然語言。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：AI 工作負載分類：預測、分類、生成、電腦視覺、自然語言。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "負責任 AI 六原則？",
+          "back": "公平、可靠安全、私隱保安、包容、透明、問責"
+        },
+        {
+          "front": "AI 工作負載與負責任 AI重點？",
+          "back": "AI 工作負載分類：預測、分類、生成、電腦視覺、自然語言。"
+        }
+      ],
+      "blueprintDomain": "Identify AI concepts and capabilities",
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "AI 工作負載分類：預測、分類、生成、電腦視覺、自然語言。",
+            "負責任 AI 原則：公平、可靠、私隱、包容、透明、問責。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Responsible AI",
+              "zh": "負責任 AI",
+              "example": ""
+            },
+            {
+              "en": "Workload",
+              "zh": "工作負載",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "AI 工作負載分類：預測、分類、生成、電腦視覺、自然語言。",
+            "負責任 AI 原則：公平、可靠、私隱、包容、透明、問責。"
+          ],
+          "searchKeywords": [
+            "AI-901 study guide",
+            "Microsoft Foundry basics"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "將 5 個日常應用分類到 AI 工作負載類型。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念練習：唔使指令，寫低分類理由",
+              "note": "AI-901 重概念+Foundry 實作概念"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "客服自動回覆",
+              "keywords": "generative AI / grounding",
+              "answer": "生成式 AI + RAG"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "ml-basics",
+      "title": "機器學習基礎",
+      "weight": 25,
+      "estimatedMinutes": 360,
+      "theory": [
+        "監督式學習：分類（類別）vs 回歸（數值）。",
+        "訓練／驗證／測試數據分工，防過擬合概念。",
+        "特徵 (Features) 與標籤 (Labels)。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "設計一個預測外賣送達時間嘅回歸問題：列特徵與標籤。"
+      ],
+      "caseStudy": "茶餐廳預測午市人流（回歸）同預測客人會唔會投訴（分類）係兩種問題。",
+      "terms": [
+        {
+          "zh": "過擬合",
+          "en": "Overfitting",
+          "note": "記住訓練數據，泛化差。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ai-q2",
+          "q": "（自創練習題）預測下個月銷售額（金額）屬於邊類問題？",
+          "options": [
+            "回歸",
+            "分類",
+            "分群",
+            "翻譯"
+          ],
+          "answer": 0,
+          "explain": "預測連續數值係回歸。",
+          "errorType": "term"
+        },
+        {
+          "id": "ml-basics-extra1",
+          "q": "（自創練習題）關於「機器學習基礎」，邊句最正確？",
+          "options": [
+            "監督式學習：分類（類別）vs 回歸（數值）。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：監督式學習：分類（類別）vs 回歸（數值）。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "分類 vs 回歸？",
+          "back": "分類出類別；回歸出數值"
+        },
+        {
+          "front": "機器學習基礎重點？",
+          "back": "監督式學習：分類（類別）vs 回歸（數值）。"
+        }
+      ],
+      "blueprintDomain": "Identify AI concepts and capabilities"
+    },
+    {
+      "id": "vision-nlp",
+      "title": "電腦視覺與自然語言",
+      "weight": 25,
+      "estimatedMinutes": 360,
+      "theory": [
+        "影像分類、物件偵測、OCR 分別。",
+        "情感分析、實體識別、翻譯屬 NLP 工作。",
+        "語音轉文字與文字轉語音。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "將收據掃描、客服留言分類、會議字幕對應到 AI 服務類型。"
+      ],
+      "caseStudy": "物業管理公司用 OCR 處理維修單、情感分析睇住戶留言，人工覆核敏感個案。",
+      "terms": [
+        {
+          "zh": "光學字符識別",
+          "en": "OCR",
+          "note": "影像文字轉可編輯文字。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ai-q3",
+          "q": "（自創練習題）喺相片入面框出每部車嘅位置，屬於？",
+          "options": [
+            "物件偵測",
+            "影像分類",
+            "情感分析",
+            "回歸"
+          ],
+          "answer": 0,
+          "explain": "定位多個物件係物件偵測。",
+          "errorType": "concept"
+        },
+        {
+          "id": "vision-nlp-extra1",
+          "q": "（自創練習題）關於「電腦視覺與自然語言」，邊句最正確？",
+          "options": [
+            "影像分類、物件偵測、OCR 分別。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：影像分類、物件偵測、OCR 分別。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "OCR 用途？",
+          "back": "影像中文字轉成可編輯文字"
+        }
+      ],
+      "blueprintDomain": "Implement AI solutions by using Microsoft Foundry"
+    },
+    {
+      "id": "genai",
+      "title": "生成式 AI 基礎",
+      "weight": 25,
+      "estimatedMinutes": 300,
+      "theory": [
+        "大型語言模型 (LLM) 以機率生成文字，會有幻覺。",
+        "提示工程 (Prompt Engineering)：俾足上下文同格式要求。",
+        "檢索增強生成 (RAG)：先查資料再作答，減幻覺。"
+      ],
+      "videos": [
+        {
+          "title": "Microsoft Learn 官方入口",
+          "url": "https://learn.microsoft.com/"
+        }
+      ],
+      "lab": [
+        "寫一個好提示：角色、任務、格式、限制四要素齊全。"
+      ],
+      "caseStudy": "學校行政用生成 AI 草擬通告，必須人手核對日期同人名，唔可直接寄出。",
+      "terms": [
+        {
+          "zh": "幻覺",
+          "en": "Hallucination",
+          "note": "模型生成看似合理但錯誤內容。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ai-q4",
+          "q": "（自創練習題）邊種做法最能減少 LLM 答錯公司內部政策嘅機會？",
+          "options": [
+            "用 RAG 先檢索公司文件再作答並附出處",
+            "加大字體",
+            "叫模型答快啲",
+            "唔俾任何上下文"
+          ],
+          "answer": 0,
+          "explain": "RAG 以真實文件為依據並可核對。",
+          "errorType": "concept"
+        },
+        {
+          "id": "ai-q5",
+          "q": "（自創練習題）邊啲做法有助減少生成式 AI 幻覺？（揀兩個）",
+          "options": [
+            "RAG 檢索可信文件再作答",
+            "要求附出處並核對",
+            "加大隨機性",
+            "唔俾上下文"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "RAG + 出處核對最有效。",
+          "errorType": "concept",
+          "type": "multi",
+          "hint": "題眼：choose two / reduce hallucination"
+        }
+      ],
+      "cards": [
+        {
+          "front": "RAG 點減幻覺？",
+          "back": "先檢索可信文件，再根據文件作答"
+        }
+      ],
+      "blueprintDomain": "Implement AI solutions by using Microsoft Foundry"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": null,
+    "durationNote": "官方文字頁未顯示（未核實）",
+    "questionCount": null,
+    "questionCountNote": "官方未公布固定題數（未核實）",
+    "questionTypes": [
+      "single",
+      "multi",
+      "yesno",
+      "case"
+    ],
+    "passingScore": "700 / 1000",
+    "languages": [
+      "English（2026-04-15 更新）",
+      "其他以官方為準"
+    ],
+    "delivery": "以官方 Schedule Exam 頁為準（未核實）",
+    "retakePolicy": "以 Microsoft 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Identify AI concepts and capabilities",
+        "weight": 42.5
+      },
+      {
+        "domain": "Implement AI solutions by using Microsoft Foundry",
+        "weight": 57.5
+      }
+    ],
+    "blueprintNote": "官方範圍 40–45% / 55–60%，中位數僅供練習加權。AI-901/AI-103 已上線取代 AI-900/AI-102 編號（官方頁核實）；確實退休日期未由官方原文核實，唔寫死。",
+    "officialLinks": [
+      {
+        "title": "AI-901 官方考試頁",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/"
+      },
+      {
+        "title": "AI-901 官方 Study Guide",
+        "url": "https://aka.ms/AI901-StudyGuide"
+      },
+      {
+        "title": "Microsoft 官方免費 Practice Assessment 清單",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "status": "現行（考綱 2026-04-15 版）"
+  },
+  "toolbox": {
+    "mindset": [
+      "先分工作負載類型，再揀服務；唔好見 AI 就揀生成式。",
+      "負責任 AI 六原則係送分題，背熟。"
+    ],
+    "quickTables": [
+      {
+        "title": "負責任 AI",
+        "rows": [
+          [
+            "公平",
+            "可靠安全",
+            "私隱保安"
+          ],
+          [
+            "包容",
+            "透明",
+            "問責"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "答非所問",
+        "action": "查提示上下文→查檢索資料質素→查模型選擇"
+      }
+    ],
+    "resources": [
+      {
+        "title": "AI-901 官方考試頁",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/"
+      },
+      {
+        "title": "AI-901 官方 Study Guide",
+        "url": "https://aka.ms/AI901-StudyGuide"
+      },
+      {
+        "title": "Microsoft 官方免費 Practice Assessment 清單",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+      }
+    ]
+  },
+  "mockExams": [
+    {
+      "id": "ai901-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "ai901-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "ai901-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ]
+}

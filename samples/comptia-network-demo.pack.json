@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.1",
+  "id": "comptia-network-demo",
+  "name": "CompTIA Network+ 示範包（官方格式待核實）",
+  "certification": {
+    "name": "CompTIA Network+",
+    "vendor": "CompTIA",
+    "level": "",
+    "officialSyllabusUrl": "https://www.comptia.org/certifications/network",
+    "examLanguage": "未核實",
+    "passingScore": "未核實",
+    "durationMinutes": null
+  },
+  "prerequisites": [],
+  "pathway": {
+    "stage": "network-foundation",
+    "order": 2,
+    "next": []
+  },
+  "estimatedHours": 40,
+  "tags": [
+    "network",
+    "comptia"
+  ],
+  "resources": [
+    {
+      "title": "CompTIA Network+ 官方頁",
+      "url": "https://www.comptia.org/certifications/network"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": null,
+    "durationNote": "官方格式數字未核實（2026-12-19 官方頁擷取未成功）；examFormat 留空用預設比例，唔填估計數字，待每週排程核實後補。",
+    "questionCount": null,
+    "questionCountNote": "官方格式數字未核實（2026-12-19 官方頁擷取未成功）；examFormat 留空用預設比例，唔填估計數字，待每週排程核實後補。",
+    "questionTypes": [
+      "single",
+      "multi"
+    ],
+    "passingScore": "未核實（以官方為準）",
+    "languages": [
+      "未核實"
+    ],
+    "delivery": "未核實",
+    "retakePolicy": "以官方政策為準（未核實）",
+    "blueprint": [],
+    "blueprintNote": "官方範疇權重未核實；模塊權重只係練習分配，唔係官方權重。",
+    "officialLinks": [
+      {
+        "title": "CompTIA Network+ 官方頁",
+        "url": "https://www.comptia.org/certifications/network"
+      }
+    ],
+    "lastVerified": "",
+    "status": "官方格式未核實（待每週排程核實）"
+  },
+  "toolbox": {
+    "mindset": [
+      "埠號表背熟係送分位。",
+      "排錯一次改一個變量。"
+    ],
+    "quickTables": [
+      {
+        "title": "誠實紅線",
+        "rows": [
+          [
+            "官方時長/題數/合格分",
+            "未核實，唔估"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "見到坊間數字",
+        "action": "唔採用，等官方核實"
+      }
+    ],
+    "resources": [
+      {
+        "title": "CompTIA Network+ 官方頁",
+        "url": "https://www.comptia.org/certifications/network"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "net-concepts",
+      "title": "網絡概念 (Networking Concepts)",
+      "weight": 25,
+      "blueprintDomain": "網絡概念 (Networking Concepts)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "OSI 七層同 TCP/IP 四層對照。",
+        "常用埠：HTTPS 443、DNS 53、DHCP 67/68、SSH 22。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "埠",
+          "en": "Port",
+          "note": ""
+        },
+        {
+          "zh": "協定",
+          "en": "Protocol",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "net-q1",
+          "q": "（自創練習題）HTTPS 用邊個埠？",
+          "options": [
+            "443",
+            "80",
+            "53",
+            "22"
+          ],
+          "answer": 0,
+          "explain": "HTTPS 443。",
+          "errorType": "term"
+        },
+        {
+          "id": "net-q2",
+          "q": "（自創練習題）DNS 用途係？",
+          "options": [
+            "名稱解析成 IP",
+            "加密硬碟",
+            "派發地址",
+            "路由選擇"
+          ],
+          "answer": 0,
+          "explain": "DNS 名稱→IP。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "443？",
+          "back": "HTTPS"
+        },
+        {
+          "front": "53？",
+          "back": "DNS"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "OSI 七層同 TCP/IP 四層對照。",
+            "常用埠：HTTPS 443、DNS 53、DHCP 67/68、SSH 22。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Port",
+              "zh": "埠",
+              "example": ""
+            },
+            {
+              "en": "Protocol",
+              "zh": "協定",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "OSI 七層同 TCP/IP 四層對照。",
+            "常用埠：HTTPS 443、DNS 53、DHCP 67/68、SSH 22。"
+          ],
+          "searchKeywords": [
+            "Network+ ports"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "網站安全連線",
+              "keywords": "HTTPS 443",
+              "answer": "443 埠"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "net-infra",
+      "title": "網絡基建 (Network Infrastructure)",
+      "weight": 25,
+      "blueprintDomain": "網絡基建 (Network Infrastructure)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "交換機二層、路由器三層、AP 無線接入。",
+        "VLAN 分隔廣播域，Trunk 帶多 VLAN。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "交換機",
+          "en": "Switch",
+          "note": ""
+        },
+        {
+          "zh": "中繼鏈路",
+          "en": "Trunk",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "net-q3",
+          "q": "（自創練習題）邊部設備主要做三層路由？",
+          "options": [
+            "路由器",
+            "集線器",
+            "打印機",
+            "顯示器"
+          ],
+          "answer": 0,
+          "explain": "路由器三層。",
+          "errorType": "concept"
+        },
+        {
+          "id": "net-q4",
+          "q": "（自創練習題）Trunk 鏈路特點係？",
+          "options": [
+            "攜帶多個 VLAN",
+            "只帶一個 VLAN",
+            "唔用線",
+            "只供電"
+          ],
+          "answer": 0,
+          "explain": "Trunk 多 VLAN。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "交換機層級？",
+          "back": "二層 MAC"
+        },
+        {
+          "front": "VLAN 好處？",
+          "back": "分隔廣播域"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "交換機二層、路由器三層、AP 無線接入。",
+            "VLAN 分隔廣播域，Trunk 帶多 VLAN。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Switch",
+              "zh": "交換機",
+              "example": ""
+            },
+            {
+              "en": "Trunk",
+              "zh": "中繼鏈路",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "交換機二層、路由器三層、AP 無線接入。",
+            "VLAN 分隔廣播域，Trunk 帶多 VLAN。"
+          ],
+          "searchKeywords": [
+            "Network+ infrastructure"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "部門分開網絡",
+              "keywords": "VLAN",
+              "answer": "劃 VLAN"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "net-ops",
+      "title": "網絡營運 (Network Operations)",
+      "weight": 25,
+      "blueprintDomain": "網絡營運 (Network Operations)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "監控、日誌、備份設定係營運基本。",
+        "變更管理：記錄、審批、回滾計劃。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "監控",
+          "en": "Monitoring",
+          "note": ""
+        },
+        {
+          "zh": "回滾",
+          "en": "Rollback",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "net-q5",
+          "q": "（自創練習題）改設定前最重要準備係？",
+          "options": [
+            "備份現有設定同回滾計劃",
+            "即刻改",
+            "刪日誌",
+            "停監控"
+          ],
+          "answer": 0,
+          "explain": "出事可還原。",
+          "errorType": "concept"
+        },
+        {
+          "id": "net-q6",
+          "q": "（自創練習題）邊啲屬營運工作？（揀兩個）",
+          "options": [
+            "監控告警",
+            "設定備份",
+            "改桌面圖",
+            "買零食"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "監控+備份。",
+          "errorType": "concept",
+          "type": "multi"
+        }
+      ],
+      "cards": [
+        {
+          "front": "變更管理？",
+          "back": "記錄/審批/回滾"
+        },
+        {
+          "front": "監控目的？",
+          "back": "早發現故障"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "監控、日誌、備份設定係營運基本。",
+            "變更管理：記錄、審批、回滾計劃。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Monitoring",
+              "zh": "監控",
+              "example": ""
+            },
+            {
+              "en": "Rollback",
+              "zh": "回滾",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "監控、日誌、備份設定係營運基本。",
+            "變更管理：記錄、審批、回滾計劃。"
+          ],
+          "searchKeywords": [
+            "Network+ operations"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "改設定怕出事",
+              "keywords": "backup / rollback",
+              "answer": "備份+回滾"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "net-trouble",
+      "title": "排錯 (Troubleshooting)",
+      "weight": 25,
+      "blueprintDomain": "排錯 (Troubleshooting)",
+      "estimatedMinutes": 360,
+      "theory": [
+        "排錯方法：定義問題、推測原因、測試、修復、驗證、記錄。",
+        "ping/traceroute/nslookup 分工。"
+      ],
+      "videos": [],
+      "lab": [
+        "概念練習：用自己例子解釋每個要點。"
+      ],
+      "caseStudy": "香港場景轉譯見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "路由追蹤",
+          "en": "Traceroute",
+          "note": ""
+        },
+        {
+          "zh": "延遲",
+          "en": "Latency",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "net-q7",
+          "q": "（自創練習題）想睇封包經過邊啲節點，用？",
+          "options": [
+            "traceroute",
+            "nslookup",
+            "format",
+            "ping 只睇通唔通"
+          ],
+          "answer": 0,
+          "explain": "traceroute 顯示路徑。",
+          "errorType": "term"
+        },
+        {
+          "id": "net-q8",
+          "q": "（自創練習題）Yes/No：排錯應該一次改多個設定加快速度。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "一次改一個先知邊個有效。",
+          "errorType": "concept",
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "ping 用途？",
+          "back": "測連通/延遲"
+        },
+        {
+          "front": "排錯原則？",
+          "back": "一次改一個變量"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "排錯方法：定義問題、推測原因、測試、修復、驗證、記錄。",
+            "ping/traceroute/nslookup 分工。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [
+            {
+              "item": "官方格式",
+              "limit": "未核實，唔好估"
+            }
+          ],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Traceroute",
+              "zh": "路由追蹤",
+              "example": ""
+            },
+            {
+              "en": "Latency",
+              "zh": "延遲",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 掃概念",
+            "1x 跟重點"
+          ],
+          "mustCatch": [
+            "排錯方法：定義問題、推測原因、測試、修復、驗證、記錄。",
+            "ping/traceroute/nslookup 分工。"
+          ],
+          "searchKeywords": [
+            "Network+ troubleshooting"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒；用官方免費資源。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用官方免費資源做概念練習並記錄。"
+          ],
+          "commands": [],
+          "checkpoints": [
+            {
+              "expect": "能講出每步目的同預期結果。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港機構日常場景",
+              "need": "管理需求譯英文關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "網絡慢",
+              "keywords": "latency / traceroute",
+              "answer": "量延遲查路徑"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "comptia-network-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 8,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "comptia-network-demo-mock-2",
+      "title": "模擬考卷二（不可返回練習）",
+      "count": 8,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "comptia-network-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}

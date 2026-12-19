@@ -1,0 +1,936 @@
+{
+  "schemaVersion": "1.1",
+  "id": "aws-aif-demo",
+  "name": "AWS Certified AI Practitioner (AIF-C01) 示範包",
+  "certification": {
+    "name": "AWS Certified AI Practitioner (AIF-C01)",
+    "vendor": "AWS",
+    "level": "Foundational",
+    "officialSyllabusUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+    "examLanguage": "含繁體中文",
+    "passingScore": "700 / 1000",
+    "durationMinutes": 90
+  },
+  "prerequisites": [
+    "基本雲端概念"
+  ],
+  "pathway": {
+    "stage": "ai-foundation",
+    "order": 1,
+    "next": []
+  },
+  "estimatedHours": 40,
+  "tags": [
+    "aws",
+    "ai",
+    "foundational"
+  ],
+  "resources": [
+    {
+      "title": "AWS Certified AI Practitioner 官方頁",
+      "url": "https://aws.amazon.com/certification/certified-ai-practitioner/"
+    },
+    {
+      "title": "AIF-C01 官方 Exam Guide",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": 90,
+    "questionCount": 65,
+    "questionCountNote": "50 計分 + 15 不計分（不標示）",
+    "questionTypes": [
+      "single",
+      "multi"
+    ],
+    "passingScore": "700 / 1000 (scaled 100–1000)",
+    "languages": [
+      "English",
+      "Traditional Chinese（繁體中文）",
+      "Simplified Chinese",
+      "Japanese",
+      "Korean",
+      "其他以官方為準（德文/意大利文 2026-10-15 後退場）"
+    ],
+    "delivery": "Pearson VUE 考場 或 線上監考",
+    "retakePolicy": "以 AWS 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Fundamentals of AI and ML",
+        "weight": 20
+      },
+      {
+        "domain": "Fundamentals of GenAI",
+        "weight": 24
+      },
+      {
+        "domain": "Applications of Foundation Models",
+        "weight": 28
+      },
+      {
+        "domain": "Guidelines for Responsible AI",
+        "weight": 14
+      },
+      {
+        "domain": "Security, Compliance, and Governance for AI Solutions",
+        "weight": 14
+      }
+    ],
+    "officialLinks": [
+      {
+        "title": "AWS Certified AI Practitioner 官方頁",
+        "url": "https://aws.amazon.com/certification/certified-ai-practitioner/"
+      },
+      {
+        "title": "AIF-C01 官方 Exam Guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+      }
+    ],
+    "lastVerified": "2026-12-19",
+    "status": "現行 Foundational（AIF-C01）"
+  },
+  "toolbox": {
+    "mindset": [
+      "65 題 90 分鐘：平均約 83 秒一題，卡題先標記。",
+      "多選題逐個選項判真假，唔好靠感覺。"
+    ],
+    "quickTables": [
+      {
+        "title": "考試紅線",
+        "rows": [
+          [
+            "時長",
+            "90 分鐘"
+          ],
+          [
+            "題數",
+            "65（50 計分）"
+          ],
+          [
+            "合格",
+            "700/1000"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "答公司知識",
+        "action": "RAG"
+      },
+      {
+        "situation": "改模型行為",
+        "action": "微調/提示"
+      }
+    ],
+    "resources": [
+      {
+        "title": "AWS Certified AI Practitioner 官方頁",
+        "url": "https://aws.amazon.com/certification/certified-ai-practitioner/"
+      },
+      {
+        "title": "AIF-C01 官方 Exam Guide",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "ai-ml",
+      "title": "AI 與 ML 基礎 (Fundamentals of AI and ML)",
+      "weight": 20,
+      "blueprintDomain": "Fundamentals of AI and ML",
+      "estimatedMinutes": 360,
+      "theory": [
+        "監督式學習用標籤數據；無監督搵分群結構。",
+        "過擬合：訓練好、真實數據差；要用驗證集把關。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "過擬合",
+          "en": "Overfitting",
+          "note": ""
+        },
+        {
+          "zh": "標籤",
+          "en": "Label",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "aif-q1",
+          "q": "（自創練習題）模型喺訓練數據近乎完美、真實數據好差，係咩問題？",
+          "options": [
+            "過擬合",
+            "欠擬合",
+            "數據太多",
+            "學習率太高必然"
+          ],
+          "answer": 0,
+          "explain": "記住訓練噪音即過擬合。",
+          "errorType": "concept"
+        },
+        {
+          "id": "aif-x",
+          "q": "（自創練習題）邊種數據最適合監督式學習？",
+          "options": [
+            "有標籤數據",
+            "完全無標籤",
+            "隨機噪音",
+            "空白檔"
+          ],
+          "answer": 0,
+          "explain": "監督式要標籤。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "過擬合徵兆？",
+          "back": "訓練好、驗證差"
+        },
+        {
+          "front": "AI 與 ML 基礎 (Fundamentals of AI and ML)重點？",
+          "back": "監督式學習用標籤數據；無監督搵分群結構。"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "監督式學習用標籤數據；無監督搵分群結構。",
+            "過擬合：訓練好、真實數據差；要用驗證集把關。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Overfitting",
+              "zh": "過擬合",
+              "example": ""
+            },
+            {
+              "en": "Label",
+              "zh": "標籤",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "監督式學習用標籤數據；無監督搵分群結構。",
+            "過擬合：訓練好、真實數據差；要用驗證集把關。"
+          ],
+          "searchKeywords": [
+            "AIF-C01 AI ML fundamentals"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "預測客戶流失",
+              "keywords": "classification",
+              "answer": "監督式分類"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "genai",
+      "title": "生成式 AI 基礎 (Fundamentals of GenAI)",
+      "weight": 24,
+      "blueprintDomain": "Fundamentals of GenAI",
+      "estimatedMinutes": 360,
+      "theory": [
+        "基礎模型 (Foundation Model) 大規模預訓練再適配任務。",
+        "Token、上下文視窗、溫度影響生成行為。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "基礎模型",
+          "en": "Foundation Model",
+          "note": ""
+        },
+        {
+          "zh": "詞元",
+          "en": "Token",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "aif-q2",
+          "q": "（自創練習題）溫度 (temperature) 調高通常令輸出點？",
+          "options": [
+            "更多樣/隨機",
+            "更確定",
+            "更短",
+            "更準確必然"
+          ],
+          "answer": 0,
+          "explain": "溫度高隨機性高。",
+          "errorType": "term"
+        },
+        {
+          "id": "genai-extra1",
+          "q": "（自創練習題）關於「生成式 AI 基礎 (Fundamentals of GenAI)」，邊句最正確？",
+          "options": [
+            "基礎模型 (Foundation Model) 大規模預訓練再適配任務。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：基礎模型 (Foundation Model) 大規模預訓練再適配任務。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "溫度高低？",
+          "back": "高=多樣；低=穩定"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "基礎模型 (Foundation Model) 大規模預訓練再適配任務。",
+            "Token、上下文視窗、溫度影響生成行為。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Foundation Model",
+              "zh": "基礎模型",
+              "example": ""
+            },
+            {
+              "en": "Token",
+              "zh": "詞元",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "基礎模型 (Foundation Model) 大規模預訓練再適配任務。",
+            "Token、上下文視窗、溫度影響生成行為。"
+          ],
+          "searchKeywords": [
+            "AIF-C01 GenAI"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "寫文案要創意",
+              "keywords": "higher temperature",
+              "answer": "調高溫度"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "fm-apps",
+      "title": "基礎模型應用 (Applications of Foundation Models)",
+      "weight": 28,
+      "blueprintDomain": "Applications of Foundation Models",
+      "estimatedMinutes": 360,
+      "theory": [
+        "RAG：檢索企業文件再生成，減幻覺、可附出處。",
+        "提示工程：俾角色、上下文、格式、例子。",
+        "微調 vs RAG：改行為用微調，補知識用 RAG。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "檢索增強生成",
+          "en": "RAG",
+          "note": ""
+        },
+        {
+          "zh": "微調",
+          "en": "Fine-tuning",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "aif-q3",
+          "q": "（自創練習題）情境：客服機械人要答公司最新政策，唔可以作大。最佳做法？",
+          "options": [
+            "RAG 檢索政策文件再作答",
+            "加大溫度",
+            "唔俾上下文",
+            "叫模型估"
+          ],
+          "answer": 0,
+          "explain": "RAG 以真實文件為據。",
+          "errorType": "concept",
+          "type": "case",
+          "scenario": "香港保險公司客服機械人經常引用舊政策，管理層要求答案必須跟最新文件。"
+        },
+        {
+          "id": "aif-q4",
+          "q": "（自創練習題）邊啲係好提示嘅元素？（揀兩個）",
+          "options": [
+            "清楚格式要求",
+            "提供例子",
+            "含糊一句",
+            "矛盾指令"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "格式+例子令輸出穩定。",
+          "errorType": "concept",
+          "type": "multi"
+        }
+      ],
+      "cards": [
+        {
+          "front": "RAG vs 微調？",
+          "back": "補知識用 RAG；改行為用微調"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "RAG：檢索企業文件再生成，減幻覺、可附出處。",
+            "提示工程：俾角色、上下文、格式、例子。",
+            "微調 vs RAG：改行為用微調，補知識用 RAG。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "RAG",
+              "zh": "檢索增強生成",
+              "example": ""
+            },
+            {
+              "en": "Fine-tuning",
+              "zh": "微調",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "RAG：檢索企業文件再生成，減幻覺、可附出處。",
+            "提示工程：俾角色、上下文、格式、例子。",
+            "微調 vs RAG：改行為用微調，補知識用 RAG。"
+          ],
+          "searchKeywords": [
+            "AIF-C01 foundation models"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "答公司政策",
+              "keywords": "grounding / RAG",
+              "answer": "檢索增強生成"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "responsible",
+      "title": "負責任 AI (Responsible AI)",
+      "weight": 14,
+      "blueprintDomain": "Guidelines for Responsible AI",
+      "estimatedMinutes": 360,
+      "theory": [
+        "公平、透明、可解釋、私隱係負責任 AI 核心。",
+        "偏見可來自數據、標籤、部署環境。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "偏見",
+          "en": "Bias",
+          "note": ""
+        },
+        {
+          "zh": "透明",
+          "en": "Transparency",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "aif-q5",
+          "q": "（自創練習題）訓練數據長期偏向某一群體，最可能造成？",
+          "options": [
+            "模型偏見",
+            "速度提升",
+            "成本下降必然",
+            "無影響"
+          ],
+          "answer": 0,
+          "explain": "數據偏見傳入模型。",
+          "errorType": "concept"
+        },
+        {
+          "id": "responsible-extra1",
+          "q": "（自創練習題）關於「負責任 AI (Responsible AI)」，邊句最正確？",
+          "options": [
+            "公平、透明、可解釋、私隱係負責任 AI 核心。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：公平、透明、可解釋、私隱係負責任 AI 核心。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "偏見來源？",
+          "back": "數據/標籤/部署"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "公平、透明、可解釋、私隱係負責任 AI 核心。",
+            "偏見可來自數據、標籤、部署環境。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Bias",
+              "zh": "偏見",
+              "example": ""
+            },
+            {
+              "en": "Transparency",
+              "zh": "透明",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "公平、透明、可解釋、私隱係負責任 AI 核心。",
+            "偏見可來自數據、標籤、部署環境。"
+          ],
+          "searchKeywords": [
+            "AIF-C01 responsible AI"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "貸款審批要公平",
+              "keywords": "fairness / bias",
+              "answer": "公平性檢查"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "ai-security",
+      "title": "AI 安全與治理 (Security & Governance)",
+      "weight": 14,
+      "blueprintDomain": "Security, Compliance, and Governance for AI Solutions",
+      "estimatedMinutes": 360,
+      "theory": [
+        "最小權限存取模型同數據；加密傳輸同靜態數據。",
+        "治理：記錄模型版本、數據來源、審批流程。"
+      ],
+      "videos": [],
+      "lab": [
+        "用官方免費資源做一次概念練習並記錄。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "治理",
+          "en": "Governance",
+          "note": ""
+        },
+        {
+          "zh": "加密",
+          "en": "Encryption",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "aif-q6",
+          "q": "（自創練習題）邊種做法最符合 AI 數據治理？",
+          "options": [
+            "記錄數據來源同模型版本",
+            "全部人可改模型",
+            "唔留日誌",
+            "共用帳戶"
+          ],
+          "answer": 0,
+          "explain": "可追溯係治理核心。",
+          "errorType": "concept"
+        },
+        {
+          "id": "ai-security-extra1",
+          "q": "（自創練習題）關於「AI 安全與治理 (Security & Governance)」，邊句最正確？",
+          "options": [
+            "最小權限存取模型同數據；加密傳輸同靜態數據。",
+            "呢個範疇唔使學",
+            "官方考試唔會考概念",
+            "只需背坊間數字"
+          ],
+          "answer": 0,
+          "explain": "正確要點：最小權限存取模型同數據；加密傳輸同靜態數據。",
+          "errorType": "concept"
+        }
+      ],
+      "cards": [
+        {
+          "front": "治理核心？",
+          "back": "可追溯+審批+最小權限"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "最小權限存取模型同數據；加密傳輸同靜態數據。",
+            "治理：記錄模型版本、數據來源、審批流程。"
+          ],
+          "officialExcerpts": [],
+          "redLines": [],
+          "diagram": {
+            "title": "",
+            "nodes": []
+          },
+          "vocab": [
+            {
+              "en": "Governance",
+              "zh": "治理",
+              "example": ""
+            },
+            {
+              "en": "Encryption",
+              "zh": "加密",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "最小權限存取模型同數據；加密傳輸同靜態數據。",
+            "治理：記錄模型版本、數據來源、審批流程。"
+          ],
+          "searchKeywords": [
+            "AIF-C01 security governance"
+          ],
+          "sandbox": {
+            "title": "",
+            "url": "",
+            "note": "此範本包未提供沙盒連結；用官方免費學習路徑代替。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "跟官方學習路徑完成對應章節練習。"
+          ],
+          "commands": [
+            {
+              "cmd": "# 概念型考試：以官方練習為主",
+              "note": ""
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄。"
+            }
+          ],
+          "blindTyping": {
+            "target": "",
+            "hint": "此範本包未提供盲打目標。"
+          },
+          "spotError": {
+            "prompt": "",
+            "options": [],
+            "answer": 0,
+            "explain": ""
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企／學校／機構日常場景",
+              "need": "將管理需求翻譯成英文題幹關鍵字再選功能。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "邊個改過模型",
+              "keywords": "audit trail / lineage",
+              "answer": "稽核追蹤"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "aws-aif-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "aws-aif-demo-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 10,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "aws-aif-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": []
+}
