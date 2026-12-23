@@ -1,0 +1,1897 @@
+{
+  "schemaVersion": "1.1",
+  "id": "az104-demo",
+  "name": "Microsoft AZ-104 Azure Administrator 示範包",
+  "certification": {
+    "name": "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+    "vendor": "Microsoft",
+    "level": "Associate",
+    "officialSyllabusUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+    "examLanguage": "以官方 Schedule Exam 頁為準（未核實完整清單）",
+    "passingScore": "700 或以上",
+    "durationMinutes": null
+  },
+  "prerequisites": [
+    "作業系統／網絡／伺服器／虛擬化基礎",
+    "PowerShell／Azure CLI／Azure 入口網站經驗（官方考生簡介）"
+  ],
+  "pathway": {
+    "stage": "azure-administrator",
+    "order": 2,
+    "next": []
+  },
+  "estimatedHours": 80,
+  "tags": [
+    "microsoft",
+    "azure",
+    "cloud",
+    "administrator"
+  ],
+  "resources": [
+    {
+      "title": "AZ-104 官方 Study Guide（考綱 2026-04-17 版）",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+    },
+    {
+      "title": "AZ-104 官方免費 Practice Assessment（Microsoft Learn）",
+      "url": "https://aka.ms/AZ104-LearnPA"
+    },
+    {
+      "title": "Microsoft 官方免費 Practice Assessment 清單",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": null,
+    "durationNote": "官方 Study Guide 未列時長（未核實，唔估數字）",
+    "questionCount": null,
+    "questionCountNote": "官方未公布固定題數（未核實）",
+    "questionTypes": [
+      "single",
+      "multi",
+      "yesno",
+      "case",
+      "ordering"
+    ],
+    "passingScore": "700 或以上",
+    "languages": [
+      "以官方 Schedule Exam 頁為準（未核實完整清單）；官方指如考試無首選語言可申請額外 30 分鐘"
+    ],
+    "delivery": "以官方為準（未核實）",
+    "retakePolicy": "以 Microsoft 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Manage Azure identities and governance",
+        "weight": 22.5
+      },
+      {
+        "domain": "Implement and manage storage",
+        "weight": 17.5
+      },
+      {
+        "domain": "Deploy and manage Azure compute resources",
+        "weight": 22.5
+      },
+      {
+        "domain": "Implement and manage virtual networking",
+        "weight": 17.5
+      },
+      {
+        "domain": "Monitor and maintain Azure resources",
+        "weight": 12.5
+      }
+    ],
+    "blueprintNote": "官方範圍 20–25 / 15–20 / 20–25 / 15–20 / 10–15%（考綱 2026-04-17 版），中位數供練習加權。",
+    "officialLinks": [
+      {
+        "title": "AZ-104 官方 Study Guide（考綱 2026-04-17 版）",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+      },
+      {
+        "title": "AZ-104 官方免費 Practice Assessment（Microsoft Learn）",
+        "url": "https://aka.ms/AZ104-LearnPA"
+      },
+      {
+        "title": "Microsoft 官方免費 Practice Assessment 清單",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+      }
+    ],
+    "lastVerified": "2026-12-23",
+    "status": "現行（考綱 2026-04-17 版；官方指 Associate 認證每年以免費線上評估續期）"
+  },
+  "toolbox": {
+    "mindset": [
+      "先分清管人（RBAC）定管規則（Policy），再睇 scope 繼承。",
+      "見到 prevent/enforce 諗 Policy；limited time access 諗 SAS；without exposing RDP 諗 Bastion。",
+      "每題先圈題眼：least privilege、zero downtime、notify when、failover。"
+    ],
+    "quickTables": [
+      {
+        "title": "五範疇官方權重（2026-04-17 版）",
+        "rows": [
+          [
+            "身分與治理",
+            "20–25%"
+          ],
+          [
+            "儲存",
+            "15–20%"
+          ],
+          [
+            "計算資源",
+            "20–25%"
+          ],
+          [
+            "虛擬網絡",
+            "15–20%"
+          ],
+          [
+            "監控與維護",
+            "10–15%"
+          ]
+        ]
+      },
+      {
+        "title": "易撈亂對照",
+        "rows": [
+          [
+            "Policy vs RBAC",
+            "規則 vs 人嘅權限"
+          ],
+          [
+            "SAS vs 存取金鑰",
+            "限時限權 vs 全權限"
+          ],
+          [
+            "服務端點 vs 私人端點",
+            "經骨幹存取 vs 私人 IP"
+          ],
+          [
+            "備份 vs Site Recovery",
+            "還原數據 vs 成個工作負載故障轉移"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "連唔到 VM",
+        "action": "先睇 NSG 有效安全規則，再用 Network Watcher 測連通"
+      },
+      {
+        "situation": "怕超支",
+        "action": "預算警報＋標籤＋Azure Advisor 建議"
+      },
+      {
+        "situation": "換版怕停機",
+        "action": "App Service 部署槽 staging 後 swap"
+      },
+      {
+        "situation": "出事無人知",
+        "action": "Monitor 警報規則＋動作群組"
+      }
+    ],
+    "resources": [
+      {
+        "title": "AZ-104 官方 Study Guide（考綱 2026-04-17 版）",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+      },
+      {
+        "title": "AZ-104 官方免費 Practice Assessment（Microsoft Learn）",
+        "url": "https://aka.ms/AZ104-LearnPA"
+      },
+      {
+        "title": "Microsoft 官方免費 Practice Assessment 清單",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "identity-governance",
+      "title": "身分與治理 (Identities and Governance)",
+      "weight": 24,
+      "blueprintDomain": "Manage Azure identities and governance",
+      "estimatedMinutes": 720,
+      "theory": [
+        "Microsoft Entra ID 管用戶／群組／外部用戶／SSPR；Azure RBAC 管「邊個喺邊個 scope 可以做咩」，scope 由管理群組→訂閱→資源群組→資源逐層繼承。",
+        "Azure Policy 管「資源要符合咩規則」（可拒絕唔合規部署）；RBAC 管人嘅權限，兩者唔好撈亂。",
+        "資源鎖（CanNotDelete／ReadOnly）防誤刪誤改；標籤（tags）分攤成本同分類；預算警報＋Azure Advisor 管成本。",
+        "管理群組（management group）喺訂閱之上統一套 Policy／RBAC，適合多訂閱機構。"
+      ],
+      "videos": [],
+      "lab": [
+        "喺自己訂閱建立練習資源群組 rg-az104-lab（揀近香港地區）。",
+        "Entra ID 建立測試用戶同群組，將群組加入資源群組 Reader 角色，檢查「存取控制 (IAM)」顯示。",
+        "套用一條內建 Policy（例如只准某地區）並嘗試違規部署，觀察拒絕訊息；完成後刪除練習資源。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "身分目錄",
+          "en": "Microsoft Entra ID",
+          "note": ""
+        },
+        {
+          "zh": "角色指派",
+          "en": "Role Assignment",
+          "note": ""
+        },
+        {
+          "zh": "作用範圍",
+          "en": "Scope",
+          "note": ""
+        },
+        {
+          "zh": "原則強制",
+          "en": "Azure Policy",
+          "note": ""
+        },
+        {
+          "zh": "資源鎖",
+          "en": "Resource Lock",
+          "note": ""
+        },
+        {
+          "zh": "管理群組",
+          "en": "Management Group",
+          "note": ""
+        },
+        {
+          "zh": "自助重設密碼",
+          "en": "Self-Service Password Reset (SSPR)",
+          "note": ""
+        },
+        {
+          "zh": "外部用戶",
+          "en": "External User",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az104-q1",
+          "q": "（自創練習題）一間公司想阻止任何人喺未批准地區建立資源，應該用咩？",
+          "options": [
+            "Azure Policy（deny 效果）",
+            "加大預算警報",
+            "資源標籤",
+            "改資源名稱"
+          ],
+          "answer": 0,
+          "explain": "Policy 可喺部署時拒絕唔合規資源，係「強制規則」嘅工具。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "Azure Policy（deny 效果）",
+            "why": "Policy 可喺部署時拒絕唔合規資源，係「強制規則」嘅工具。",
+            "whyNot": "預算警報只通知唔阻止；標籤只分類；改名唔影響合規。",
+            "keyword": "prevent / enforce / deny deployment",
+            "memory": "Policy 管規則，RBAC 管人。"
+          },
+          "hint": "題眼：prevent / enforce"
+        },
+        {
+          "id": "az104-q2",
+          "q": "（自創練習題）邊啲做法符合最小權限？（揀兩個）",
+          "options": [
+            "喺資源群組 scope 指派 Reader",
+            "喺訂閱 scope 指派 Owner 俾全隊",
+            "用群組指派角色再加成員",
+            "共用一個管理員帳戶"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explain": "scope 越細權限越收窄；用群組管理成員易審計同回收。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "喺資源群組 scope 指派 Reader、用群組指派角色再加成員",
+            "why": "scope 越細權限越收窄；用群組管理成員易審計同回收。",
+            "whyNot": "訂閱 Owner 權限過大；共用帳戶無從追責。",
+            "keyword": "least privilege / scope / group assignment",
+            "memory": "細 scope＋群組，唔好大開 Owner。"
+          },
+          "type": "multi",
+          "hint": "題眼：least privilege"
+        },
+        {
+          "id": "az104-q3",
+          "q": "（自創練習題）Yes/No：喺資源群組指派嘅 RBAC 角色，會自動套用到群組入面日後新建嘅資源。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "RBAC 指派會由 scope 向下繼承，包括之後加入嘅資源。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "RBAC 指派會由 scope 向下繼承，包括之後加入嘅資源。",
+            "whyNot": "唔需要逐個資源重新指派。",
+            "keyword": "inheritance / scope",
+            "memory": "指派一次，scope 內繼承。"
+          },
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "Policy vs RBAC？",
+          "back": "Policy 管資源規則；RBAC 管邊個可以做咩"
+        },
+        {
+          "front": "RBAC scope 繼承次序？",
+          "back": "管理群組→訂閱→資源群組→資源"
+        },
+        {
+          "front": "CanNotDelete 鎖防咩？",
+          "back": "防刪除，仍可修改"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "Microsoft Entra ID 管用戶／群組／外部用戶／SSPR；Azure RBAC 管「邊個喺邊個 scope 可以做咩」，scope 由管理群組→訂閱→資源群組→資源逐層繼承。",
+            "Azure Policy 管「資源要符合咩規則」（可拒絕唔合規部署）；RBAC 管人嘅權限，兩者唔好撈亂。",
+            "資源鎖（CanNotDelete／ReadOnly）防誤刪誤改；標籤（tags）分攤成本同分類；預算警報＋Azure Advisor 管成本。",
+            "管理群組（management group）喺訂閱之上統一套 Policy／RBAC，適合多訂閱機構。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Manage Azure identities and governance",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+              "note": "官方範疇名稱短引；詳情以官方 Study Guide 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "合格分數",
+              "limit": "700 或以上（官方 Study Guide）"
+            },
+            {
+              "item": "範疇權重",
+              "limit": "20–25%（官方 2026-04-17 版）"
+            }
+          ],
+          "diagram": {
+            "title": "身分與治理 (Identities and Governance) 關係圖",
+            "nodes": [
+              {
+                "label": "Microsoft Entra ID",
+                "detail": "身分目錄"
+              },
+              {
+                "label": "Role Assignment",
+                "detail": "角色指派"
+              },
+              {
+                "label": "Scope",
+                "detail": "作用範圍"
+              },
+              {
+                "label": "Azure Policy",
+                "detail": "原則強制"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Microsoft Entra ID",
+              "zh": "身分目錄",
+              "example": ""
+            },
+            {
+              "en": "Role Assignment",
+              "zh": "角色指派",
+              "example": ""
+            },
+            {
+              "en": "Scope",
+              "zh": "作用範圍",
+              "example": ""
+            },
+            {
+              "en": "Azure Policy",
+              "zh": "原則強制",
+              "example": ""
+            },
+            {
+              "en": "Resource Lock",
+              "zh": "資源鎖",
+              "example": ""
+            },
+            {
+              "en": "Management Group",
+              "zh": "管理群組",
+              "example": ""
+            },
+            {
+              "en": "Self-Service Password Reset (SSPR)",
+              "zh": "自助重設密碼",
+              "example": ""
+            },
+            {
+              "en": "External User",
+              "zh": "外部用戶",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方 Study Guide 對應範疇：Manage Azure identities and governance",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "Microsoft Entra ID 管用戶／群組／外部用戶／SSPR；Azure RBAC 管「邊個喺邊個 scope 可以做咩」，scope 由管理群組→訂閱→資源群組→資源逐層繼承。",
+            "Azure Policy 管「資源要符合咩規則」（可拒絕唔合規部署）；RBAC 管人嘅權限，兩者唔好撈亂。",
+            "資源鎖（CanNotDelete／ReadOnly）防誤刪誤改；標籤（tags）分攤成本同分類；預算警報＋Azure Advisor 管成本。"
+          ],
+          "searchKeywords": [
+            "AZ-104 Entra ID RBAC Policy",
+            "AZ-104 management groups governance"
+          ],
+          "sandbox": {
+            "title": "官方免費 Practice Assessment",
+            "url": "https://aka.ms/AZ104-LearnPA",
+            "note": "官方練習評估；真正 Lab 請用自己嘅 Azure 訂閱／免費試用，唔好用生產資源練習。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "喺自己訂閱建立練習資源群組 rg-az104-lab（揀近香港地區）。",
+            "Entra ID 建立測試用戶同群組，將群組加入資源群組 Reader 角色，檢查「存取控制 (IAM)」顯示。",
+            "套用一條內建 Policy（例如只准某地區）並嘗試違規部署，觀察拒絕訊息；完成後刪除練習資源。"
+          ],
+          "commands": [
+            {
+              "cmd": "az group create --name rg-az104-lab --location eastasia",
+              "note": "建立練習資源群組（先確認訂閱同收費）"
+            },
+            {
+              "cmd": "az role assignment list --resource-group rg-az104-lab --output table",
+              "note": "列出該 scope 嘅角色指派"
+            },
+            {
+              "cmd": "az policy assignment list --output table",
+              "note": "列出 Policy 指派"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；做完清理練習資源避免收費。"
+            }
+          ],
+          "blindTyping": {
+            "target": "az role assignment list --resource-group rg-az104-lab",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "Policy 可以拒絕唔合規部署",
+              "RBAC 指派會向下繼承",
+              "標籤可以阻止刪除資源",
+              "資源鎖可以防誤刪"
+            ],
+            "answer": 2,
+            "explain": "標籤只係分類／分攤成本，唔會阻止刪除；防誤刪要用資源鎖。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港學校 IT 組想俾教師只睇自己科組嘅雲端資源，唔想俾全校訂閱權限。",
+              "need": "用科組群組＋資源群組 scope 指派最小角色。"
+            },
+            {
+              "scenario": "社福機構怕同事誤刪捐款系統資源。",
+              "need": "加 CanNotDelete 資源鎖＋RBAC 收窄刪除權限。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "唔准喺未批准地區開資源",
+              "keywords": "prevent / enforce compliance / deny",
+              "answer": "Azure Policy"
+            },
+            {
+              "need": "俾同事只睇唔改",
+              "keywords": "read-only access / least privilege",
+              "answer": "Reader 角色（細 scope）"
+            },
+            {
+              "need": "怕誤刪重要資源",
+              "keywords": "prevent accidental deletion",
+              "answer": "Resource Lock"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "storage",
+      "title": "儲存 (Storage)",
+      "weight": 19,
+      "blueprintDomain": "Implement and manage storage",
+      "estimatedMinutes": 600,
+      "theory": [
+        "儲存帳戶存取：防火牆／虛擬網絡、SAS 權杖（限時限權）、儲存存取原則、存取金鑰、Azure Files 身分型存取。",
+        "冗餘選項由本地到跨地區（LRS／ZRS／GRS 等）取捨成本同災難復原；物件複寫、加密係帳戶層設定。",
+        "Blob 層級（Hot／Cool／Archive）按存取頻率慳成本；生命週期管理自動轉層／刪除；軟刪除＋版本控制防誤刪。",
+        "AzCopy／Storage Explorer 係搬運同管理數據嘅工具，唔係備份策略本身。"
+      ],
+      "videos": [],
+      "lab": [
+        "喺練習資源群組建立儲存帳戶（LRS、加密預設開），建立 Blob 容器同 Azure Files 共用。",
+        "上載測試檔，產生一個 1 小時唯讀 SAS，試用 SAS 讀取；再試用過期／無權限方式確認被拒。",
+        "設定生命週期規則（例如 30 日轉 Cool）同軟刪除保留期；完成後刪除練習資源。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "共用存取簽章",
+          "en": "Shared Access Signature (SAS)",
+          "note": ""
+        },
+        {
+          "zh": "冗餘",
+          "en": "Redundancy",
+          "note": ""
+        },
+        {
+          "zh": "Blob 儲存層級",
+          "en": "Blob Tier",
+          "note": ""
+        },
+        {
+          "zh": "生命週期管理",
+          "en": "Lifecycle Management",
+          "note": ""
+        },
+        {
+          "zh": "軟刪除",
+          "en": "Soft Delete",
+          "note": ""
+        },
+        {
+          "zh": "版本控制",
+          "en": "Versioning",
+          "note": ""
+        },
+        {
+          "zh": "物件複寫",
+          "en": "Object Replication",
+          "note": ""
+        },
+        {
+          "zh": "存取金鑰",
+          "en": "Access Key",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az104-q4",
+          "q": "（自創練習題）要俾外部夥伴喺 2 小時內只讀一個容器，唔想交出帳戶金鑰，應該用咩？",
+          "options": [
+            "SAS 權杖（限時、唯讀）",
+            "帳戶存取金鑰",
+            "管理員密碼",
+            "公開容器俾所有人"
+          ],
+          "answer": 0,
+          "explain": "SAS 可限定權限、資源同到期時間，唔使交金鑰。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "SAS 權杖（限時、唯讀）",
+            "why": "SAS 可限定權限、資源同到期時間，唔使交金鑰。",
+            "whyNot": "金鑰權限過大；密碼唔應分享；公開容器洩露數據。",
+            "keyword": "limited time / read-only / without sharing keys",
+            "memory": "限時限權用 SAS。"
+          },
+          "hint": "題眼：limited access"
+        },
+        {
+          "id": "az104-q5",
+          "q": "（自創練習題）情境：一間香港零售公司將 3 年前嘅收據掃描檔放喺 Blob，好少再開但要保留。用邊種組合最慳成本又合規？",
+          "options": [
+            "生命週期原則自動轉去 Archive 層",
+            "全部放 Hot 層",
+            "刪走舊收據",
+            "每星期人手搬檔"
+          ],
+          "answer": 0,
+          "explain": "生命週期管理可按日數自動轉層，Archive 最平但取回需時，適合好少存取嘅保留檔。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "生命週期原則自動轉去 Archive 層",
+            "why": "生命週期管理可按日數自動轉層，Archive 最平但取回需時，適合好少存取嘅保留檔。",
+            "whyNot": "Hot 最貴；刪除違反保留要求；人手搬易錯。",
+            "keyword": "rarely accessed / retain / minimize cost",
+            "memory": "少開就轉冷層，自動化用 lifecycle。"
+          },
+          "type": "case",
+          "scenario": "香港零售公司要保留舊收據多年、好少查閱、成本優先。"
+        },
+        {
+          "id": "az104-q6",
+          "q": "（自創練習題）Yes/No：啟用 Blob 軟刪除後，被刪嘅 Blob 喺保留期內可以還原。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "軟刪除喺保留期內保留已刪數據可還原，防誤刪。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "軟刪除喺保留期內保留已刪數據可還原，防誤刪。",
+            "whyNot": "唔係即刻永久消失。",
+            "keyword": "recover accidentally deleted",
+            "memory": "軟刪除＝誤刪後悔藥。"
+          },
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "SAS 解決咩問題？",
+          "back": "限時限權存取，唔交帳戶金鑰"
+        },
+        {
+          "front": "Hot/Cool/Archive 點揀？",
+          "back": "按存取頻率：越少開越冷越平、取回越慢"
+        },
+        {
+          "front": "軟刪除＋版本控制防咩？",
+          "back": "誤刪同誤改"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "儲存帳戶存取：防火牆／虛擬網絡、SAS 權杖（限時限權）、儲存存取原則、存取金鑰、Azure Files 身分型存取。",
+            "冗餘選項由本地到跨地區（LRS／ZRS／GRS 等）取捨成本同災難復原；物件複寫、加密係帳戶層設定。",
+            "Blob 層級（Hot／Cool／Archive）按存取頻率慳成本；生命週期管理自動轉層／刪除；軟刪除＋版本控制防誤刪。",
+            "AzCopy／Storage Explorer 係搬運同管理數據嘅工具，唔係備份策略本身。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Implement and manage storage",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+              "note": "官方範疇名稱短引；詳情以官方 Study Guide 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "範疇權重",
+              "limit": "15–20%（官方 2026-04-17 版）"
+            },
+            {
+              "item": "SAS 原則",
+              "limit": "限時、限權、限資源"
+            }
+          ],
+          "diagram": {
+            "title": "儲存 (Storage) 關係圖",
+            "nodes": [
+              {
+                "label": "Shared Access Signature (SAS)",
+                "detail": "共用存取簽章"
+              },
+              {
+                "label": "Redundancy",
+                "detail": "冗餘"
+              },
+              {
+                "label": "Blob Tier",
+                "detail": "Blob 儲存層級"
+              },
+              {
+                "label": "Lifecycle Management",
+                "detail": "生命週期管理"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Shared Access Signature (SAS)",
+              "zh": "共用存取簽章",
+              "example": ""
+            },
+            {
+              "en": "Redundancy",
+              "zh": "冗餘",
+              "example": ""
+            },
+            {
+              "en": "Blob Tier",
+              "zh": "Blob 儲存層級",
+              "example": ""
+            },
+            {
+              "en": "Lifecycle Management",
+              "zh": "生命週期管理",
+              "example": ""
+            },
+            {
+              "en": "Soft Delete",
+              "zh": "軟刪除",
+              "example": ""
+            },
+            {
+              "en": "Versioning",
+              "zh": "版本控制",
+              "example": ""
+            },
+            {
+              "en": "Object Replication",
+              "zh": "物件複寫",
+              "example": ""
+            },
+            {
+              "en": "Access Key",
+              "zh": "存取金鑰",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方 Study Guide 對應範疇：Implement and manage storage",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "儲存帳戶存取：防火牆／虛擬網絡、SAS 權杖（限時限權）、儲存存取原則、存取金鑰、Azure Files 身分型存取。",
+            "冗餘選項由本地到跨地區（LRS／ZRS／GRS 等）取捨成本同災難復原；物件複寫、加密係帳戶層設定。",
+            "Blob 層級（Hot／Cool／Archive）按存取頻率慳成本；生命週期管理自動轉層／刪除；軟刪除＋版本控制防誤刪。"
+          ],
+          "searchKeywords": [
+            "AZ-104 storage SAS redundancy",
+            "AZ-104 blob lifecycle soft delete"
+          ],
+          "sandbox": {
+            "title": "官方免費 Practice Assessment",
+            "url": "https://aka.ms/AZ104-LearnPA",
+            "note": "官方練習評估；真正 Lab 請用自己嘅 Azure 訂閱／免費試用，唔好用生產資源練習。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "喺練習資源群組建立儲存帳戶（LRS、加密預設開），建立 Blob 容器同 Azure Files 共用。",
+            "上載測試檔，產生一個 1 小時唯讀 SAS，試用 SAS 讀取；再試用過期／無權限方式確認被拒。",
+            "設定生命週期規則（例如 30 日轉 Cool）同軟刪除保留期；完成後刪除練習資源。"
+          ],
+          "commands": [
+            {
+              "cmd": "az storage account create --name <unique-name> --resource-group rg-az104-lab --location eastasia --sku Standard_LRS",
+              "note": "建立練習儲存帳戶（名稱要全球唯一）"
+            },
+            {
+              "cmd": "az storage container create --name lab --account-name <unique-name> --auth-mode login",
+              "note": "用身分驗證建立容器"
+            },
+            {
+              "cmd": "az storage account show --name <unique-name> --resource-group rg-az104-lab",
+              "note": "查看帳戶設定"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；做完清理練習資源避免收費。"
+            }
+          ],
+          "blindTyping": {
+            "target": "az storage container create --name lab --auth-mode login",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "SAS 可以設到期時間",
+              "Archive 層取回通常要等",
+              "交出存取金鑰係最安全嘅分享方法",
+              "生命週期原則可以自動轉層"
+            ],
+            "answer": 2,
+            "explain": "存取金鑰權限好大，分享應該用 SAS 或身分型存取。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港會計師樓要俾客戶限時下載審計檔，唔想開帳戶俾佢。",
+              "need": "用限時唯讀 SAS 連結，過期自動失效。"
+            },
+            {
+              "scenario": "學校要保留多年舊相片但好少開。",
+              "need": "Blob 生命週期轉 Archive 慳成本。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "限時俾外人讀檔",
+              "keywords": "limited time access without keys",
+              "answer": "SAS 權杖"
+            },
+            {
+              "need": "舊檔少開想慳錢",
+              "keywords": "rarely accessed / archive tier",
+              "answer": "生命週期轉 Archive"
+            },
+            {
+              "need": "怕同事誤刪檔案",
+              "keywords": "recover deleted blobs",
+              "answer": "軟刪除＋版本控制"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "compute",
+      "title": "計算資源 (Compute)",
+      "weight": 24,
+      "blueprintDomain": "Deploy and manage Azure compute resources",
+      "estimatedMinutes": 720,
+      "theory": [
+        "ARM 範本／Bicep 用嚟以程式碼部署資源：要識睇、改、部署、匯出同轉換，唔使由零寫晒。",
+        "虛擬機：大小、磁碟、可用區／可用性集、VM Scale Sets 擴展；主機加密（encryption at host）。",
+        "容器：Container Registry 存映像、Container Instances 快速行單一容器、Container Apps 行微服務同擴展。",
+        "App Service：計劃（plan）決定運算資源，部署槽（slots）做無停機換版，TLS／自訂域名／備份／網絡設定。"
+      ],
+      "videos": [],
+      "lab": [
+        "用 Azure CLI 喺練習資源群組建立一台細 VM（留意收費，做完即刪），查看大小同磁碟設定。",
+        "將資源群組匯出做 ARM 範本，睇一次結構；試將範本轉 Bicep（az bicep decompile，如已安裝）。",
+        "建立 App Service（免費／基本層）加 staging 槽，部署測試頁後交換槽位；完成後清理。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "資源管理範本",
+          "en": "ARM Template",
+          "note": ""
+        },
+        {
+          "zh": "Bicep 部署語言",
+          "en": "Bicep",
+          "note": ""
+        },
+        {
+          "zh": "可用區",
+          "en": "Availability Zone",
+          "note": ""
+        },
+        {
+          "zh": "虛擬機擴展集",
+          "en": "VM Scale Set",
+          "note": ""
+        },
+        {
+          "zh": "容器登錄",
+          "en": "Container Registry",
+          "note": ""
+        },
+        {
+          "zh": "部署槽",
+          "en": "Deployment Slot",
+          "note": ""
+        },
+        {
+          "zh": "應用服務計劃",
+          "en": "App Service Plan",
+          "note": ""
+        },
+        {
+          "zh": "主機加密",
+          "en": "Encryption at Host",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az104-q7",
+          "q": "（自創練習題）網站更新想先喺預備環境驗證、再即時切換去生產、唔停機，應該用 App Service 邊個功能？",
+          "options": [
+            "部署槽（deployment slots）交換",
+            "重開成個 App Service",
+            "刪走舊版再部署",
+            "加大磁碟"
+          ],
+          "answer": 0,
+          "explain": "喺 staging 槽驗證後同 production 槽交換，切換近乎即時且可換返。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "部署槽（deployment slots）交換",
+            "why": "喺 staging 槽驗證後同 production 槽交換，切換近乎即時且可換返。",
+            "whyNot": "重開／刪走會停機；加大磁碟唔解決換版。",
+            "keyword": "zero downtime / swap / staging",
+            "memory": "先 staging 後 swap。"
+          },
+          "hint": "題眼：swap slots"
+        },
+        {
+          "id": "az104-q8",
+          "q": "（自創練習題）將部署一台 VM 嘅正確次序排列：",
+          "options": [
+            "建立虛擬網絡同子網",
+            "建立 VM 並指定大小／映像",
+            "設定 NSG 同磁碟",
+            "驗證連接同監控"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explain": "先有網絡先可以放 VM，之後加安全規則同磁碟設定，最後驗證。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "建立虛擬網絡同子網、建立 VM 並指定大小／映像、設定 NSG 同磁碟、驗證連接同監控",
+            "why": "先有網絡先可以放 VM，之後加安全規則同磁碟設定，最後驗證。",
+            "whyNot": "未有網絡就建 VM 會被迫用預設值；未驗證唔算完成。",
+            "keyword": "order of deployment steps",
+            "memory": "網絡→VM→規則→驗證。"
+          },
+          "type": "ordering"
+        },
+        {
+          "id": "az104-q9",
+          "q": "（自創練習題）邊啲屬於用範本部署嘅好處？（揀兩個）",
+          "options": [
+            "可重複部署同一環境",
+            "版本控制基礎設施",
+            "唔使再理權限",
+            "自動保證零成本"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "ARM／Bicep 係 infrastructure as code，可重複、可入版控。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "可重複部署同一環境、版本控制基礎設施",
+            "why": "ARM／Bicep 係 infrastructure as code，可重複、可入版控。",
+            "whyNot": "權限同成本仍然要管理。",
+            "keyword": "repeatable deployment / infrastructure as code",
+            "memory": "範本＝可重複＋可版控。"
+          },
+          "type": "multi"
+        }
+      ],
+      "cards": [
+        {
+          "front": "部署槽用途？",
+          "back": "staging 驗證後 swap，零停機換版"
+        },
+        {
+          "front": "ACI vs Container Apps？",
+          "back": "ACI 快速單容器；Container Apps 微服務擴展"
+        },
+        {
+          "front": "可用區 vs 可用性集？",
+          "back": "AZ 隔離數據中心故障；可用性集隔離機架／更新域"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "ARM 範本／Bicep 用嚟以程式碼部署資源：要識睇、改、部署、匯出同轉換，唔使由零寫晒。",
+            "虛擬機：大小、磁碟、可用區／可用性集、VM Scale Sets 擴展；主機加密（encryption at host）。",
+            "容器：Container Registry 存映像、Container Instances 快速行單一容器、Container Apps 行微服務同擴展。",
+            "App Service：計劃（plan）決定運算資源，部署槽（slots）做無停機換版，TLS／自訂域名／備份／網絡設定。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Deploy and manage Azure compute resources",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+              "note": "官方範疇名稱短引；詳情以官方 Study Guide 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "範疇權重",
+              "limit": "20–25%（官方 2026-04-17 版）"
+            },
+            {
+              "item": "清理原則",
+              "limit": "練習 VM 做完即刪，避免持續收費"
+            }
+          ],
+          "diagram": {
+            "title": "計算資源 (Compute) 關係圖",
+            "nodes": [
+              {
+                "label": "ARM Template",
+                "detail": "資源管理範本"
+              },
+              {
+                "label": "Bicep",
+                "detail": "Bicep 部署語言"
+              },
+              {
+                "label": "Availability Zone",
+                "detail": "可用區"
+              },
+              {
+                "label": "VM Scale Set",
+                "detail": "虛擬機擴展集"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "ARM Template",
+              "zh": "資源管理範本",
+              "example": ""
+            },
+            {
+              "en": "Bicep",
+              "zh": "Bicep 部署語言",
+              "example": ""
+            },
+            {
+              "en": "Availability Zone",
+              "zh": "可用區",
+              "example": ""
+            },
+            {
+              "en": "VM Scale Set",
+              "zh": "虛擬機擴展集",
+              "example": ""
+            },
+            {
+              "en": "Container Registry",
+              "zh": "容器登錄",
+              "example": ""
+            },
+            {
+              "en": "Deployment Slot",
+              "zh": "部署槽",
+              "example": ""
+            },
+            {
+              "en": "App Service Plan",
+              "zh": "應用服務計劃",
+              "example": ""
+            },
+            {
+              "en": "Encryption at Host",
+              "zh": "主機加密",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方 Study Guide 對應範疇：Deploy and manage Azure compute resources",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "ARM 範本／Bicep 用嚟以程式碼部署資源：要識睇、改、部署、匯出同轉換，唔使由零寫晒。",
+            "虛擬機：大小、磁碟、可用區／可用性集、VM Scale Sets 擴展；主機加密（encryption at host）。",
+            "容器：Container Registry 存映像、Container Instances 快速行單一容器、Container Apps 行微服務同擴展。"
+          ],
+          "searchKeywords": [
+            "AZ-104 virtual machines scale sets",
+            "AZ-104 App Service deployment slots Bicep"
+          ],
+          "sandbox": {
+            "title": "官方免費 Practice Assessment",
+            "url": "https://aka.ms/AZ104-LearnPA",
+            "note": "官方練習評估；真正 Lab 請用自己嘅 Azure 訂閱／免費試用，唔好用生產資源練習。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "用 Azure CLI 喺練習資源群組建立一台細 VM（留意收費，做完即刪），查看大小同磁碟設定。",
+            "將資源群組匯出做 ARM 範本，睇一次結構；試將範本轉 Bicep（az bicep decompile，如已安裝）。",
+            "建立 App Service（免費／基本層）加 staging 槽，部署測試頁後交換槽位；完成後清理。"
+          ],
+          "commands": [
+            {
+              "cmd": "az vm create --resource-group rg-az104-lab --name vm-lab --image Ubuntu2204 --size Standard_B1s --generate-ssh-keys",
+              "note": "建立細 VM 練習（做完記得刪）"
+            },
+            {
+              "cmd": "az group export --name rg-az104-lab > template.json",
+              "note": "匯出 ARM 範本睇結構"
+            },
+            {
+              "cmd": "az vm list --resource-group rg-az104-lab --output table",
+              "note": "列出 VM"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；做完清理練習資源避免收費。"
+            }
+          ],
+          "blindTyping": {
+            "target": "az vm list --resource-group rg-az104-lab --output table",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "Bicep 會編譯成 ARM 範本部署",
+              "部署槽交換可以減少停機",
+              "VM Scale Set 唔可以自動擴展",
+              "Container Registry 用嚟存容器映像"
+            ],
+            "answer": 2,
+            "explain": "VM Scale Sets 正係用嚟按需求擴展 VM 數量。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港網店大促銷流量暴增，平時又好少人。",
+              "need": "VM Scale Set／App Service 自動擴展，應付高峰又唔浪費。"
+            },
+            {
+              "scenario": "初創想快速試一個容器服務，唔想管叢集。",
+              "need": "Container Instances 快速部署驗證。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "換版唔想停機",
+              "keywords": "zero downtime deployment / swap",
+              "answer": "App Service 部署槽"
+            },
+            {
+              "need": "流量時高時低",
+              "keywords": "autoscale based on demand",
+              "answer": "Scale Set／App Service 擴展"
+            },
+            {
+              "need": "環境要一模一樣重建",
+              "keywords": "repeatable / infrastructure as code",
+              "answer": "ARM 範本／Bicep"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "networking",
+      "title": "虛擬網絡 (Virtual Networking)",
+      "weight": 19,
+      "blueprintDomain": "Implement and manage virtual networking",
+      "estimatedMinutes": 600,
+      "theory": [
+        "虛擬網絡（VNet）同子網係基礎；VNet 對等互連（peering）連接網絡；公用 IP、用戶定義路由（UDR）控制流量路徑。",
+        "NSG 用規則允許／拒絕流量，ASG 用應用群組簡化規則；要識睇有效安全規則（effective security rules）排錯。",
+        "Azure Bastion 經瀏覽器安全連 VM，唔使開公用 RDP／SSH 埠。",
+        "服務端點 vs 私人端點（private endpoint）連 PaaS；Azure DNS 做名稱解析；負載平衡器分流同健康探測。"
+      ],
+      "videos": [],
+      "lab": [
+        "建立 VNet（10.0.0.0/16）同兩個子網，喺子網套 NSG 只准自己 IP 嘅管理流量。",
+        "建立第二個 VNet 並設定 peering，驗證狀態係 Connected。",
+        "用 Network Watcher／有效規則頁面檢查一台 VM 嘅入站規則；完成後清理。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "虛擬網絡",
+          "en": "Virtual Network (VNet)",
+          "note": ""
+        },
+        {
+          "zh": "子網",
+          "en": "Subnet",
+          "note": ""
+        },
+        {
+          "zh": "對等互連",
+          "en": "Peering",
+          "note": ""
+        },
+        {
+          "zh": "網絡安全群組",
+          "en": "Network Security Group (NSG)",
+          "note": ""
+        },
+        {
+          "zh": "堡壘主機",
+          "en": "Azure Bastion",
+          "note": ""
+        },
+        {
+          "zh": "私人端點",
+          "en": "Private Endpoint",
+          "note": ""
+        },
+        {
+          "zh": "用戶定義路由",
+          "en": "User-Defined Route (UDR)",
+          "note": ""
+        },
+        {
+          "zh": "負載平衡器",
+          "en": "Load Balancer",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az104-q10",
+          "q": "（自創練習題）管理員要經瀏覽器安全咁連入 VM 管理，唔想將 RDP 埠公開喺互聯網，應該用咩？",
+          "options": [
+            "Azure Bastion",
+            "公開 RDP 埠俾所有 IP",
+            "停用 NSG",
+            "將 VM 放去公開子網唔設規則"
+          ],
+          "answer": 0,
+          "explain": "Bastion 提供經 TLS 嘅瀏覽器連接，VM 唔需要公用 IP／公開管理埠。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "Azure Bastion",
+            "why": "Bastion 提供經 TLS 嘅瀏覽器連接，VM 唔需要公用 IP／公開管理埠。",
+            "whyNot": "公開管理埠係高風險；停 NSG 更危險。",
+            "keyword": "secure RDP/SSH without public IP",
+            "memory": "管理 VM 用 Bastion。"
+          },
+          "hint": "題眼：without exposing RDP"
+        },
+        {
+          "id": "az104-q11",
+          "q": "（自創練習題）情境：香港公司兩個 VNet 要互通內部系統，但唔想流量經互聯網。應該點做？",
+          "options": [
+            "設定 VNet peering",
+            "將所有資源加公用 IP",
+            "用電郵傳檔代替",
+            "停用防火牆"
+          ],
+          "answer": 0,
+          "explain": "Peering 令兩個 VNet 經 Microsoft 骨幹私下互通。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "設定 VNet peering",
+            "why": "Peering 令兩個 VNet 經 Microsoft 骨幹私下互通。",
+            "whyNot": "公用 IP 暴露服務；其餘唔係網絡方案。",
+            "keyword": "connect virtual networks privately",
+            "memory": "VNet 互通靠 peering。"
+          },
+          "type": "case",
+          "scenario": "總部同分店各一個 VNet，內部系統要私下互通。"
+        },
+        {
+          "id": "az104-q12",
+          "q": "（自創練習題）邊啲有助排解「連唔到 VM」問題？（揀兩個）",
+          "options": [
+            "檢查 NSG 有效安全規則",
+            "用 Network Watcher 連接疑難排解",
+            "加大 VM 磁碟",
+            "改 VM 名稱"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "有效規則睇實際套用嘅 NSG 結果；Network Watcher 可測連通性。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "檢查 NSG 有效安全規則、用 Network Watcher 連接疑難排解",
+            "why": "有效規則睇實際套用嘅 NSG 結果；Network Watcher 可測連通性。",
+            "whyNot": "磁碟同名稱同連通性無關。",
+            "keyword": "troubleshoot connectivity / effective rules",
+            "memory": "先睇有效規則，再測連通。"
+          },
+          "type": "multi"
+        }
+      ],
+      "cards": [
+        {
+          "front": "Bastion 解決咩？",
+          "back": "唔開公用管理埠都連到 VM"
+        },
+        {
+          "front": "Peering 用途？",
+          "back": "兩個 VNet 私下互通"
+        },
+        {
+          "front": "NSG 排錯第一步？",
+          "back": "睇有效安全規則"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "虛擬網絡（VNet）同子網係基礎；VNet 對等互連（peering）連接網絡；公用 IP、用戶定義路由（UDR）控制流量路徑。",
+            "NSG 用規則允許／拒絕流量，ASG 用應用群組簡化規則；要識睇有效安全規則（effective security rules）排錯。",
+            "Azure Bastion 經瀏覽器安全連 VM，唔使開公用 RDP／SSH 埠。",
+            "服務端點 vs 私人端點（private endpoint）連 PaaS；Azure DNS 做名稱解析；負載平衡器分流同健康探測。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Implement and manage virtual networking",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+              "note": "官方範疇名稱短引；詳情以官方 Study Guide 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "範疇權重",
+              "limit": "15–20%（官方 2026-04-17 版）"
+            },
+            {
+              "item": "管理埠原則",
+              "limit": "唔好將 RDP/SSH 公開俾全世界"
+            }
+          ],
+          "diagram": {
+            "title": "虛擬網絡 (Virtual Networking) 關係圖",
+            "nodes": [
+              {
+                "label": "Virtual Network (VNet)",
+                "detail": "虛擬網絡"
+              },
+              {
+                "label": "Subnet",
+                "detail": "子網"
+              },
+              {
+                "label": "Peering",
+                "detail": "對等互連"
+              },
+              {
+                "label": "Network Security Group (NSG)",
+                "detail": "網絡安全群組"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Virtual Network (VNet)",
+              "zh": "虛擬網絡",
+              "example": ""
+            },
+            {
+              "en": "Subnet",
+              "zh": "子網",
+              "example": ""
+            },
+            {
+              "en": "Peering",
+              "zh": "對等互連",
+              "example": ""
+            },
+            {
+              "en": "Network Security Group (NSG)",
+              "zh": "網絡安全群組",
+              "example": ""
+            },
+            {
+              "en": "Azure Bastion",
+              "zh": "堡壘主機",
+              "example": ""
+            },
+            {
+              "en": "Private Endpoint",
+              "zh": "私人端點",
+              "example": ""
+            },
+            {
+              "en": "User-Defined Route (UDR)",
+              "zh": "用戶定義路由",
+              "example": ""
+            },
+            {
+              "en": "Load Balancer",
+              "zh": "負載平衡器",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方 Study Guide 對應範疇：Implement and manage virtual networking",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "虛擬網絡（VNet）同子網係基礎；VNet 對等互連（peering）連接網絡；公用 IP、用戶定義路由（UDR）控制流量路徑。",
+            "NSG 用規則允許／拒絕流量，ASG 用應用群組簡化規則；要識睇有效安全規則（effective security rules）排錯。",
+            "Azure Bastion 經瀏覽器安全連 VM，唔使開公用 RDP／SSH 埠。"
+          ],
+          "searchKeywords": [
+            "AZ-104 virtual network peering NSG",
+            "AZ-104 Azure Bastion private endpoint"
+          ],
+          "sandbox": {
+            "title": "官方免費 Practice Assessment",
+            "url": "https://aka.ms/AZ104-LearnPA",
+            "note": "官方練習評估；真正 Lab 請用自己嘅 Azure 訂閱／免費試用，唔好用生產資源練習。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "建立 VNet（10.0.0.0/16）同兩個子網，喺子網套 NSG 只准自己 IP 嘅管理流量。",
+            "建立第二個 VNet 並設定 peering，驗證狀態係 Connected。",
+            "用 Network Watcher／有效規則頁面檢查一台 VM 嘅入站規則；完成後清理。"
+          ],
+          "commands": [
+            {
+              "cmd": "az network vnet create --resource-group rg-az104-lab --name vnet-lab --address-prefix 10.0.0.0/16 --subnet-name subnet-a --subnet-prefix 10.0.1.0/24",
+              "note": "建立 VNet 同子網"
+            },
+            {
+              "cmd": "az network nsg list --resource-group rg-az104-lab --output table",
+              "note": "列出 NSG"
+            },
+            {
+              "cmd": "az network vnet peering list --resource-group rg-az104-lab --vnet-name vnet-lab --output table",
+              "note": "查看 peering 狀態"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；做完清理練習資源避免收費。"
+            }
+          ],
+          "blindTyping": {
+            "target": "az network vnet create --name vnet-lab --address-prefix 10.0.0.0/16",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "NSG 規則有優先次序",
+              "Peering 流量經 Microsoft 骨幹",
+              "私人端點俾 PaaS 一個私人 IP",
+              "公開 RDP 俾全世界係推薦做法"
+            ],
+            "answer": 3,
+            "explain": "公開管理埠係高風險，應該用 Bastion／VPN／收窄來源 IP。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港中小企 IT 喺屋企要管理雲端 VM，唔想開埠。",
+              "need": "Azure Bastion 經瀏覽器安全連接。"
+            },
+            {
+              "scenario": "機構總部同數據中心網絡要私下互通。",
+              "need": "VNet peering／專線按需求揀，唔經公開互聯網傳內部流量。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "唔開埠管理 VM",
+              "keywords": "secure management without public IP",
+              "answer": "Azure Bastion"
+            },
+            {
+              "need": "兩個網絡私下互通",
+              "keywords": "private connectivity between VNets",
+              "answer": "VNet Peering"
+            },
+            {
+              "need": "PaaS 只准內網存取",
+              "keywords": "private IP for PaaS service",
+              "answer": "Private Endpoint"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "monitor-backup",
+      "title": "監控與維護 (Monitor and Maintain)",
+      "weight": 14,
+      "blueprintDomain": "Monitor and maintain Azure resources",
+      "estimatedMinutes": 480,
+      "theory": [
+        "Azure Monitor 收指標（metrics）同日誌（logs）；Log Analytics 用 KQL 查詢分析；警報規則＋動作群組（action groups）通知同自動回應。",
+        "VM／儲存／網絡 Insights 提供專門監控視圖；Network Watcher＋連接監視器排網絡問題。",
+        "備份：Recovery Services 保險庫／Azure Backup 保險庫＋備份原則；還原要定期演練，唔係有備份就安心。",
+        "Azure Site Recovery 做災難復原同故障轉移（failover）去次要地區，要預先複寫同測試。"
+      ],
+      "videos": [],
+      "lab": [
+        "喺練習 VM 開啟監控，喺 Azure Monitor 睇 CPU 指標圖。",
+        "建立一條低門檻警報規則＋電郵動作群組，觸發一次確認收到通知，再刪走測試警報。",
+        "建立 Recovery Services 保險庫，睇一次備份原則設定（唔使真備份生產數據）；完成後清理。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "監控服務",
+          "en": "Azure Monitor",
+          "note": ""
+        },
+        {
+          "zh": "日誌分析",
+          "en": "Log Analytics",
+          "note": ""
+        },
+        {
+          "zh": "查詢語言",
+          "en": "KQL",
+          "note": ""
+        },
+        {
+          "zh": "警報規則",
+          "en": "Alert Rule",
+          "note": ""
+        },
+        {
+          "zh": "動作群組",
+          "en": "Action Group",
+          "note": ""
+        },
+        {
+          "zh": "復原服務保險庫",
+          "en": "Recovery Services Vault",
+          "note": ""
+        },
+        {
+          "zh": "網站復原",
+          "en": "Site Recovery",
+          "note": ""
+        },
+        {
+          "zh": "故障轉移",
+          "en": "Failover",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "az104-q13",
+          "q": "（自創練習題）想喺 VM CPU 連續 5 分鐘高過 90% 時自動通知值班同事，應該設定咩？",
+          "options": [
+            "Azure Monitor 警報規則＋動作群組",
+            "每日人手睇圖表",
+            "加大磁碟",
+            "改 VM 名稱"
+          ],
+          "answer": 0,
+          "explain": "警報規則定義條件，動作群組定義通知／自動動作。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "Azure Monitor 警報規則＋動作群組",
+            "why": "警報規則定義條件，動作群組定義通知／自動動作。",
+            "whyNot": "人手睇唔及時；其餘唔解決通知。",
+            "keyword": "alert when metric exceeds threshold / notify",
+            "memory": "條件靠警報，通知靠動作群組。"
+          },
+          "hint": "題眼：notify when"
+        },
+        {
+          "id": "az104-q14",
+          "q": "（自創練習題）Yes/No：有做備份就唔使測試還原，反正出事一定還原到。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "備份未驗證還原等於未知；要定期演練還原同故障轉移。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "備份未驗證還原等於未知；要定期演練還原同故障轉移。",
+            "whyNot": "好多失敗係出事先發現備份唔可用。",
+            "keyword": "test restore / verify backup",
+            "memory": "備份要演練還原先算數。"
+          },
+          "type": "yesno"
+        },
+        {
+          "id": "az104-q15",
+          "q": "（自創練習題）將設定監控警報嘅次序排列：",
+          "options": [
+            "揀目標資源同指標",
+            "設定條件同門檻",
+            "綁定動作群組（通知對象）",
+            "觸發測試確認收到通知"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explain": "先有目標同條件，再綁通知，最後測試成條鏈。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "揀目標資源同指標、設定條件同門檻、綁定動作群組（通知對象）、觸發測試確認收到通知",
+            "why": "先有目標同條件，再綁通知，最後測試成條鏈。",
+            "whyNot": "未綁動作群組嘅警報無人知；未測試唔知通唔通。",
+            "keyword": "alert setup order",
+            "memory": "目標→條件→通知→測試。"
+          },
+          "type": "ordering"
+        }
+      ],
+      "cards": [
+        {
+          "front": "警報規則 vs 動作群組？",
+          "back": "規則定條件；動作群組定通知／動作"
+        },
+        {
+          "front": "Site Recovery 用途？",
+          "back": "複寫去次要地區，出事 failover"
+        },
+        {
+          "front": "備份最易漏嘅一步？",
+          "back": "定期測試還原"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "Azure Monitor 收指標（metrics）同日誌（logs）；Log Analytics 用 KQL 查詢分析；警報規則＋動作群組（action groups）通知同自動回應。",
+            "VM／儲存／網絡 Insights 提供專門監控視圖；Network Watcher＋連接監視器排網絡問題。",
+            "備份：Recovery Services 保險庫／Azure Backup 保險庫＋備份原則；還原要定期演練，唔係有備份就安心。",
+            "Azure Site Recovery 做災難復原同故障轉移（failover）去次要地區，要預先複寫同測試。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Monitor and maintain Azure resources",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+              "note": "官方範疇名稱短引；詳情以官方 Study Guide 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "範疇權重",
+              "limit": "10–15%（官方 2026-04-17 版）"
+            },
+            {
+              "item": "備份原則",
+              "limit": "未測試還原嘅備份唔算可靠"
+            }
+          ],
+          "diagram": {
+            "title": "監控與維護 (Monitor and Maintain) 關係圖",
+            "nodes": [
+              {
+                "label": "Azure Monitor",
+                "detail": "監控服務"
+              },
+              {
+                "label": "Log Analytics",
+                "detail": "日誌分析"
+              },
+              {
+                "label": "KQL",
+                "detail": "查詢語言"
+              },
+              {
+                "label": "Alert Rule",
+                "detail": "警報規則"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Azure Monitor",
+              "zh": "監控服務",
+              "example": ""
+            },
+            {
+              "en": "Log Analytics",
+              "zh": "日誌分析",
+              "example": ""
+            },
+            {
+              "en": "KQL",
+              "zh": "查詢語言",
+              "example": ""
+            },
+            {
+              "en": "Alert Rule",
+              "zh": "警報規則",
+              "example": ""
+            },
+            {
+              "en": "Action Group",
+              "zh": "動作群組",
+              "example": ""
+            },
+            {
+              "en": "Recovery Services Vault",
+              "zh": "復原服務保險庫",
+              "example": ""
+            },
+            {
+              "en": "Site Recovery",
+              "zh": "網站復原",
+              "example": ""
+            },
+            {
+              "en": "Failover",
+              "zh": "故障轉移",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方 Study Guide 對應範疇：Monitor and maintain Azure resources",
+              "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "Azure Monitor 收指標（metrics）同日誌（logs）；Log Analytics 用 KQL 查詢分析；警報規則＋動作群組（action groups）通知同自動回應。",
+            "VM／儲存／網絡 Insights 提供專門監控視圖；Network Watcher＋連接監視器排網絡問題。",
+            "備份：Recovery Services 保險庫／Azure Backup 保險庫＋備份原則；還原要定期演練，唔係有備份就安心。"
+          ],
+          "searchKeywords": [
+            "AZ-104 Azure Monitor alerts KQL",
+            "AZ-104 Azure Backup Site Recovery"
+          ],
+          "sandbox": {
+            "title": "官方免費 Practice Assessment",
+            "url": "https://aka.ms/AZ104-LearnPA",
+            "note": "官方練習評估；真正 Lab 請用自己嘅 Azure 訂閱／免費試用，唔好用生產資源練習。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "喺練習 VM 開啟監控，喺 Azure Monitor 睇 CPU 指標圖。",
+            "建立一條低門檻警報規則＋電郵動作群組，觸發一次確認收到通知，再刪走測試警報。",
+            "建立 Recovery Services 保險庫，睇一次備份原則設定（唔使真備份生產數據）；完成後清理。"
+          ],
+          "commands": [
+            {
+              "cmd": "az monitor metrics list --resource <vm-resource-id> --metric \"Percentage CPU\"",
+              "note": "查 VM CPU 指標（換成自己資源 ID）"
+            },
+            {
+              "cmd": "az monitor action-group list --resource-group rg-az104-lab --output table",
+              "note": "列出動作群組"
+            },
+            {
+              "cmd": "az backup vault list --resource-group rg-az104-lab --output table",
+              "note": "列出備份保險庫"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；做完清理練習資源避免收費。"
+            }
+          ],
+          "blindTyping": {
+            "target": "az monitor action-group list --resource-group rg-az104-lab",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "KQL 用嚟查詢日誌",
+              "動作群組可以發電郵通知",
+              "Site Recovery 唔使預先複寫就可以即時 failover",
+              "警報可以按指標門檻觸發"
+            ],
+            "answer": 2,
+            "explain": "Site Recovery 要預先複寫去目標地區，先可以故障轉移。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港網店半夜死機無人知，第二朝先發現。",
+              "need": "Monitor 警報＋動作群組即時通知值班。"
+            },
+            {
+              "scenario": "機構怕機房水浸成個系統停。",
+              "need": "Site Recovery 複寫去次要地區＋定期 failover 演練。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "出事先有人知",
+              "keywords": "alert and notify automatically",
+              "answer": "警報規則＋動作群組"
+            },
+            {
+              "need": "成個地區出事都要行",
+              "keywords": "disaster recovery / failover to secondary region",
+              "answer": "Azure Site Recovery"
+            },
+            {
+              "need": "查日誌搵原因",
+              "keywords": "query and analyze logs",
+              "answer": "Log Analytics＋KQL"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "az104-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 15,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "az104-demo-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 15,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "az104-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "AZ-104 合格分數？",
+      "back": "700 或以上（官方 Study Guide）",
+      "moduleId": "identity-governance"
+    },
+    {
+      "front": "AZ-104 邊兩個範疇權重最高？",
+      "back": "身分與治理、計算資源（各 20–25%）",
+      "moduleId": "compute"
+    }
+  ]
+}

@@ -1,4 +1,7 @@
 # Changelog
+## v1.2.0（2026-12-23）
+- 每週擴充第一批：新增 Microsoft AZ-104 Azure Administrator 範本包（`az104-demo`，總數 13 包），按 Academy Format：工具箱（心法/速算紅線表/排錯反射表/官方資源）、5 模塊對應官方五範疇（每模塊五分頁、8 個英文單字、零跳步 Lab 指令、香港案例轉譯）、15 條自創練習題（單選/多選/Yes-No/情境/排序，全部五層詳解）、3 套模擬考、17 張翻卡。
+- 官方核實（2026-12-23，Microsoft Learn Study Guide）：考綱 2026-04-17 版五範疇權重 20–25/15–20/20–25/15–20/10–15%、合格 700 或以上、Associate 認證每年免費線上評估續期、官方免費 Practice Assessment；時長/題數/語言清單/交付官方 Study Guide 未列，如實標未核實唔估數字。官方考試目錄加入 AZ-104 條目。
 ## v1.1.0（2026-12-19）
 - 配合其他官方考試設計：核實 Microsoft AZ-900/AI-901/AZ-802、Cisco CCNA v1.1、AWS AI Practitioner、Google Cloud Digital Leader/Generative AI Leader 官方格式（時長/題數/題型/合格/語言/交付/blueprint 權重/官方連結，標核實日期）；AI-901/AI-103 已上線取代 AI-900/AI-102 編號（退休確實日期未由官方原文核實，唔寫死）；AWS Cloud Practitioner/CompTIA/PMI/ITIL 官方數字未核實如實標示。
 - Schema 升 1.1（向後相容 1.0）：新增 examFormat、toolbox、modules[].tabs 五分頁、mockExams、flashcards、題型 single/multi/yesno/case/ordering、五層剖析詳解；驗證器+JSON Schema 同步。

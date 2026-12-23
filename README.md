@@ -4,7 +4,7 @@
 
 上層入口「持續進修平台」負責選證書路線、自定學習計劃、跨證書進度；本引擎係可重用核心，經公開介面整合（見 `docs/INTEGRATION.md`）。
 
-- 內置 12 個示範包：CCNA、AZ-802（Academy Format 完整示範，10 模塊）、Microsoft AI-901、AZ-900、AWS AI Practitioner、AWS Cloud Practitioner、Google Generative AI Leader、Google Cloud Digital Leader、CompTIA Security+、CompTIA Network+、ITIL 4 Foundation、空白通用範本。全部自創練習題，**嚴禁 exam dumps**。
+- 內置 13 個示範包：CCNA、AZ-802（Academy Format 完整示範，10 模塊）、Microsoft AI-901、AZ-900、AZ-104、AWS AI Practitioner、AWS Cloud Practitioner、Google Generative AI Leader、Google Cloud Digital Leader、CompTIA Security+、CompTIA Network+、ITIL 4 Foundation、空白通用範本。全部自創練習題，**嚴禁 exam dumps**。
 - 配合官方考試設計（v1.1）：`examFormat` 官方時長/題數/題型/合格/語言/交付/blueprint 權重（核實官方頁，未核實如實標示唔估數字）、官方考試目錄比較、模擬考按官方比例計時＋標記/回顧/不可返回區段＋範疇分數報告、題型單選/多選/Yes-No/情境題組/排序。
 - 溫習資源標準格式 Academy Format：頂部配速列、四大專區 A 工具箱/B 模塊五分頁/C 模擬考場/D 翻卡錯題本，規格見 `docs/ACADEMY_FORMAT.md`；考試加入路線見 `docs/EXAM_ROADMAP.md`。
 - 一般／進階雙模式；繁體中文／简体中文／English 即時切換。

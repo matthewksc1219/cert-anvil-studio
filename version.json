@@ -1,10 +1,10 @@
 {
-  "version": "1.1.0",
-  "released": "2026-12-19",
+  "version": "1.2.0",
+  "released": "2026-12-23",
   "url": "https://github.com/matthewksc1219/cert-anvil-studio",
   "notes": {
-    "zh-Hant": "加入新版本提示：發現更新會溫和提醒，可稍後或跳過。",
-    "zh-Hans": "加入新版本提示：发现更新会温和提醒，可稍后或跳过。",
-    "en": "Adds gentle update notifications with remind-later and skip options."
+    "zh-Hant": "新增 Microsoft AZ-104 Azure Administrator 範本包（5 模塊、15 題五層詳解、17 張翻卡）同官方考試目錄條目。",
+    "zh-Hans": "新增 Microsoft AZ-104 Azure Administrator 模板包（5 模块、15 题五层详解、17 张翻卡）和官方考试目录条目。",
+    "en": "Adds the Microsoft AZ-104 Azure Administrator template pack (5 modules, 15 questions with five-layer explanations, 17 flashcards) and its official catalog entry."
   }
 }

@@ -13,7 +13,7 @@ def check(name, cond, extra=""):
 m = re.search(r"const BUILTIN_PACKS=(\[.*?\n\]);\nconst OFFICIAL_CATALOG", HTML, re.S)
 check("builtin packs extractable", bool(m))
 packs = json.loads(m.group(1)) if m else []
-check("12 builtin packs", [p["id"] for p in packs] == ["ccna-demo", "az802-demo", "azure-ai-demo", "az900-demo", "aws-aif-demo", "google-genai-demo", "google-cdl-demo", "blank-template", "aws-clf-demo", "comptia-security-demo", "comptia-network-demo", "itil4-demo"], str([p["id"] for p in packs]))
+check("13 builtin packs", [p["id"] for p in packs] == ["ccna-demo", "az802-demo", "azure-ai-demo", "az900-demo", "az104-demo", "aws-aif-demo", "google-genai-demo", "google-cdl-demo", "blank-template", "aws-clf-demo", "comptia-security-demo", "comptia-network-demo", "itil4-demo"], str([p["id"] for p in packs]))
 for p in packs:
     check(f"pack {p['id']} schemaVersion 1.x", str(p.get("schemaVersion", "")).startswith("1."))
     check(f"pack {p['id']} certification+pathway+tags", bool(p.get("certification", {}).get("name")) and "pathway" in p and "tags" in p and "prerequisites" in p and "estimatedHours" in p)
@@ -50,8 +50,8 @@ check("all 5 question types present", types_seen >= {"single", "multi", "yesno",
 mc = re.search(r"const OFFICIAL_CATALOG=(\[.*\]);\nconst AGENT_CATALOG", HTML, re.S)
 check("official catalog extractable", bool(mc))
 catalog = json.loads(mc.group(1)) if mc else []
-check("catalog >=12 exams", len(catalog) >= 12, str(len(catalog)))
-check("catalog verified dates", all(c.get("verified") == "2026-12-19" for c in catalog))
+check("catalog >=14 exams", len(catalog) >= 14, str(len(catalog)))
+check("catalog verified dates", all(c.get("verified") in ("2026-12-19", "2026-12-23") for c in catalog) and any(c.get("id") == "az-104" and c.get("verified") == "2026-12-23" for c in catalog))
 check("catalog unverified labelled", any("未核實" in str(c.get("duration")) for c in catalog))
 check("catalog disclaimer i18n", "catalogDisclaimer" in HTML)
 for marker in ["view-toolbox", "view-catalog", "pacebar", "renderToolbox", "renderCatalog", "blueprintReport", "examFormatOf"]:
@@ -130,7 +130,7 @@ S.packId='blank-template';T('examFormat defaults no crash', examFormatOf().durat
 S.packId='az802-demo';const bqs=allQuestions().slice(0,4);const brep=blueprintReport(bqs,{0:bqs[0].answer});
 T('blueprint report domains', brep.domains.length>=1&&brep.domains[0].total>=1);
 const pd=paceBarData();T('pacebar completion 0-100', pd.completion>=0&&pd.completion<=100&&!!pd.light);
-T('catalog 13 entries', OFFICIAL_CATALOG.length===13);
+T('catalog 14 entries', OFFICIAL_CATALOG.length===14);
 T('all packs validate', BUILTIN_PACKS.every(p=>validatePack(p).length===0));
 // guess provider
 T('guess groq key', guessProvider('gsk_abc')==='groq');
