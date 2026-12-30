@@ -1,10 +1,10 @@
 {
-  "version": "1.3.1",
+  "version": "1.4.0",
   "released": "2026-12-30",
   "url": "https://github.com/matthewksc1219/cert-anvil-studio",
   "notes": {
-    "zh-Hant": "科技台協同整合第一批：AZ-802 範本包模塊影片分頁接科技台精讀 EP1–EP13 已播集數連結，CCNA／Security+ 精讀整理中誠實標示；新增 docs/TECH_CHANNEL_SYNERGY.md 說明欄範本；電視台網站溫習資料頁加入證途鑄考入口卡。",
-    "zh-Hans": "科技台协同整合第一批：AZ-802 范本包模块影片分页接科技台精读 EP1–EP13 已播集数链接，CCNA／Security+ 精读整理中诚实标示；新增 docs/TECH_CHANNEL_SYNERGY.md 说明栏范本；电视台网站温习资料页加入证途铸考入口卡。",
-    "en": "Tech-channel synergy batch 1: AZ-802 pack video tabs link to aired intensive episodes EP1–EP13; CCNA/Security+ honestly marked in preparation; new docs/TECH_CHANNEL_SYNERGY.md description template; CertAnvil entry card added to the TV network study page."
+    "zh-Hant": "全真模擬考場加強：AZ-802／CCNA／Security+ 三包各擴至 60 條自創練習題（五題型混合、五層詳解、按範疇分佈）；全屏專注考場（唔即時俾答案、交卷先出分）；成績報告加範疇強弱、錯因、準備度參考同弱點跳科技台精讀；歷次模擬走勢存本機。",
+    "zh-Hans": "全真模拟考场加强：AZ-802／CCNA／Security+ 三包各扩至 60 条自创练习题（五题型混合、五层详解、按范畴分布）；全屏专注考场（不即时给答案、交卷才出分）；成绩报告加范畴强弱、错因、准备度参考和弱点跳科技台精读；历次模拟走势存本机。",
+    "en": "Mock exam hall upgrade: AZ-802/CCNA/Security+ packs expanded to 60 original questions each (five types, five-layer explanations, blueprint spread); full-screen focus exam mode with marking on submission; domain/error/readiness report with weakness links to tech-channel intensive episodes; mock history trend stored on device."
   }
 }

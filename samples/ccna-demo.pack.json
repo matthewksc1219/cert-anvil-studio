@@ -123,6 +123,217 @@
           "errorType": "concept",
           "type": "ordering",
           "hint": "題眼：bottom-up"
+        },
+        {
+          "id": "ccna-n1",
+          "type": "single",
+          "q": "（自創練習題）主機 172.16.5.130/26 所屬網絡地址係邊個？",
+          "options": [
+            "172.16.5.0",
+            "172.16.5.64",
+            "172.16.5.128",
+            "172.16.5.192"
+          ],
+          "answer": 2,
+          "explain": "/26 每段 64 個地址，130 落入 128–191 段，網絡地址係 .128。",
+          "errorType": "concept",
+          "hint": "題眼：/26 block size 64",
+          "explanationLayers": {
+            "answer": "正確答案：172.16.5.128",
+            "why": "先計 block size 256-192=64，再搵 130 所屬區間起點。",
+            "whyNot": ".0、.64、.192 都係其他子網起點，唔包含 .130。",
+            "keyword": "network address /26",
+            "memory": "block size 起點即網絡地址。"
+          }
+        },
+        {
+          "id": "ccna-n2",
+          "type": "single",
+          "q": "（自創練習題）IPv6 link-local 地址使用邊個前綴？",
+          "options": [
+            "2000::/3",
+            "fe80::/10",
+            "ff00::/8",
+            "::1/128"
+          ],
+          "answer": 1,
+          "explain": "fe80::/10 係 link-local 前綴，只喺本地鏈路有效。",
+          "errorType": "term",
+          "hint": "題眼：link-local",
+          "explanationLayers": {
+            "answer": "正確答案：fe80::/10",
+            "why": "link-local 專供同一鏈路鄰居發現等用途。",
+            "whyNot": "2000::/3 係 global unicast、ff00::/8 係 multicast、::1 係 loopback。",
+            "keyword": "fe80::/10",
+            "memory": "見 fe80 就諗本地鏈路。"
+          }
+        },
+        {
+          "id": "ccna-n3",
+          "type": "single",
+          "q": "（自創練習題）即時語音 RTP 流量通常用 UDP，主要原因係咩？",
+          "options": [
+            "保證逐包重傳",
+            "有連線握手",
+            "加密所有封包",
+            "低延遲，容忍少量遺失"
+          ],
+          "answer": 3,
+          "explain": "即時語音重低延遲，少量遺失好過等重傳造成延誤。",
+          "errorType": "concept",
+          "hint": "題眼：real-time / latency",
+          "explanationLayers": {
+            "answer": "正確答案：低延遲，容忍少量遺失",
+            "why": "UDP 無重傳同排序等待，適合即時媒體。",
+            "whyNot": "保證重傳同握手係 TCP 特性；UDP 本身唔加密。",
+            "keyword": "UDP low latency",
+            "memory": "即時媒體怕遲多過怕漏一包。"
+          }
+        },
+        {
+          "id": "ccna-n4",
+          "type": "multi",
+          "q": "（自創練習題）以下邊啲係 RFC1918 私有 IPv4 地址？（選所有適用）",
+          "options": [
+            "10.5.6.7",
+            "172.31.8.9",
+            "192.168.20.5",
+            "172.32.8.9",
+            "8.8.8.8"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explain": "私有範圍係 10/8、172.16/12（172.16–172.31）同 192.168/16。",
+          "errorType": "careless",
+          "hint": "題眼：private ranges",
+          "explanationLayers": {
+            "answer": "正確答案：10.5.6.7；172.31.8.9；192.168.20.5",
+            "why": "逐個對照三段私有範圍，172 只到 .31。",
+            "whyNot": "172.32 已超出 172.16/12，8.8.8.8 係公有地址。",
+            "keyword": "RFC1918",
+            "memory": "172 私有只限 16 至 31。"
+          }
+        },
+        {
+          "id": "ccna-n5",
+          "type": "yesno",
+          "q": "（自創練習題）192.168.1.0/24 嘅 192.168.1.255 可唔可以分配俾一部打印機做主機地址？",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": ".255 係 /24 廣播地址，唔可分配俾主機。",
+          "errorType": "concept",
+          "hint": "題眼：broadcast address",
+          "explanationLayers": {
+            "answer": "正確答案：No",
+            "why": "/24 主機位全 1 即廣播地址。",
+            "whyNot": "Yes 會令地址同廣播用途衝突。",
+            "keyword": "broadcast not assignable",
+            "memory": "全 1 主機位唔做主機。"
+          }
+        },
+        {
+          "id": "ccna-n6",
+          "type": "case",
+          "q": "（自創練習題）香港學校辦公室電腦 ping 8.8.8.8 成功，但用網域名稱開唔到任何網站。最可能係邊樣出問題？",
+          "options": [
+            "預設閘道完全斷線",
+            "DNS 解析失敗",
+            "網線未插",
+            "交換機 MAC 表已滿"
+          ],
+          "answer": 1,
+          "explain": "IP 連通但名稱唔得，指向 DNS 解析問題。",
+          "errorType": "concept",
+          "hint": "題眼：ping IP works, name fails",
+          "explanationLayers": {
+            "answer": "正確答案：DNS 解析失敗",
+            "why": "ping IP 成功證明基本路由通，名稱失敗查 DNS。",
+            "whyNot": "閘道或網線斷線時 ping 外部 IP 都唔會成功。",
+            "keyword": "DNS resolution",
+            "memory": "IP 通、名唔通，先查 DNS。"
+          }
+        },
+        {
+          "id": "ccna-n7",
+          "type": "case",
+          "q": "（自創練習題）一間分行需要 50 個可用主機地址，又想最慳地址，應該用邊個前綴？",
+          "options": [
+            "/24",
+            "/25",
+            "/26",
+            "/27"
+          ],
+          "answer": 2,
+          "explain": "/26 有 62 個可用主機，剛好容納 50 個又最慳。",
+          "errorType": "concept",
+          "hint": "題眼：50 hosts smallest subnet",
+          "explanationLayers": {
+            "answer": "正確答案：/26",
+            "why": "/27 只有 30 個唔夠，/26 有 62 個係最小夠用子網。",
+            "whyNot": "/24、/25 都夠用但浪費更多地址。",
+            "keyword": "hosts 2^h-2",
+            "memory": "先搵夠用，再揀最長前綴。"
+          }
+        },
+        {
+          "id": "ccna-n8",
+          "type": "ordering",
+          "q": "（自創練習題）將數據封裝次序由先到後排序。",
+          "options": [
+            "Packet 封包",
+            "Frame 幀",
+            "Data 數據",
+            "Segment 分段"
+          ],
+          "answer": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "explain": "封裝次序係 Data → Segment → Packet → Frame。",
+          "errorType": "concept",
+          "hint": "題眼：encapsulation order",
+          "explanationLayers": {
+            "answer": "正確答案：Data 數據 → Segment 分段 → Packet 封包 → Frame 幀",
+            "why": "每落一層加一層標頭：傳輸層分段、網絡層封包、鏈路層幀。",
+            "whyNot": "Frame 係最後加鏈路標頭，唔係第一步。",
+            "keyword": "encapsulation",
+            "memory": "數據、分段、封包、幀。"
+          }
+        },
+        {
+          "id": "ccna-n9",
+          "type": "ordering",
+          "q": "（自創練習題）辦公室一部電腦上唔到網，按分層排錯由先到後排序。",
+          "options": [
+            "檢查 DNS 設定",
+            "檢查網線同埠燈",
+            "檢查預設閘道連通",
+            "檢查本機 IP 同遮罩"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "explain": "先物理層，再本機 IP，再閘道，最後 DNS。",
+          "errorType": "concept",
+          "hint": "題眼：bottom-up troubleshooting",
+          "explanationLayers": {
+            "answer": "正確答案：檢查網線同埠燈 → 檢查本機 IP 同遮罩 → 檢查預設閘道連通 → 檢查 DNS 設定",
+            "why": "由下而上逐層排除，避免跳步。",
+            "whyNot": "未確認線路同 IP 就查 DNS 會誤判。",
+            "keyword": "layered troubleshooting",
+            "memory": "線、IP、閘道、DNS。"
+          }
         }
       ],
       "cards": [
@@ -321,6 +532,266 @@
           "answer": 0,
           "explain": "正確要點：路由表最長前綴配對 (Longest Prefix Match)。",
           "errorType": "concept"
+        },
+        {
+          "id": "ccna-n10",
+          "type": "single",
+          "q": "（自創練習題）要加一條去 192.168.50.0/24、下一跳 10.0.0.2 嘅靜態路由，邊句指令正確？",
+          "options": [
+            "ip route 192.168.50.0 10.0.0.2 255.255.255.0",
+            "ip route 192.168.50.0 255.255.255.0 10.0.0.2",
+            "route ip 192.168.50.0/24 via 10.0.0.2",
+            "ip static-route 192.168.50.0 10.0.0.2"
+          ],
+          "answer": 1,
+          "explain": "Cisco 格式係 ip route 目的網絡 遮罩 下一跳。",
+          "errorType": "term",
+          "hint": "題眼：ip route syntax",
+          "explanationLayers": {
+            "answer": "正確答案：ip route 192.168.50.0 255.255.255.0 10.0.0.2",
+            "why": "次序固定：網絡、遮罩、下一跳或出介面。",
+            "whyNot": "其他選項次序或指令名唔符合 IOS 語法。",
+            "keyword": "static route command",
+            "memory": "網絡、遮罩、下一跳。"
+          }
+        },
+        {
+          "id": "ccna-n11",
+          "type": "single",
+          "q": "（自創練習題）OSPF 預設 reference bandwidth 100 Mbps 下，一條 10 Mbps 鏈路嘅 cost 係幾多？",
+          "options": [
+            "1",
+            "5",
+            "10",
+            "100"
+          ],
+          "answer": 2,
+          "explain": "cost = 100 ÷ 10 = 10。",
+          "errorType": "concept",
+          "hint": "題眼：OSPF cost formula",
+          "explanationLayers": {
+            "answer": "正確答案：10",
+            "why": "用 reference bandwidth 除以介面頻寬。",
+            "whyNot": "1 係 100 Mbps 鏈路嘅 cost，唔係 10 Mbps。",
+            "keyword": "OSPF cost",
+            "memory": "頻寬越低，cost 越高。"
+          }
+        },
+        {
+          "id": "ccna-n12",
+          "type": "single",
+          "q": "（自創練習題）show ip route 顯示 O 10.20.0.0/16 [110/2] via 10.0.0.2，其中 110 代表咩？",
+          "options": [
+            "Metric",
+            "Area ID",
+            "Administrative Distance",
+            "Hello timer"
+          ],
+          "answer": 2,
+          "explain": "括號內第一個數係 Administrative Distance，110 係 OSPF 預設 AD。",
+          "errorType": "term",
+          "hint": "題眼：show ip route [110/2]",
+          "explanationLayers": {
+            "answer": "正確答案：Administrative Distance",
+            "why": "格式係 [AD/metric]，所以 110 係 AD、2 係 metric。",
+            "whyNot": "Metric 係斜線後嘅 2，唔係 110。",
+            "keyword": "administrative distance",
+            "memory": "括號前數 AD，後數 metric。"
+          }
+        },
+        {
+          "id": "ccna-n13",
+          "type": "single",
+          "q": "（自創練習題）將 192.168.8.0/24、192.168.9.0/24、192.168.10.0/24、192.168.11.0/24 彙總，最精確嘅彙總路由係？",
+          "options": [
+            "192.168.8.0/23",
+            "192.168.0.0/21",
+            "192.168.11.0/22",
+            "192.168.8.0/22"
+          ],
+          "answer": 3,
+          "explain": "8–11 係連續四個 /24，啱啱組成 192.168.8.0/22。",
+          "errorType": "concept",
+          "hint": "題眼：route summarization 8-11",
+          "explanationLayers": {
+            "answer": "正確答案：192.168.8.0/22",
+            "why": "四個 /24 借走 2 位，/24 變 /22，起點要對齊 8。",
+            "whyNot": "/23 只包兩個網段，/21 會包埋多餘網段。",
+            "keyword": "summarization",
+            "memory": "四合一，遮罩減兩位。"
+          }
+        },
+        {
+          "id": "ccna-n14",
+          "type": "multi",
+          "q": "（自創練習題）兩部路由器要建立 OSPF adjacency，以下邊啲條件通常要吻合？（選所有適用）",
+          "options": [
+            "Area ID",
+            "Hello 同 Dead timer",
+            "Hostname 必須相同",
+            "Authentication 設定",
+            "Router ID 必須相同"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explain": "Area、timer 同 authentication 要吻合先可成為鄰居。",
+          "errorType": "concept",
+          "hint": "題眼：OSPF adjacency requirements",
+          "explanationLayers": {
+            "answer": "正確答案：Area ID；Hello 同 Dead timer；Authentication 設定",
+            "why": "鄰居參數要一致先交換 LSDB。",
+            "whyNot": "Hostname 唔使相同；Router ID 反而必須唯一。",
+            "keyword": "OSPF neighbor",
+            "memory": "同 area、同 timer、同認證。"
+          }
+        },
+        {
+          "id": "ccna-n15",
+          "type": "multi",
+          "q": "（自創練習題）關於路由選擇，邊啲講法正確？（選所有適用）",
+          "options": [
+            "最長前綴配對優先於 AD 比較",
+            "同一前綴下 AD 較低較優先",
+            "Metric 越高越優先",
+            "同一協定同一前綴下 metric 較低較優先",
+            "靜態路由 AD 永遠係 0"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explain": "先比前綴長度，再比 AD，同協定再比 metric，低者優先。",
+          "errorType": "careless",
+          "hint": "題眼：route selection order",
+          "explanationLayers": {
+            "answer": "正確答案：最長前綴配對優先於 AD 比較；同一前綴下 AD 較低較優先；同一協定同一前綴下 metric 較低較優先",
+            "why": "選擇次序係前綴、AD、metric。",
+            "whyNot": "Metric 高唔優先；靜態路由預設 AD 係 1，connected 先係 0。",
+            "keyword": "AD metric longest prefix",
+            "memory": "長前綴、低 AD、低 metric。"
+          }
+        },
+        {
+          "id": "ccna-n16",
+          "type": "yesno",
+          "q": "（自創練習題）Floating static route 設定比主用動態路由更高嘅 AD，係咪只會喺主路由消失時先入表做後備？",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "AD 較高所以平時唔入表，主路由消失先成為後備。",
+          "errorType": "concept",
+          "hint": "題眼：floating static backup",
+          "explanationLayers": {
+            "answer": "正確答案：Yes",
+            "why": "高 AD 令佢排喺主路由之後。",
+            "whyNot": "No 忽略咗 AD 低者優先嘅原則。",
+            "keyword": "floating static route",
+            "memory": "高 AD 等主路由跌先上。"
+          }
+        },
+        {
+          "id": "ccna-n17",
+          "type": "case",
+          "q": "（自創練習題）分店路由器 ping 總部 10.50.1.10 失敗，show ip route 只見 connected 網段同經 ISP 嘅預設路由，冇去 10.50.0.0/16 嘅路由。最直接修法係？",
+          "options": [
+            "加大分店交換機 MTU",
+            "加去總部網段嘅路由或修正 OSPF 宣告",
+            "換 DNS 伺服器",
+            "關閉 STP"
+          ],
+          "answer": 1,
+          "explain": "冇去目的網段嘅專用路由，封包只會跟預設路由去 ISP。",
+          "errorType": "concept",
+          "hint": "題眼：missing route to HQ",
+          "explanationLayers": {
+            "answer": "正確答案：加去總部網段嘅路由或修正 OSPF 宣告",
+            "why": "先查路由表有冇目的網段，冇就補路由或宣告。",
+            "whyNot": "MTU、DNS、STP 都唔會補返缺失路由。",
+            "keyword": "missing route",
+            "memory": "冇路就加路，唔好亂改其他層。"
+          }
+        },
+        {
+          "id": "ccna-n18",
+          "type": "case",
+          "q": "（自創練習題）show ip route 顯示同一目的網段有兩條 OSPF 路徑、metric 相同、下一跳唔同。呢個情況代表咩？",
+          "options": [
+            "其中一條必定係錯誤設定",
+            "路由器會隨機丟棄一半封包",
+            "路由環路已形成",
+            "Equal-cost load balancing 等價負載分擔"
+          ],
+          "answer": 3,
+          "explain": "同協定同 metric 嘅多條路徑可同時入表做等價負載分擔。",
+          "errorType": "term",
+          "hint": "題眼：two next hops same metric",
+          "explanationLayers": {
+            "answer": "正確答案：Equal-cost load balancing 等價負載分擔",
+            "why": "兩條等價路徑並存係 ECMP。",
+            "whyNot": "等價路徑唔等於環路，亦唔係丟包設定。",
+            "keyword": "ECMP",
+            "memory": "同 metric 雙下一跳即分擔。"
+          }
+        },
+        {
+          "id": "ccna-n19",
+          "type": "ordering",
+          "q": "（自創練習題）將 OSPF 鄰居狀態推進次序由先到後排序。",
+          "options": [
+            "Full",
+            "Init",
+            "Exchange",
+            "2-Way"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "explain": "次序係 Init → 2-Way → Exchange → Full。",
+          "errorType": "concept",
+          "hint": "題眼：OSPF neighbor states",
+          "explanationLayers": {
+            "answer": "正確答案：Init → 2-Way → Exchange → Full",
+            "why": "先互相見到 Hello，再雙向確認，交換 LSDB，最後 Full。",
+            "whyNot": "Full 係完成同步後嘅最後狀態。",
+            "keyword": "OSPF states",
+            "memory": "Init、2-Way、Exchange、Full。"
+          }
+        },
+        {
+          "id": "ccna-n20",
+          "type": "ordering",
+          "q": "（自創練習題）設定並驗證一條靜態路由，步驟由先到後排序。",
+          "options": [
+            "ping 目的主機驗證",
+            "show ip route 查入表",
+            "確認出介面狀態 up",
+            "輸入 ip route 指令"
+          ],
+          "answer": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "explain": "先確認介面，再設定，再查表，最後 ping 驗證。",
+          "errorType": "concept",
+          "hint": "題眼：configure and verify static route",
+          "explanationLayers": {
+            "answer": "正確答案：確認出介面狀態 up → 輸入 ip route 指令 → show ip route 查入表 → ping 目的主機驗證",
+            "why": "設定前查介面，設定後查表同實測。",
+            "whyNot": "未查路由表就 ping，失敗時難定位。",
+            "keyword": "verify routing",
+            "memory": "查介面、設定、查表、ping。"
+          }
         }
       ],
       "cards": [
@@ -394,6 +865,222 @@
           "answer": 0,
           "explain": "正確要點：VLAN 隔離廣播域，跨 VLAN 通訊要三層設備。",
           "errorType": "concept"
+        },
+        {
+          "id": "ccna-n21",
+          "type": "single",
+          "q": "（自創練習題）802.1Q trunk 上面，邊個 VLAN 嘅幀預設唔加 tag 傳送？",
+          "options": [
+            "VLAN 1 永遠唔可以改",
+            "Native VLAN",
+            "Voice VLAN",
+            "管理 VLAN"
+          ],
+          "answer": 1,
+          "explain": "Native VLAN 嘅幀喺 trunk 上預設唔加 802.1Q tag。",
+          "errorType": "term",
+          "hint": "題眼：untagged on trunk",
+          "explanationLayers": {
+            "answer": "正確答案：Native VLAN",
+            "why": "Trunk 兩端 native VLAN 要一致，否則會漏去錯 VLAN。",
+            "whyNot": "VLAN 1 只係預設 native，可改；voice 同管理 VLAN 無呢個特性。",
+            "keyword": "native VLAN",
+            "memory": "native 即唔加 tag。"
+          }
+        },
+        {
+          "id": "ccna-n22",
+          "type": "single",
+          "q": "（自創練習題）STP 選 Root Bridge 時，邊部交換機優先？",
+          "options": [
+            "埠數最多嗰部",
+            "開機最遲嗰部",
+            "Bridge ID 最低嗰部",
+            "MAC 地址最高嗰部"
+          ],
+          "answer": 2,
+          "explain": "Bridge ID（priority 加 MAC）最低者成為 Root Bridge。",
+          "errorType": "concept",
+          "hint": "題眼：root bridge election",
+          "explanationLayers": {
+            "answer": "正確答案：Bridge ID 最低嗰部",
+            "why": "先比 priority，相同再比 MAC，低者勝。",
+            "whyNot": "埠數同開機次序唔係選舉準則。",
+            "keyword": "Bridge ID",
+            "memory": "低 Bridge ID 做根。"
+          }
+        },
+        {
+          "id": "ccna-n23",
+          "type": "single",
+          "q": "（自創練習題）Port security 設定 sticky MAC 嘅作用係？",
+          "options": [
+            "自動學習並保存允許嘅 MAC 地址",
+            "加密埠流量",
+            "將埠變成 trunk",
+            "分配 IP 地址"
+          ],
+          "answer": 0,
+          "explain": "Sticky 會學習連接裝置 MAC 並寫入設定作允許清單。",
+          "errorType": "term",
+          "hint": "題眼：sticky MAC",
+          "explanationLayers": {
+            "answer": "正確答案：自動學習並保存允許嘅 MAC 地址",
+            "why": "學到嘅 MAC 變成 port security 允許名單。",
+            "whyNot": "佢唔做加密、trunk 或 DHCP。",
+            "keyword": "port security sticky",
+            "memory": "學一次 MAC，記入設定。"
+          }
+        },
+        {
+          "id": "ccna-n24",
+          "type": "multi",
+          "q": "（自創練習題）關於 trunk port，邊啲講法正確？（選所有適用）",
+          "options": [
+            "可同時攜帶多個 VLAN 流量",
+            "802.1Q 用 tag 標示 VLAN",
+            "所有 VLAN 都唔加 tag",
+            "兩端 native VLAN 應一致",
+            "只可連接一部 PC"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explain": "Trunk 帶多 VLAN，802.1Q 加 tag，native VLAN 例外唔加 tag。",
+          "errorType": "concept",
+          "hint": "題眼：trunk characteristics",
+          "explanationLayers": {
+            "answer": "正確答案：可同時攜帶多個 VLAN 流量；802.1Q 用 tag 標示 VLAN；兩端 native VLAN 應一致",
+            "why": "Trunk 係交換機之間多 VLAN 通道。",
+            "whyNot": "只有 native VLAN 唔加 tag；trunk 主要連交換機或路由器。",
+            "keyword": "802.1Q trunk",
+            "memory": "多 VLAN、加 tag、native 一致。"
+          }
+        },
+        {
+          "id": "ccna-n25",
+          "type": "multi",
+          "q": "（自創練習題）建立 EtherChannel 時，成員埠通常要一致嘅係邊啲？（選所有適用）",
+          "options": [
+            "速度同 duplex",
+            "VLAN 設定（access VLAN 或 trunk allowed）",
+            "連接嘅 PC 品牌",
+            "STP port cost 人手逐埠改到唔同",
+            "LACP 模式要相容"
+          ],
+          "answer": [
+            0,
+            1,
+            4
+          ],
+          "explain": "成員埠速度、duplex、VLAN 同 LACP 模式要相容先可綑綁。",
+          "errorType": "concept",
+          "hint": "題眼：EtherChannel requirements",
+          "explanationLayers": {
+            "answer": "正確答案：速度同 duplex；VLAN 設定（access VLAN 或 trunk allowed）；LACP 模式要相容",
+            "why": "綑綁埠要當成一條邏輯鏈路，參數要一致。",
+            "whyNot": "PC 品牌無關；成員參數唔一致會令 channel 唔成立。",
+            "keyword": "LACP EtherChannel",
+            "memory": "同速、同 VLAN、模式相容。"
+          }
+        },
+        {
+          "id": "ccna-n26",
+          "type": "yesno",
+          "q": "（自創練習題）兩部交換機之間有 trunk，兩邊同屬 VLAN 20 嘅主機係咪可以喺二層直接通訊（唔使路由器）？",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "同一 VLAN 經 trunk 延伸，屬同一廣播域，可二層通訊。",
+          "errorType": "concept",
+          "hint": "題眼：same VLAN across trunk",
+          "explanationLayers": {
+            "answer": "正確答案：Yes",
+            "why": "Trunk 令同一 VLAN 跨交換機延伸。",
+            "whyNot": "要路由器嘅係跨 VLAN，唔係同 VLAN。",
+            "keyword": "same VLAN trunk",
+            "memory": "同 VLAN 唔使三層。"
+          }
+        },
+        {
+          "id": "ccna-n27",
+          "type": "case",
+          "q": "（自創練習題）學校學生電腦本應喺 VLAN 20，但攞到校務處 VLAN 10 嘅 IP。最可能原因係？",
+          "options": [
+            "Trunk native VLAN 係 VLAN 1",
+            "學生埠 access VLAN 設定錯誤",
+            "DNS 伺服器故障",
+            "Root Bridge 選錯"
+          ],
+          "answer": 1,
+          "explain": "攞到邊個 VLAN 嘅 DHCP 地址，通常反映埠所屬 access VLAN。",
+          "errorType": "concept",
+          "hint": "題眼：wrong DHCP scope by VLAN",
+          "explanationLayers": {
+            "answer": "正確答案：學生埠 access VLAN 設定錯誤",
+            "why": "先查 show vlan brief 睇埠屬邊個 VLAN。",
+            "whyNot": "DNS 同 STP 唔會令佢攞到另一 VLAN 地址。",
+            "keyword": "access VLAN assignment",
+            "memory": "攞錯段 IP，先查埠 VLAN。"
+          }
+        },
+        {
+          "id": "ccna-n28",
+          "type": "ordering",
+          "q": "（自創練習題）將傳統 STP 埠狀態由先到後排序（由阻塞到轉發）。",
+          "options": [
+            "Learning",
+            "Forwarding",
+            "Blocking",
+            "Listening"
+          ],
+          "answer": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "explain": "次序係 Blocking → Listening → Learning → Forwarding。",
+          "errorType": "concept",
+          "hint": "題眼：STP port states",
+          "explanationLayers": {
+            "answer": "正確答案：Blocking → Listening → Learning → Forwarding",
+            "why": "先阻塞防環，再聆聽、學習 MAC，最後轉發。",
+            "whyNot": "Forwarding 係最後先開始傳用戶流量。",
+            "keyword": "STP states",
+            "memory": "Block、Listen、Learn、Forward。"
+          }
+        },
+        {
+          "id": "ccna-n29",
+          "type": "ordering",
+          "q": "（自創練習題）將一個埠設定成 VLAN 20 access port，步驟由先到後排序。",
+          "options": [
+            "switchport access vlan 20",
+            "interface GigabitEthernet0/1",
+            "vlan 20（建立 VLAN）",
+            "switchport mode access"
+          ],
+          "answer": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "explain": "先建立 VLAN，再入介面，設 mode access，最後指派 VLAN 20。",
+          "errorType": "term",
+          "hint": "題眼：configure access port order",
+          "explanationLayers": {
+            "answer": "正確答案：vlan 20（建立 VLAN） → interface GigabitEthernet0/1 → switchport mode access → switchport access vlan 20",
+            "why": "先有 VLAN，先入介面先可落介面指令。",
+            "whyNot": "未入介面模式就打 switchport 指令會失敗。",
+            "keyword": "access port config",
+            "memory": "建 VLAN、入埠、設模式、指派。"
+          }
         }
       ],
       "cards": [
@@ -467,6 +1154,168 @@
           "answer": 0,
           "explain": "正確要點：ACL 由上而下逐行配對，末尾隱含拒絕。",
           "errorType": "concept"
+        },
+        {
+          "id": "ccna-n30",
+          "type": "single",
+          "q": "（自創練習題）Extended ACL 相比 standard ACL，可以額外根據咩過濾？",
+          "options": [
+            "只根據 VLAN ID",
+            "只根據來源 IP",
+            "目的 IP、協定同端口",
+            "只根據 MAC 地址"
+          ],
+          "answer": 2,
+          "explain": "Extended ACL 可睇來源、目的、協定同端口。",
+          "errorType": "term",
+          "hint": "題眼：extended ACL criteria",
+          "explanationLayers": {
+            "answer": "正確答案：目的 IP、協定同端口",
+            "why": "Extended 條件更細，可針對服務端口。",
+            "whyNot": "只睇來源 IP 係 standard ACL。",
+            "keyword": "extended ACL",
+            "memory": "extended 睇埋目的同端口。"
+          }
+        },
+        {
+          "id": "ccna-n31",
+          "type": "single",
+          "q": "（自創練習題）ACL 要配對 192.168.10.0/26 呢個網段，wildcard mask 應該係？",
+          "options": [
+            "0.0.0.63",
+            "0.0.0.255",
+            "255.255.255.192",
+            "0.0.0.31"
+          ],
+          "answer": 0,
+          "explain": "Wildcard 係遮罩反轉：255.255.255.192 反轉為 0.0.0.63。",
+          "errorType": "concept",
+          "hint": "題眼：wildcard mask /26",
+          "explanationLayers": {
+            "answer": "正確答案：0.0.0.63",
+            "why": "用 255 減遮罩每一 octet。",
+            "whyNot": "255.255.255.192 係 subnet mask，唔係 wildcard。",
+            "keyword": "wildcard mask",
+            "memory": "wildcard 同遮罩相反。"
+          }
+        },
+        {
+          "id": "ccna-n32",
+          "type": "multi",
+          "q": "（自創練習題）以下邊啲係良好嘅裝置安全加固做法？（選所有適用）",
+          "options": [
+            "用 SSH 代替 Telnet 管理",
+            "設定 enable secret",
+            "停用唔用嘅埠",
+            "將密碼明文放公開網頁備份",
+            "所有裝置共用同一簡單密碼"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explain": "SSH 加密、enable secret 保護特權模式、停用閒置埠都係基本加固。",
+          "errorType": "concept",
+          "hint": "題眼：device hardening",
+          "explanationLayers": {
+            "answer": "正確答案：用 SSH 代替 Telnet 管理；設定 enable secret；停用唔用嘅埠",
+            "why": "減少明文傳輸同攻擊面。",
+            "whyNot": "明文公開密碼同共用簡單密碼都增加風險。",
+            "keyword": "hardening SSH enable secret",
+            "memory": "加密管理、強密碼、關閒埠。"
+          }
+        },
+        {
+          "id": "ccna-n33",
+          "type": "yesno",
+          "q": "（自創練習題）辦公室 Wi-Fi 用 WEP 加密，係咪足以保護公司網絡？",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "WEP 已被破解，應該用 WPA2 或 WPA3。",
+          "errorType": "term",
+          "hint": "題眼：WEP security",
+          "explanationLayers": {
+            "answer": "正確答案：No",
+            "why": "WEP 密鑰管理弱，唔適合現今網絡。",
+            "whyNot": "Yes 會低估 WEP 已知漏洞。",
+            "keyword": "WPA2 WPA3",
+            "memory": "WEP 已過時，唔好用。"
+          }
+        },
+        {
+          "id": "ccna-n34",
+          "type": "case",
+          "q": "（自創練習題）茶餐廳訪客 Wi-Fi 用戶可以存取 POS 系統所在網段。最合適改善係？",
+          "options": [
+            "將 POS 改用更長網線",
+            "關閉所有交換機 STP",
+            "將訪客同 POS 分開 VLAN，並用 ACL 拒絕訪客去 POS 網段",
+            "加大 Wi-Fi 發射功率"
+          ],
+          "answer": 2,
+          "explain": "分開 VLAN 加 ACL 先可隔離訪客同支付系統。",
+          "errorType": "concept",
+          "hint": "題眼：guest isolate POS",
+          "explanationLayers": {
+            "answer": "正確答案：將訪客同 POS 分開 VLAN，並用 ACL 拒絕訪客去 POS 網段",
+            "why": "隔離廣播域再用 ACL 控制三層存取。",
+            "whyNot": "功率、線長、STP 都唔解決存取隔離。",
+            "keyword": "VLAN ACL isolation",
+            "memory": "訪客同 POS 要分開。"
+          }
+        },
+        {
+          "id": "ccna-n35",
+          "type": "case",
+          "q": "（自創練習題）ACL 第一行係 deny tcp any host 10.0.0.5 eq 443，第二行先 permit ip 192.168.1.0 0.0.0.255 any。辦公室用戶點解開唔到該伺服器 HTTPS？",
+          "options": [
+            "ACL 由上而下，封包先配對第一行 deny 就被丟棄",
+            "HTTPS 唔可以用 ACL 過濾",
+            "Wildcard mask 寫法令 permit 失效",
+            "伺服器 IP 唔可以寫喺 ACL"
+          ],
+          "answer": 0,
+          "explain": "ACL 逐行配對，第一個配對就決定結果，後面 permit 唔會再睇。",
+          "errorType": "careless",
+          "hint": "題眼：ACL order first match",
+          "explanationLayers": {
+            "answer": "正確答案：ACL 由上而下，封包先配對第一行 deny 就被丟棄",
+            "why": "具體 permit 要放喺廣泛 deny 之前。",
+            "whyNot": "HTTPS 可以用端口 443 過濾；問題在次序。",
+            "keyword": "ACL first match",
+            "memory": "ACL 睇次序，先中先算。"
+          }
+        },
+        {
+          "id": "ccna-n36",
+          "type": "ordering",
+          "q": "（自創練習題）喺 Cisco 路由器啟用 SSH 管理，步驟由先到後排序。",
+          "options": [
+            "line vty 設定 transport input ssh",
+            "設定 hostname 同 ip domain-name",
+            "crypto key generate rsa",
+            "建立本地用戶名同密碼"
+          ],
+          "answer": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "explain": "先有 hostname/domain，先可生成 RSA key，再建用戶，最後 VTY 只准 SSH。",
+          "errorType": "term",
+          "hint": "題眼：SSH configuration order",
+          "explanationLayers": {
+            "answer": "正確答案：設定 hostname 同 ip domain-name → crypto key generate rsa → 建立本地用戶名同密碼 → line vty 設定 transport input ssh",
+            "why": "RSA key 生成需要 hostname 同 domain。",
+            "whyNot": "未生成 key 就限制 VTY 用 SSH 會登入唔到。",
+            "keyword": "SSH setup",
+            "memory": "名、key、用戶、VTY。"
+          }
         }
       ],
       "cards": [
@@ -542,6 +1391,120 @@
           "answer": 0,
           "explain": "正確要點：NAT 將私有地址轉公有地址；PAT 以端口區分多個內部主機。",
           "errorType": "concept"
+        },
+        {
+          "id": "ccna-n37",
+          "type": "single",
+          "q": "（自創練習題）分店子網冇 DHCP 伺服器，要經路由器轉發 DHCP 請求去總部伺服器，應該設定咩？",
+          "options": [
+            "ip nat inside",
+            "ip helper-address",
+            "ip route 0.0.0.0 0.0.0.0",
+            "switchport mode trunk"
+          ],
+          "answer": 1,
+          "explain": "ip helper-address 將 DHCP 廣播轉成單播轉發去伺服器。",
+          "errorType": "term",
+          "hint": "題眼：DHCP relay",
+          "explanationLayers": {
+            "answer": "正確答案：ip helper-address",
+            "why": "DHCP Discover 係廣播，唔會自己跨路由器。",
+            "whyNot": "預設路由、trunk、NAT 都唔做 DHCP relay。",
+            "keyword": "DHCP relay helper-address",
+            "memory": "跨網段 DHCP 要 relay。"
+          }
+        },
+        {
+          "id": "ccna-n38",
+          "type": "single",
+          "q": "（自創練習題）NTP stratum 1 伺服器嘅意思係？",
+          "options": [
+            "直接連接參考時鐘",
+            "時間誤差最大",
+            "只可俾一部裝置同步",
+            "唔需要網絡連接"
+          ],
+          "answer": 0,
+          "explain": "Stratum 1 直接連接原子鐘或 GPS 等參考時鐘。",
+          "errorType": "term",
+          "hint": "題眼：NTP stratum 1",
+          "explanationLayers": {
+            "answer": "正確答案：直接連接參考時鐘",
+            "why": "Stratum 數字越細，越接近參考時鐘。",
+            "whyNot": "數字大先係離參考時鐘遠。",
+            "keyword": "NTP stratum",
+            "memory": "1 最接近源頭。"
+          }
+        },
+        {
+          "id": "ccna-n39",
+          "type": "multi",
+          "q": "（自創練習題）DHCP 可以自動分配邊啲設定俾用戶端？（選所有適用）",
+          "options": [
+            "IP 地址",
+            "子網遮罩",
+            "預設閘道",
+            "DNS 伺服器地址",
+            "交換機 Root Bridge 優先級"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explain": "DHCP 可派 IP、遮罩、閘道同 DNS 等選項。",
+          "errorType": "concept",
+          "hint": "題眼：DHCP options",
+          "explanationLayers": {
+            "answer": "正確答案：IP 地址；子網遮罩；預設閘道；DNS 伺服器地址",
+            "why": "地址同網絡參數一併派發。",
+            "whyNot": "STP 優先級係交換機設定，唔經 DHCP 派。",
+            "keyword": "DHCP options",
+            "memory": "IP、遮罩、閘道、DNS。"
+          }
+        },
+        {
+          "id": "ccna-n40",
+          "type": "yesno",
+          "q": "（自創練習題）Syslog severity level 0（emergency）係咪比 level 7（debug）更嚴重？",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Syslog 數字越細越嚴重，0 係 emergency，7 係 debug。",
+          "errorType": "careless",
+          "hint": "題眼：syslog severity",
+          "explanationLayers": {
+            "answer": "正確答案：Yes",
+            "why": "0 最嚴重，7 最輕微。",
+            "whyNot": "No 將嚴重程度次序調轉咗。",
+            "keyword": "syslog severity levels",
+            "memory": "細數大件事。"
+          }
+        },
+        {
+          "id": "ccna-n41",
+          "type": "case",
+          "q": "（自創練習題）辦公室 DHCP pool 係 192.168.30.100 至 192.168.30.119，朝早 25 部裝置同時開機，有幾部攞唔到地址。最可能原因同修法係？",
+          "options": [
+            "DNS 伺服器太慢，要換 DNS",
+            "VLAN 數量太多，要刪 VLAN",
+            "NTP 未同步，要改時間",
+            "Pool 只有 20 個地址，要擴大 pool 或縮短租約"
+          ],
+          "answer": 3,
+          "explain": "100 至 119 共 20 個地址，唔夠 25 部裝置，要擴大 pool。",
+          "errorType": "concept",
+          "hint": "題眼：DHCP pool exhausted 20 addresses",
+          "explanationLayers": {
+            "answer": "正確答案：Pool 只有 20 個地址，要擴大 pool 或縮短租約",
+            "why": "先計 pool 大小：119-100+1=20。",
+            "whyNot": "DNS、VLAN、NTP 唔會令地址數量不足。",
+            "keyword": "DHCP pool size",
+            "memory": "池細過裝置數就會派完。"
+          }
         }
       ],
       "cards": [
@@ -616,6 +1579,146 @@
           "answer": 0,
           "explain": "正確要點：控制器架構（SDN）：控制平面集中，數據平面分散轉發。",
           "errorType": "concept"
+        },
+        {
+          "id": "ccna-n42",
+          "type": "single",
+          "q": "（自創練習題）以下邊段係合法 JSON？",
+          "options": [
+            "{hostname = SW1}",
+            "<hostname>SW1</hostname>",
+            "{'hostname': 'SW1'}",
+            "{\"hostname\": \"SW1\", \"vlan\": 20}"
+          ],
+          "answer": 3,
+          "explain": "JSON 用雙引號包鍵同字串，鍵值用冒號分隔。",
+          "errorType": "term",
+          "hint": "題眼：valid JSON syntax",
+          "explanationLayers": {
+            "answer": "正確答案：{\"hostname\": \"SW1\", \"vlan\": 20}",
+            "why": "JSON 鍵必須雙引號，唔用單引號或等號。",
+            "whyNot": "單引號同 XML 標籤都唔係 JSON。",
+            "keyword": "JSON syntax",
+            "memory": "雙引號、冒號、逗號。"
+          }
+        },
+        {
+          "id": "ccna-n43",
+          "type": "single",
+          "q": "（自創練習題）REST API 成功建立一個新資源，常見 HTTP 狀態碼係？",
+          "options": [
+            "200 OK",
+            "201 Created",
+            "404 Not Found",
+            "500 Internal Server Error"
+          ],
+          "answer": 1,
+          "explain": "201 Created 表示新資源已成功建立。",
+          "errorType": "term",
+          "hint": "題眼：HTTP 201",
+          "explanationLayers": {
+            "answer": "正確答案：201 Created",
+            "why": "POST 建立成功通常回 201。",
+            "whyNot": "200 係一般成功，404 搵唔到，500 係伺服器錯誤。",
+            "keyword": "HTTP status codes",
+            "memory": "建立成功回 201。"
+          }
+        },
+        {
+          "id": "ccna-n44",
+          "type": "single",
+          "q": "（自創練習題）SDN 架構入面，southbound API 係邊兩者之間嘅溝通？",
+          "options": [
+            "控制器同網絡裝置",
+            "用戶同瀏覽器",
+            "兩部 PC 之間",
+            "應用程式同控制器"
+          ],
+          "answer": 0,
+          "explain": "Southbound 係控制器向下控制網絡裝置嘅介面。",
+          "errorType": "term",
+          "hint": "題眼：southbound API",
+          "explanationLayers": {
+            "answer": "正確答案：控制器同網絡裝置",
+            "why": "Northbound 對應用，southbound 對裝置。",
+            "whyNot": "應用同控制器之間係 northbound。",
+            "keyword": "SDN northbound southbound",
+            "memory": "南向落裝置，北向對應用。"
+          }
+        },
+        {
+          "id": "ccna-n45",
+          "type": "multi",
+          "q": "（自創練習題）網絡自動化嘅好處包括邊啲？（選所有適用）",
+          "options": [
+            "設定一致性提高",
+            "可重複執行同一流程",
+            "方便版本控制同審計",
+            "完全唔需要測試就可上生產",
+            "保證永遠冇故障"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explain": "自動化提升一致性、可重複性同可審計性。",
+          "errorType": "concept",
+          "hint": "題眼：automation benefits",
+          "explanationLayers": {
+            "answer": "正確答案：設定一致性提高；可重複執行同一流程；方便版本控制同審計",
+            "why": "用程式碼管理設定可追蹤變更。",
+            "whyNot": "自動化仍要測試，亦唔保證零故障。",
+            "keyword": "automation consistency",
+            "memory": "一致、重複、可審計。"
+          }
+        },
+        {
+          "id": "ccna-n46",
+          "type": "yesno",
+          "q": "（自創練習題）REST 嘅 GET 請求應該只讀取資源，唔應該改變伺服器狀態。呢句啱唔啱？",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "GET 係 safe 方法，設計上只讀取唔改狀態。",
+          "errorType": "concept",
+          "hint": "題眼：GET safe method",
+          "explanationLayers": {
+            "answer": "正確答案：Yes",
+            "why": "改狀態應用 POST、PUT、PATCH 或 DELETE。",
+            "whyNot": "No 違反 REST 方法語意。",
+            "keyword": "REST GET safe",
+            "memory": "GET 只睇唔改。"
+          }
+        },
+        {
+          "id": "ccna-n47",
+          "type": "ordering",
+          "q": "（自創練習題）經 REST API 更新一部裝置設定，步驟由先到後排序。",
+          "options": [
+            "GET 驗證更新結果",
+            "認證並取得 token",
+            "PUT/PATCH 提交更新",
+            "GET 讀取現有設定"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "explain": "先認證，再讀現況，再更新，最後驗證。",
+          "errorType": "concept",
+          "hint": "題眼：REST update workflow",
+          "explanationLayers": {
+            "answer": "正確答案：認證並取得 token → GET 讀取現有設定 → PUT/PATCH 提交更新 → GET 驗證更新結果",
+            "why": "先知現況先改，改完要驗證。",
+            "whyNot": "未認證就提交更新會被拒絕。",
+            "keyword": "API workflow",
+            "memory": "認證、讀、改、驗。"
+          }
         }
       ],
       "cards": [
@@ -771,21 +1874,21 @@
     {
       "id": "ccna-mock-1",
       "title": "模擬考卷一（全範疇）",
-      "count": 10,
+      "count": 30,
       "minutes": 0,
       "noReturn": false
     },
     {
       "id": "ccna-mock-2",
       "title": "模擬考卷二（不可返回區段練習）",
-      "count": 10,
+      "count": 30,
       "minutes": 0,
       "noReturn": true
     },
     {
       "id": "ccna-mock-3",
       "title": "模擬考卷三（衝刺快測）",
-      "count": 5,
+      "count": 10,
       "minutes": 0,
       "noReturn": false
     }

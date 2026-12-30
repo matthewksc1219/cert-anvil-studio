@@ -3,7 +3,7 @@
 import hashlib, json, pathlib, subprocess, sys, zipfile, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "1.3.1"
+VERSION = "1.4.0"
 NAME = f"cert-anvil-studio-v{VERSION}"
 
 def main():

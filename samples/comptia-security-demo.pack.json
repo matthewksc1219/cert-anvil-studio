@@ -137,6 +137,306 @@
           "answer": 0,
           "explain": "每次存取都要驗證。",
           "errorType": "concept"
+        },
+        {
+          "id": "sec-n1",
+          "type": "single",
+          "q": "（自創練習題）診所病歷檔案下載後，系統發現檔案雜湊值（hash）同原記錄唔同。呢個檢查主要保護 CIA 邊一項？",
+          "options": [
+            "不可否認性 Non-repudiation",
+            "可用性 Availability",
+            "完整性 Integrity",
+            "機密性 Confidentiality"
+          ],
+          "answer": 2,
+          "explain": "雜湊值唔同代表內容可能被改，屬完整性檢查。",
+          "errorType": "concept",
+          "hint": "hash 唔同",
+          "explanationLayers": {
+            "answer": "完整性 Integrity",
+            "why": "Hash 用嚟核對內容有冇被改動，唔係用嚟加密或保證服務可用。",
+            "whyNot": "加密先係機密性；備援先係可用性；數碼簽署先牽涉不可否認性。",
+            "keyword": "hash mismatch = integrity",
+            "memory": "雜湊對唔上，完整有問題。"
+          }
+        },
+        {
+          "id": "sec-n2",
+          "type": "single",
+          "q": "（自創練習題）學校文員只需要查學生聯絡資料，IT 只俾佢唯讀權限，唔俾刪除同改成績。呢個做法係邊個原則？",
+          "options": [
+            "縱深防禦 Defense in depth",
+            "混淆保安 Security through obscurity",
+            "職責分離 Separation of duties",
+            "最小權限 Least privilege"
+          ],
+          "answer": 3,
+          "explain": "只俾工作必需嘅最小權限，減少誤用同被入侵後嘅影響。",
+          "errorType": "concept",
+          "hint": "只需要、唯讀",
+          "explanationLayers": {
+            "answer": "最小權限 Least privilege",
+            "why": "權限按工作需要收窄，正係最小權限。",
+            "whyNot": "縱深防禦係多層控制；職責分離係拆開關鍵步驟俾唔同人做。",
+            "keyword": "least privilege",
+            "memory": "要幾多，俾幾多。"
+          }
+        },
+        {
+          "id": "sec-n3",
+          "type": "single",
+          "q": "（自創練習題）員工登入系統時輸入密碼再批准手機提示，系統確認佢係邊個。呢個步驟叫咩？",
+          "options": [
+            "驗證身分 Authentication",
+            "授權 Authorization",
+            "加密 Encryption",
+            "記帳 Accounting"
+          ],
+          "answer": 0,
+          "explain": "確認身分係 Authentication；之後決定可以做咩先係 Authorization。",
+          "errorType": "term",
+          "hint": "確認佢係邊個",
+          "explanationLayers": {
+            "answer": "驗證身分 Authentication",
+            "why": "先證明「你係邊個」，再決定「你做到啲咩」。",
+            "whyNot": "授權係登入後嘅權限判斷；記帳係記錄活動。",
+            "keyword": "authentication vs authorization",
+            "memory": "驗證認人，授權俾權。"
+          }
+        },
+        {
+          "id": "sec-n4",
+          "type": "single",
+          "q": "（自創練習題）社福機構主管用自己私鑰為批准文件做數碼簽署，之後好難否認自己批過。呢個特性叫咩？",
+          "options": [
+            "不可否認性 Non-repudiation",
+            "匿名性 Anonymity",
+            "負載平衡 Load balancing",
+            "可用性 Availability"
+          ],
+          "answer": 0,
+          "explain": "數碼簽署綁定簽署者身分同文件內容，支援不可否認性。",
+          "errorType": "term",
+          "hint": "好難否認批過",
+          "explanationLayers": {
+            "answer": "不可否認性 Non-repudiation",
+            "why": "私鑰簽署加證書核實，可證明邊個簽、簽咗咩。",
+            "whyNot": "可用性講服務唔中斷；匿名性反而係隱藏身分。",
+            "keyword": "digital signature = non-repudiation",
+            "memory": "簽咗名，唔好賴。"
+          }
+        },
+        {
+          "id": "sec-n5",
+          "type": "single",
+          "q": "（自創練習題）中小企同時用防火牆、MFA、端點防護、修補同員工培訓，唔靠單一措施。呢種架構思想係？",
+          "options": [
+            "單點失效 Single point of failure",
+            "混淆保安 Security through obscurity",
+            "完全信任 Implicit trust",
+            "縱深防禦 Defense in depth"
+          ],
+          "answer": 3,
+          "explain": "多層互補控制，一層被突破仲有其他層，係縱深防禦。",
+          "errorType": "concept",
+          "hint": "唔靠單一措施",
+          "explanationLayers": {
+            "answer": "縱深防禦 Defense in depth",
+            "why": "唔同層次嘅控制互相補位，降低單一失效風險。",
+            "whyNot": "單點失效係要避免嘅弱點；完全信任同零信任相反。",
+            "keyword": "defense in depth",
+            "memory": "一層唔夠，多層守。"
+          }
+        },
+        {
+          "id": "sec-n6",
+          "type": "multi",
+          "q": "（自創練習題）以下邊啲做法同時支援機密性同完整性？（揀三個）",
+          "options": [
+            "傳輸時用 TLS 加密",
+            "將伺服器放喺窗邊曬太陽",
+            "存取敏感檔案要 MFA 同權限檢查",
+            "公開所有密碼方便交接",
+            "檔案傳送前後核對 hash"
+          ],
+          "answer": [
+            0,
+            2,
+            4
+          ],
+          "explain": "TLS、hash 核對、MFA 加權限檢查分別保護傳輸、完整性同存取。",
+          "errorType": "concept",
+          "hint": "機密性同完整性",
+          "explanationLayers": {
+            "answer": "傳輸時用 TLS 加密、存取敏感檔案要 MFA 同權限檢查、檔案傳送前後核對 hash",
+            "why": "加密防偷睇，hash 防改動，MFA 同權限檢查防未授權存取。",
+            "whyNot": "公開密碼同隨意擺放伺服器都增加風險，唔係保安控制。",
+            "keyword": "TLS / hash / MFA",
+            "memory": "加密、核對、驗證，三樣齊。"
+          }
+        },
+        {
+          "id": "sec-n7",
+          "type": "multi",
+          "q": "（自創練習題）學校推行零信任，邊啲係合適做法？（揀兩個）",
+          "options": [
+            "入咗校園內網就全部放行",
+            "每次存取敏感系統都驗證身分同裝置狀態",
+            "所有教師共用一個管理員帳戶",
+            "按身分、裝置同情境俾最小權限"
+          ],
+          "answer": [
+            1,
+            3
+          ],
+          "explain": "零信任要持續驗證，並按情境俾最小權限。",
+          "errorType": "concept",
+          "hint": "零信任推行",
+          "explanationLayers": {
+            "answer": "每次存取敏感系統都驗證身分同裝置狀態、按身分、裝置同情境俾最小權限",
+            "why": "唔因身處內網就自動信任，每次存取都要評估。",
+            "whyNot": "內網全放行同共用管理員帳戶都違反零信任同問責。",
+            "keyword": "never trust, always verify",
+            "memory": "入網唔等於可信。"
+          }
+        },
+        {
+          "id": "sec-n8",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：Hash 雜湊可以好似加密咁，用金鑰解密還原原文。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "Hash 係單向函數，設計上唔可以還原原文。",
+          "errorType": "term",
+          "hint": "hash 還原原文",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "Hash 用嚟核對完整性，唔係可逆加密。",
+            "whyNot": "加密先有解密還原；hash 只能比較結果。",
+            "keyword": "hash is one-way",
+            "memory": "雜湊單向，唔回頭。"
+          }
+        },
+        {
+          "id": "sec-n9",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：密碼（你知嘅嘢）加手機驗證器（你有嘅嘢），比只用密碼更能抵抗憑證被盜。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "兩個唔同因素令盜取密碼嘅人仲差第二重驗證。",
+          "errorType": "concept",
+          "hint": "密碼加驗證器",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "MFA 要求唔同類別因素，提高冒充難度。",
+            "whyNot": "只加長密碼仍係單一因素，唔等於 MFA。",
+            "keyword": "MFA factors",
+            "memory": "知加有，雙重守。"
+          }
+        },
+        {
+          "id": "sec-n10",
+          "type": "case",
+          "q": "（自創練習題）個案：NGO 有捐款者姓名、電話同捐款金額試算表，義工用個人電郵傳嚟傳去。最先應該做邊一步？",
+          "options": [
+            "叫義工將檔名改到冇人估到",
+            "即刻公開試算表俾所有義工下載",
+            "將資料分級，改放受控共享空間並限權限",
+            "刪走所有捐款記錄唔再跟進"
+          ],
+          "answer": 2,
+          "explain": "先分級再受控存放同限權，減少個人資料外洩。",
+          "errorType": "careless",
+          "hint": "捐款者個人資料亂傳",
+          "explanationLayers": {
+            "answer": "將資料分級，改放受控共享空間並限權限",
+            "why": "敏感資料要有分類、受控儲存同最小權限。",
+            "whyNot": "改檔名只係混淆；公開下載擴大風險；全刪影響營運又唔係首選。",
+            "keyword": "data classification",
+            "memory": "先分級，後限權。"
+          }
+        },
+        {
+          "id": "sec-n11",
+          "type": "case",
+          "q": "（自創練習題）個案：診所前台三個人共用同一登入帳戶，事後查唔到邊個改過預約。最主要問題係咩？",
+          "options": [
+            "網絡太慢",
+            "缺乏問責性 Accountability",
+            "備份太多",
+            "螢幕太細"
+          ],
+          "answer": 1,
+          "explain": "共用帳戶令操作無法追溯到個人，問責性不足。",
+          "errorType": "concept",
+          "hint": "共用帳戶查唔到邊個",
+          "explanationLayers": {
+            "answer": "缺乏問責性 Accountability",
+            "why": "每人獨立帳戶先可以記錄邊個做咗咩。",
+            "whyNot": "螢幕、網速同備份數量都解釋唔到追溯問題。",
+            "keyword": "accountability",
+            "memory": "一人一戶，查有實據。"
+          }
+        },
+        {
+          "id": "sec-n12",
+          "type": "ordering",
+          "q": "（自創練習題）將風險管理基本步驟排正確次序。",
+          "options": [
+            "監察同覆檢風險",
+            "識別資產同威脅",
+            "實施處理措施（如減低或轉移風險）",
+            "評估可能性同影響"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "explain": "先識別，再評估，跟住處理，最後持續監察。",
+          "errorType": "careless",
+          "hint": "風險管理次序",
+          "explanationLayers": {
+            "answer": "識別資產同威脅 → 評估可能性同影響 → 實施處理措施（如減低或轉移風險） → 監察同覆檢風險",
+            "why": "未識別同評估就唔知要處理咩、優先邊樣。",
+            "whyNot": "監察係處理後持續做，唔係第一步。",
+            "keyword": "identify-assess-treat-monitor",
+            "memory": "認、評、治、察。"
+          }
+        },
+        {
+          "id": "sec-n13",
+          "type": "ordering",
+          "q": "（自創練習題）將敏感檔案由建立到銷毀嘅合適處理次序排好。",
+          "options": [
+            "按政策分享俾有需要嘅人",
+            "到期後安全銷毀",
+            "建立時分級標籤",
+            "加密儲存喺受控位置"
+          ],
+          "answer": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "explain": "先分級，再加密受控儲存，按政策分享，最後安全銷毀。",
+          "errorType": "careless",
+          "hint": "檔案生命週期",
+          "explanationLayers": {
+            "answer": "建立時分級標籤 → 加密儲存喺受控位置 → 按政策分享俾有需要嘅人 → 到期後安全銷毀",
+            "why": "分級決定之後嘅儲存同分享方式。",
+            "whyNot": "未分級就分享或銷毀都容易出錯。",
+            "keyword": "classify-store-share-dispose",
+            "memory": "分、存、享、毀。"
+          }
         }
       ],
       "cards": [
@@ -297,6 +597,308 @@
           "answer": 0,
           "explain": "修補堵漏洞。",
           "errorType": "concept"
+        },
+        {
+          "id": "sec-n14",
+          "type": "single",
+          "q": "（自創練習題）市民收到短訊話包裹派送失敗，要撳連結補交幾蚊手續費。呢類假短訊攻擊叫咩？",
+          "options": [
+            "Vishing 語音釣魚",
+            "Dumpster diving 翻垃圾",
+            "Smishing 短訊釣魚",
+            "Tailgating 尾隨"
+          ],
+          "answer": 2,
+          "explain": "用 SMS 短訊做釣魚叫 Smishing。",
+          "errorType": "term",
+          "hint": "假短訊、撳連結",
+          "explanationLayers": {
+            "answer": "Smishing 短訊釣魚",
+            "why": "渠道係短訊，所以係 smishing。",
+            "whyNot": "Vishing 用語音電話；尾隨係實體跟入；翻垃圾係搜集棄置資料。",
+            "keyword": "smishing = SMS phishing",
+            "memory": "SMS 釣魚，S 開頭。"
+          }
+        },
+        {
+          "id": "sec-n15",
+          "type": "single",
+          "q": "（自創練習題）有人跟住員工拍卡後嘅門縫入學校機房，冇自己拍卡。呢個係邊種威脅？",
+          "options": [
+            "勒索軟件 Ransomware",
+            "尾隨 Tailgating",
+            "SQL injection",
+            "DNS spoofing"
+          ],
+          "answer": 1,
+          "explain": "跟住授權人士入受控範圍係 Tailgating。",
+          "errorType": "term",
+          "hint": "跟住入門冇拍卡",
+          "explanationLayers": {
+            "answer": "尾隨 Tailgating",
+            "why": "實體保安入侵，靠人哋開門跟入。",
+            "whyNot": "其餘三個都係網絡或軟件層面攻擊。",
+            "keyword": "tailgating",
+            "memory": "跟尾入門，要截停。"
+          }
+        },
+        {
+          "id": "sec-n16",
+          "type": "single",
+          "q": "（自創練習題）邊個情況最值得留意可能係內部威脅（insider threat）訊號？",
+          "options": [
+            "離職前大量下載唔關自己工作嘅客戶資料",
+            "員工參加保安培訓",
+            "員工申請年假",
+            "員工準時放工"
+          ],
+          "answer": 0,
+          "explain": "異常大量下載非工作所需資料係典型警號。",
+          "errorType": "concept",
+          "hint": "離職前大量下載",
+          "explanationLayers": {
+            "answer": "離職前大量下載唔關自己工作嘅客戶資料",
+            "why": "行為偏離工作需要，又涉及敏感資料，要即時跟進。",
+            "whyNot": "放假、準時放工同培訓都係正常行為。",
+            "keyword": "insider threat indicator",
+            "memory": "唔關事又狂下載，要查。"
+          }
+        },
+        {
+          "id": "sec-n17",
+          "type": "single",
+          "q": "（自創練習題）中小企網站被大量假流量塞爆，真正客戶入唔到。呢個攻擊主要影響邊方面？",
+          "options": [
+            "不可否認性",
+            "可用性",
+            "機密性",
+            "完整性"
+          ],
+          "answer": 1,
+          "explain": "DDoS 令服務不可用，影響可用性。",
+          "errorType": "concept",
+          "hint": "流量塞爆入唔到",
+          "explanationLayers": {
+            "answer": "可用性",
+            "why": "服務被淹沒，合法用戶用唔到。",
+            "whyNot": "冇證據顯示資料被偷睇或改動。",
+            "keyword": "DDoS = availability",
+            "memory": "塞爆條路，冇得入。"
+          }
+        },
+        {
+          "id": "sec-n18",
+          "type": "single",
+          "q": "（自創練習題）學校用緊嘅第三方軟件供應商被入侵，更新包可能受影響。防守上最合適係？",
+          "options": [
+            "照常自動安裝所有更新唔使理",
+            "公開管理員密碼俾供應商",
+            "刪走所有備份",
+            "暫停可疑更新、核實供應商公告同簽署、監察異常"
+          ],
+          "answer": 3,
+          "explain": "供應鏈事件要先核實來源同完整性，再決定更新。",
+          "errorType": "careless",
+          "hint": "供應商更新受影響",
+          "explanationLayers": {
+            "answer": "暫停可疑更新、核實供應商公告同簽署、監察異常",
+            "why": "供應鏈風險要驗證更新真偽同監察受影響系統。",
+            "whyNot": "盲目安裝可能擴散；刪備份同公開密碼都 worsen 風險。",
+            "keyword": "supply chain risk",
+            "memory": "供應商出事，更新先核實。"
+          }
+        },
+        {
+          "id": "sec-n19",
+          "type": "multi",
+          "q": "（自創練習題）邊啲係釣魚電郵常見警號？（揀三個）",
+          "options": [
+            "寄件者域名同官方差一個字母",
+            "正常公司內部通訊簽名",
+            "電郵有公司標誌",
+            "要求輸入密碼或付款資料",
+            "催促即刻撳連結，唔俾時間核實"
+          ],
+          "answer": [
+            0,
+            3,
+            4
+          ],
+          "explain": "假域名、催促施壓、索取憑證都係釣魚警號。",
+          "errorType": "careless",
+          "hint": "釣魚警號",
+          "explanationLayers": {
+            "answer": "寄件者域名同官方差一個字母、要求輸入密碼或付款資料、催促即刻撳連結，唔俾時間核實",
+            "why": "攻擊者用相似域名、時間壓力同索取敏感資料。",
+            "whyNot": "標誌可以偽造，唔係可信證據；正常簽名本身唔係警號。",
+            "keyword": "phishing red flags",
+            "memory": "假域名、催你、要密碼。"
+          }
+        },
+        {
+          "id": "sec-n20",
+          "type": "multi",
+          "q": "（自創練習題）邊啲措施有助減低勒索軟件影響？（揀三個）",
+          "options": [
+            "及時修補同端點防護",
+            "停用所有日誌",
+            "最小權限同網絡分段",
+            "所有電腦共用管理員權限",
+            "離線或不可變備份"
+          ],
+          "answer": [
+            0,
+            2,
+            4
+          ],
+          "explain": "離線備份、修補防護、最小權限加分段可減擴散同助復原。",
+          "errorType": "concept",
+          "hint": "減低勒索影響",
+          "explanationLayers": {
+            "answer": "及時修補同端點防護、最小權限同網絡分段、離線或不可變備份",
+            "why": "預防、限制擴散同可還原備份要一齊做。",
+            "whyNot": "共用管理員權限幫攻擊擴散；停日誌妨礙調查。",
+            "keyword": "ransomware defense",
+            "memory": "備份離線、權限收窄、網絡分段。"
+          }
+        },
+        {
+          "id": "sec-n21",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：喺咖啡店用公共 Wi-Fi 登入公司系統時，用公司 VPN 可以減低被竊聽風險。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "VPN 加密隧道保護傳輸，減低公共網絡竊聽風險。",
+          "errorType": "concept",
+          "hint": "公共 Wi-Fi 加 VPN",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "加密隧道令同一網絡嘅人難以睇內容。",
+            "whyNot": "VPN 唔係萬能，但對竊聽有實際保護。",
+            "keyword": "VPN on public Wi-Fi",
+            "memory": "公共網，行隧道。"
+          }
+        },
+        {
+          "id": "sec-n22",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：Zero-day 漏洞係指已經有修補程式好耐、但機構未安裝嘅漏洞。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "Zero-day 指廠商未有修補或剛知悉嘅漏洞；未裝已有修補叫修補延遲。",
+          "errorType": "term",
+          "hint": "zero-day 定義",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "重點係防守方未有現成修補可用。",
+            "whyNot": "有 patch 未裝係 patch management 問題。",
+            "keyword": "zero-day",
+            "memory": "零日即係未有藥。"
+          }
+        },
+        {
+          "id": "sec-n23",
+          "type": "case",
+          "q": "（自創練習題）個案：診所停車場地下有隻寫住「員工薪酬」嘅 USB 手指，接待員想插入電腦睇係邊個嘅。最合適做法係？",
+          "options": [
+            "插入自己電腦快速睇",
+            "俾病人幫手睇",
+            "唔好插入，交俾 IT 按程序處理",
+            "插入後即刻掃毒就安全"
+          ],
+          "answer": 2,
+          "explain": "來歷不明 USB 可能載惡意程式，要交 IT 隔離處理。",
+          "errorType": "careless",
+          "hint": "地下 USB",
+          "explanationLayers": {
+            "answer": "唔好插入，交俾 IT 按程序處理",
+            "why": "好奇心正係社交工程利用嘅弱點，唔好直接插入生產電腦。",
+            "whyNot": "掃毒唔保證安全；俾病人睇更違反私隱同保安。",
+            "keyword": "unknown USB",
+            "memory": "不明 USB，唔好插。"
+          }
+        },
+        {
+          "id": "sec-n24",
+          "type": "case",
+          "q": "（自創練習題）個案：社福機構會計收到「主管」電郵，要求即刻改供應商收款戶口並匯款，仲話唔好打電話確認。應該點做？",
+          "options": [
+            "先匯一半試吓",
+            "即刻匯款費事阻住運作",
+            "用已知電話號碼回撥主管同供應商核實",
+            "回覆電郵問係咪真就足夠"
+          ],
+          "answer": 2,
+          "explain": "改戶口加催款加阻止核實係商業電郵詐騙警號，要用獨立渠道核實。",
+          "errorType": "careless",
+          "hint": "改戶口、唔好打電話",
+          "explanationLayers": {
+            "answer": "用已知電話號碼回撥主管同供應商核實",
+            "why": "用電郵以外嘅已知聯絡方式確認，先可付款。",
+            "whyNot": "回覆同一封可疑電郵可能仲係同騙徒對話；匯一半一樣有損失。",
+            "keyword": "BEC callback verification",
+            "memory": "改戶口，先回撥。"
+          }
+        },
+        {
+          "id": "sec-n25",
+          "type": "ordering",
+          "q": "（自創練習題）員工發現自己可能撳咗釣魚連結，正確處理次序係？",
+          "options": [
+            "IT 搜尋同隔離其他收到同一電郵嘅郵箱",
+            "停止再輸入任何資料",
+            "如已輸入密碼即刻更改並撤銷登入工作階段",
+            "即刻向 IT 舉報"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "explain": "先停止輸入，舉報，處理憑證，再擴大搜尋隔離。",
+          "errorType": "careless",
+          "hint": "撳咗釣魚連結",
+          "explanationLayers": {
+            "answer": "停止再輸入任何資料 → 即刻向 IT 舉報 → 如已輸入密碼即刻更改並撤銷登入工作階段 → IT 搜尋同隔離其他收到同一電郵嘅郵箱",
+            "why": "越早舉報，IT 越快止損同保護其他人。",
+            "whyNot": "唔舉報就自己處理會延誤全機構應變。",
+            "keyword": "stop-report-reset-contain",
+            "memory": "停、報、改、查。"
+          }
+        },
+        {
+          "id": "sec-n26",
+          "type": "ordering",
+          "q": "（自創練習題）將漏洞管理循環排正確次序。",
+          "options": [
+            "修補或減輕漏洞",
+            "重新掃描驗證已修好",
+            "掃描發現漏洞",
+            "按風險同影響排優先"
+          ],
+          "answer": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "explain": "先發現，再排優先，修補後重新掃描驗證。",
+          "errorType": "careless",
+          "hint": "漏洞管理循環",
+          "explanationLayers": {
+            "answer": "掃描發現漏洞 → 按風險同影響排優先 → 修補或減輕漏洞 → 重新掃描驗證已修好",
+            "why": "唔係修完就算，要驗證真係修好。",
+            "whyNot": "未評估風險就亂修會浪費資源，嚴重漏洞可能被拖延。",
+            "keyword": "scan-prioritize-patch-verify",
+            "memory": "掃、排、補、驗。"
+          }
         }
       ],
       "cards": [
@@ -461,6 +1063,306 @@
           "explain": "MFA 同防火牆都係控制。",
           "errorType": "concept",
           "type": "multi"
+        },
+        {
+          "id": "sec-n27",
+          "type": "single",
+          "q": "（自創練習題）教師在家用手提電腦連入學校內部系統查資料，最合適嘅安全連接方式係？",
+          "options": [
+            "用個人電郵轉寄所有檔案",
+            "關閉防火牆方便連接",
+            "直接開放內部系統俾全互聯網",
+            "用 VPN 或零信任存取，配合 MFA"
+          ],
+          "answer": 3,
+          "explain": "加密隧道或零信任存取加 MFA，兼顧方便同保安。",
+          "errorType": "concept",
+          "hint": "在家連入內部系統",
+          "explanationLayers": {
+            "answer": "用 VPN 或零信任存取，配合 MFA",
+            "why": "遠端存取要加密、驗證身分同限制權限。",
+            "whyNot": "直接開放同關防火牆擴大攻擊面；個人電郵轉寄易外洩。",
+            "keyword": "remote access VPN/ZTNA",
+            "memory": "遠端入內網，隧道加 MFA。"
+          }
+        },
+        {
+          "id": "sec-n28",
+          "type": "single",
+          "q": "（自創練習題）中小企網上商店要防範針對網站應用程式嘅常見攻擊，邊種設備最對口？",
+          "options": [
+            "負載平衡器",
+            "UPS 不斷電系統",
+            "印表機伺服器",
+            "WAF 網站應用防火牆"
+          ],
+          "answer": 3,
+          "explain": "WAF 專門過濾針對 Web 應用嘅惡意請求。",
+          "errorType": "term",
+          "hint": "網站應用攻擊",
+          "explanationLayers": {
+            "answer": "WAF 網站應用防火牆",
+            "why": "WAF 喺應用層檢查 HTTP 請求。",
+            "whyNot": "UPS 保供電；負載平衡分流量，唔係主要防 Web 攻擊。",
+            "keyword": "WAF",
+            "memory": "網站門口，WAF 把關。"
+          }
+        },
+        {
+          "id": "sec-n29",
+          "type": "single",
+          "q": "（自創練習題）學校想確保只有已修補、已裝防護嘅裝置先入得內網，應該用邊種控制？",
+          "options": [
+            "DNS 查詢",
+            "NAT 位址轉換",
+            "DHCP 自動派 IP",
+            "NAC 網絡存取控制"
+          ],
+          "answer": 3,
+          "explain": "NAC 可檢查裝置身分同保安狀態先放行。",
+          "errorType": "term",
+          "hint": "裝置狀態先放行",
+          "explanationLayers": {
+            "answer": "NAC 網絡存取控制",
+            "why": "NAC 做准入檢查，唔合規裝置隔離或限制。",
+            "whyNot": "NAT、DHCP、DNS 係網絡基礎服務，唔做裝置合規檢查。",
+            "keyword": "NAC posture check",
+            "memory": "唔合規，唔入網。"
+          }
+        },
+        {
+          "id": "sec-n30",
+          "type": "single",
+          "q": "（自創練習題）瀏覽器連去銀行網站時，TLS 證書主要幫手確認咩？",
+          "options": [
+            "網站伺服器身分同加密連接",
+            "用戶部電腦冇病毒",
+            "銀行存款利率",
+            "網絡速度一定快"
+          ],
+          "answer": 0,
+          "explain": "證書驗證伺服器身分，並支援加密連接。",
+          "errorType": "concept",
+          "hint": "TLS 證書",
+          "explanationLayers": {
+            "answer": "網站伺服器身分同加密連接",
+            "why": "PKI 證書綁定域名同公鑰，防冒充網站。",
+            "whyNot": "證書唔檢查用戶電腦病毒，亦唔保證利率或速度。",
+            "keyword": "TLS certificate",
+            "memory": "證書認網站，加密護傳輸。"
+          }
+        },
+        {
+          "id": "sec-n31",
+          "type": "single",
+          "q": "（自創練習題）機構將公開網站伺服器放喺 DMZ，而唔係直接放內網，主要原因係？",
+          "options": [
+            "令網站載入更快",
+            "即使網站被入侵，都隔開內部敏感系統",
+            "唔使再做備份",
+            "可以取消所有密碼"
+          ],
+          "answer": 1,
+          "explain": "DMZ 係緩衝區，限制公開服務被攻陷後嘅影響。",
+          "errorType": "concept",
+          "hint": "公開伺服器放 DMZ",
+          "explanationLayers": {
+            "answer": "即使網站被入侵，都隔開內部敏感系統",
+            "why": "公開服務風險較高，要同內網隔離。",
+            "whyNot": "DMZ 唔取代備份或密碼，主要係分段隔離。",
+            "keyword": "DMZ",
+            "memory": "公開放外圍，內網隔開。"
+          }
+        },
+        {
+          "id": "sec-n32",
+          "type": "multi",
+          "q": "（自創練習題）邊啲係良好保安架構做法？（揀三個）",
+          "options": [
+            "所有系統放同一網絡方便管理",
+            "預設密碼唔使改",
+            "網絡分段隔離訪客、辦公同伺服器",
+            "重要服務有備援避免單點失效",
+            "敏感系統要 MFA 同最小權限"
+          ],
+          "answer": [
+            2,
+            3,
+            4
+          ],
+          "explain": "分段、MFA 最小權限、備援都係穩健架構元素。",
+          "errorType": "concept",
+          "hint": "良好架構",
+          "explanationLayers": {
+            "answer": "網絡分段隔離訪客、辦公同伺服器、重要服務有備援避免單點失效、敏感系統要 MFA 同最小權限",
+            "why": "隔離、收窄權限、消除單點失效可減風險。",
+            "whyNot": "全放同一網絡同保留預設密碼都係常見弱點。",
+            "keyword": "segmentation / MFA / redundancy",
+            "memory": "分段、限權、有後備。"
+          }
+        },
+        {
+          "id": "sec-n33",
+          "type": "multi",
+          "q": "（自創練習題）機構用雲端服務時，邊啲講法正確？（揀兩個）",
+          "options": [
+            "責任共擔：供應商管平台，客戶管自己資料同存取設定",
+            "上咗雲就唔使理帳戶權限",
+            "雲端資料自動永遠唔會被刪",
+            "備份同還原測試仍然重要"
+          ],
+          "answer": [
+            0,
+            3
+          ],
+          "explain": "雲端係責任共擔，客戶仍要管權限、資料同備份驗證。",
+          "errorType": "concept",
+          "hint": "雲端責任共擔",
+          "explanationLayers": {
+            "answer": "責任共擔：供應商管平台，客戶管自己資料同存取設定、備份同還原測試仍然重要",
+            "why": "供應商保護基礎設施，客戶設定錯誤一樣會出事。",
+            "whyNot": "上雲唔等於免責，誤刪同勒索仍可能發生。",
+            "keyword": "shared responsibility",
+            "memory": "上雲唔係上岸。"
+          }
+        },
+        {
+          "id": "sec-n34",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：IDS 入侵偵測系統主要係偵測同告警，IPS 先會主動阻擋可疑流量。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "IDS 偏偵測告警，IPS 串聯喺流量路徑主動阻擋。",
+          "errorType": "term",
+          "hint": "IDS vs IPS",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "D 係 detect，P 係 prevent。",
+            "whyNot": "兩者都唔取代修補同權限管理。",
+            "keyword": "IDS detect, IPS prevent",
+            "memory": "偵測告警，防禦阻擋。"
+          }
+        },
+        {
+          "id": "sec-n35",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：辦公室 Wi-Fi 繼續用 WEP 加密，同 WPA3 一樣安全，唔使升級。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "WEP 已被破解多年，應升級 WPA2/WPA3 並用強密碼。",
+          "errorType": "term",
+          "hint": "WEP vs WPA3",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "WEP 加密弱，唔適合現代辦公網絡。",
+            "whyNot": "方便唔等於安全，舊協議要淘汰。",
+            "keyword": "WEP is broken",
+            "memory": "WEP 已破，快升級。"
+          }
+        },
+        {
+          "id": "sec-n36",
+          "type": "case",
+          "q": "（自創練習題）個案：學校有學生平板、訪客 Wi-Fi、辦公電腦同成績伺服器，全部同一網絡。最優先改善係？",
+          "options": [
+            "按用途分段，訪客同學生網絡唔可直達成績伺服器",
+            "取消所有密碼方便使用",
+            "加大 Wi-Fi 功率",
+            "將伺服器搬去課室"
+          ],
+          "answer": 0,
+          "explain": "分段限制橫向移動，保護敏感伺服器。",
+          "errorType": "concept",
+          "hint": "全部同一網絡",
+          "explanationLayers": {
+            "answer": "按用途分段，訪客同學生網絡唔可直達成績伺服器",
+            "why": "唔同信任級別嘅裝置要隔開。",
+            "whyNot": "加大功率同取消密碼只會擴大風險。",
+            "keyword": "segmentation case",
+            "memory": "訪客學生辦公，分開行。"
+          }
+        },
+        {
+          "id": "sec-n37",
+          "type": "case",
+          "q": "（自創練習題）個案：診所將電子病歷放雲端，擔心傳輸同儲存時被偷睇。最合適組合係？",
+          "options": [
+            "傳輸 TLS 加密、儲存加密、嚴格權限同 MFA",
+            "將病歷印晒出嚟放接待處",
+            "只改一個難估嘅網址",
+            "所有員工共用管理員帳戶"
+          ],
+          "answer": 0,
+          "explain": "傳輸同儲存雙重加密，加權限同 MFA 先全面。",
+          "errorType": "careless",
+          "hint": "病歷雲端保護",
+          "explanationLayers": {
+            "answer": "傳輸 TLS 加密、儲存加密、嚴格權限同 MFA",
+            "why": "data in transit 同 data at rest 都要保護。",
+            "whyNot": "難估網址唔係保安；共用管理員帳戶破壞問責。",
+            "keyword": "encryption in transit/at rest",
+            "memory": "傳輸儲存，雙加密。"
+          }
+        },
+        {
+          "id": "sec-n38",
+          "type": "ordering",
+          "q": "（自創練習題）將安全軟件開發基本次序排好。",
+          "options": [
+            "上線並持續監察",
+            "設計階段做威脅建模",
+            "編碼同同儕審查",
+            "測試同漏洞掃描"
+          ],
+          "answer": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "explain": "先設計建模，再編碼審查、測試，最後上線監察。",
+          "errorType": "careless",
+          "hint": "安全開發次序",
+          "explanationLayers": {
+            "answer": "設計階段做威脅建模 → 編碼同同儕審查 → 測試同漏洞掃描 → 上線並持續監察",
+            "why": "越早喺設計階段諗保安，修復成本越低。",
+            "whyNot": "上線後先諗保安通常更貴更慢。",
+            "keyword": "secure SDLC",
+            "memory": "設計先諗保安。"
+          }
+        },
+        {
+          "id": "sec-n39",
+          "type": "ordering",
+          "q": "（自創練習題）防火牆規則變更嘅合適次序係？",
+          "options": [
+            "部署並監察影響",
+            "提出變更申請同理由",
+            "審批同評估風險",
+            "喺測試或維護時段驗證"
+          ],
+          "answer": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "explain": "先申請審批，再驗證，最後部署監察。",
+          "errorType": "careless",
+          "hint": "防火牆變更",
+          "explanationLayers": {
+            "answer": "提出變更申請同理由 → 審批同評估風險 → 喺測試或維護時段驗證 → 部署並監察影響",
+            "why": "變更管理避免一改就斷服務或開大洞。",
+            "whyNot": "未審批直接部署係高風險做法。",
+            "keyword": "change management",
+            "memory": "申請、審批、驗證、部署。"
+          }
         }
       ],
       "cards": [
@@ -620,6 +1522,308 @@
           "explain": "勒索可加密共享備份，要離線副本。",
           "errorType": "concept",
           "type": "yesno"
+        },
+        {
+          "id": "sec-n40",
+          "type": "single",
+          "q": "（自創練習題）IT 想將防火牆、伺服器同登入日誌集中分析，自動關聯可疑活動。最合適工具係？",
+          "options": [
+            "螢幕截圖工具",
+            "SIEM",
+            "文書處理軟件",
+            "印表機管理軟件"
+          ],
+          "answer": 1,
+          "explain": "SIEM 集中收集同關聯日誌，支援偵測同調查。",
+          "errorType": "term",
+          "hint": "集中日誌關聯",
+          "explanationLayers": {
+            "answer": "SIEM",
+            "why": "SIEM 嘅核心就係 log aggregation 同 correlation。",
+            "whyNot": "其他工具唔做保安事件關聯分析。",
+            "keyword": "SIEM",
+            "memory": "日誌集中，SIEM 關聯。"
+          }
+        },
+        {
+          "id": "sec-n41",
+          "type": "single",
+          "q": "（自創練習題）3-2-1 備份原則係指咩？",
+          "options": [
+            "只備份 3 個檔案",
+            "3 個管理員、2 部印表機、1 個網絡",
+            "3 日改一次密碼",
+            "3 份副本、2 種媒體、1 份異地或離線"
+          ],
+          "answer": 3,
+          "explain": "3 份副本、2 種媒體、1 份異地/離線，減低同時失去所有備份嘅風險。",
+          "errorType": "term",
+          "hint": "3-2-1 備份",
+          "explanationLayers": {
+            "answer": "3 份副本、2 種媒體、1 份異地或離線",
+            "why": "副本分散先抵抗火災、勒索同誤刪。",
+            "whyNot": "其他選項同備份策略無關。",
+            "keyword": "3-2-1 backup",
+            "memory": "三份、兩媒、一異地。"
+          }
+        },
+        {
+          "id": "sec-n42",
+          "type": "single",
+          "q": "（自創練習題）機構定 RPO 為 4 小時，意思係？",
+          "options": [
+            "系統要 4 小時內修好",
+            "備份要保留 4 年",
+            "員工 4 小時內要回覆電郵",
+            "最多可接受遺失 4 小時數據"
+          ],
+          "answer": 3,
+          "explain": "RPO 係可接受數據遺失量，以時間計。",
+          "errorType": "term",
+          "hint": "RPO 4 小時",
+          "explanationLayers": {
+            "answer": "最多可接受遺失 4 小時數據",
+            "why": "RPO 講數據新鮮度；RTO 先講恢復時間。",
+            "whyNot": "4 小時修好係 RTO，唔係 RPO。",
+            "keyword": "RPO vs RTO",
+            "memory": "RPO 失數據，RTO 復服務。"
+          }
+        },
+        {
+          "id": "sec-n43",
+          "type": "single",
+          "q": "（自創練習題）管理層同 IT 一齊用假想勒索情境討論分工同決策，唔真係停機。呢種演練叫咩？",
+          "options": [
+            "負載測試",
+            "桌面演練 Tabletop exercise",
+            "滲透測試",
+            "程式碼審查"
+          ],
+          "answer": 1,
+          "explain": "Tabletop 係討論式演練，驗證計劃同溝通。",
+          "errorType": "term",
+          "hint": "假想情境討論",
+          "explanationLayers": {
+            "answer": "桌面演練 Tabletop exercise",
+            "why": "唔郁真系統，專注決策同流程。",
+            "whyNot": "滲透測試會實際試入侵；負載測試測效能。",
+            "keyword": "tabletop exercise",
+            "memory": "坐低演練，先練決策。"
+          }
+        },
+        {
+          "id": "sec-n44",
+          "type": "single",
+          "q": "（自創練習題）調查期間要記錄證據由邊個收集、幾時交俾邊個、點保存。呢個概念叫咩？",
+          "options": [
+            "數據分級",
+            "最小權限",
+            "負載平衡",
+            "監管鏈 Chain of custody"
+          ],
+          "answer": 3,
+          "explain": "監管鏈確保證據完整同可信。",
+          "errorType": "term",
+          "hint": "證據交接記錄",
+          "explanationLayers": {
+            "answer": "監管鏈 Chain of custody",
+            "why": "證據處理過程有記錄，先站得住腳。",
+            "whyNot": "分級同最小權限重要，但唔係證據交接概念。",
+            "keyword": "chain of custody",
+            "memory": "證據交接，步步留痕。"
+          }
+        },
+        {
+          "id": "sec-n45",
+          "type": "multi",
+          "q": "（自創練習題）發現電腦疑似中勒索軟件，邊啲係合適即時行動？（揀三個）",
+          "options": [
+            "通知 IT／管理層並啟動應變計劃",
+            "即刻俾贖金",
+            "保留畫面同日誌等證據",
+            "斷開受影響電腦網絡連接",
+            "將檔案複製去其他電腦試開"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explain": "隔離、通報啟動計劃、保留證據係首要行動。",
+          "errorType": "careless",
+          "hint": "勒索即時行動",
+          "explanationLayers": {
+            "answer": "通知 IT／管理層並啟動應變計劃、保留畫面同日誌等證據、斷開受影響電腦網絡連接",
+            "why": "先止擴散同保留調查材料，唔好自行俾贖金。",
+            "whyNot": "俾贖金唔保證還原；複製可疑檔案會擴散。",
+            "keyword": "ransomware first response",
+            "memory": "隔離、通報、留證。"
+          }
+        },
+        {
+          "id": "sec-n46",
+          "type": "multi",
+          "q": "（自創練習題）邊啲係良好日誌監控習慣？（揀三個）",
+          "options": [
+            "異常登入要告警同跟進",
+            "日誌永遠唔使睇，儲起就得",
+            "集中收集重要系統日誌",
+            "將日誌公開俾所有人下載",
+            "所有系統時間同步方便對照"
+          ],
+          "answer": [
+            0,
+            2,
+            4
+          ],
+          "explain": "集中、時間同步、告警跟進令日誌真正有用。",
+          "errorType": "concept",
+          "hint": "日誌監控習慣",
+          "explanationLayers": {
+            "answer": "異常登入要告警同跟進、集中收集重要系統日誌、所有系統時間同步方便對照",
+            "why": "日誌要可對照、可告警、有人跟進。",
+            "whyNot": "唔睇日誌等於冇監控；公開日誌洩露敏感資料。",
+            "keyword": "log monitoring",
+            "memory": "集中、同步、告警。"
+          }
+        },
+        {
+          "id": "sec-n47",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：事件處理完之後，為咗「乾淨」，應該即刻刪走所有相關日誌。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "日誌係調查同教訓檢討證據，要按保留政策保存。",
+          "errorType": "concept",
+          "hint": "刪走日誌",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "刪日誌會破壞調查同合規證據。",
+            "whyNot": "清理要跟保留期同法律/政策要求。",
+            "keyword": "log retention",
+            "memory": "日誌留證，唔好亂刪。"
+          }
+        },
+        {
+          "id": "sec-n48",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：備份做完唔使試還原，只要備份軟件顯示成功就一定救得返。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "要定期試還原先知備份完整可用。",
+          "errorType": "careless",
+          "hint": "備份唔使試還原",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "未驗證嘅備份可能損壞或缺檔，災難時先發現就太遲。",
+            "whyNot": "成功訊息唔等於可還原。",
+            "keyword": "test restores",
+            "memory": "備份要試還原。"
+          }
+        },
+        {
+          "id": "sec-n49",
+          "type": "case",
+          "q": "（自創練習題）個案：星期一早上學校檔案伺服器出現勒索訊息，多部電腦檔案被加密。第一步最合適係？",
+          "options": [
+            "即刻重裝所有電腦唔留證據",
+            "叫全校繼續用，睇吓會唔會自己好",
+            "公開事件細節去社交平台求助",
+            "隔離受影響系統、啟動事件應變、通知管理層"
+          ],
+          "answer": 3,
+          "explain": "先遏制擴散同啟動應變，再調查同復原。",
+          "errorType": "careless",
+          "hint": "學校勒索星期一",
+          "explanationLayers": {
+            "answer": "隔離受影響系統、啟動事件應變、通知管理層",
+            "why": "遏制優先，避免更多系統受影響。",
+            "whyNot": "即刻重裝破壞證據；公開細節可能洩露敏感資料。",
+            "keyword": "containment first",
+            "memory": "先隔離，後復原。"
+          }
+        },
+        {
+          "id": "sec-n50",
+          "type": "case",
+          "q": "（自創練習題）個案：員工離職兩星期，佢嘅 VPN 同雲端帳戶仲登入到。最應該即刻做咩？",
+          "options": [
+            "俾新員工接手用同一帳戶",
+            "改佢帳戶個名繼續共用",
+            "停用或刪除帳戶、撤銷工作階段、檢查近期活動",
+            "等下個月一齊處理"
+          ],
+          "answer": 2,
+          "explain": "離職即撤銷存取並檢查活動，防孤兒帳戶被濫用。",
+          "errorType": "careless",
+          "hint": "離職帳戶仲入到",
+          "explanationLayers": {
+            "answer": "停用或刪除帳戶、撤銷工作階段、檢查近期活動",
+            "why": "帳戶生命週期管理要求及時停用。",
+            "whyNot": "共用或轉交帳戶破壞問責同保安。",
+            "keyword": "offboarding",
+            "memory": "離職即停戶。"
+          }
+        },
+        {
+          "id": "sec-n51",
+          "type": "ordering",
+          "q": "（自創練習題）將事件應變主要階段排正確次序。",
+          "options": [
+            "根除 Eradication",
+            "偵測同分析 Detection & analysis",
+            "復原 Recovery",
+            "遏制 Containment"
+          ],
+          "answer": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "explain": "先偵測分析，再遏制、根除，最後復原。",
+          "errorType": "careless",
+          "hint": "事件應變次序",
+          "explanationLayers": {
+            "answer": "偵測同分析 Detection & analysis → 遏制 Containment → 根除 Eradication → 復原 Recovery",
+            "why": "未遏制就復原，可能再被感染。",
+            "whyNot": "根除喺遏制之後，先確保唔再擴散。",
+            "keyword": "detect-contain-eradicate-recover",
+            "memory": "偵、遏、根、復。"
+          }
+        },
+        {
+          "id": "sec-n52",
+          "type": "ordering",
+          "q": "（自創練習題）勒索事件後還原系統嘅合適次序係？",
+          "options": [
+            "掃描同驗證還原系統乾淨",
+            "揀選未受感染嘅備份",
+            "重新接回生產網絡並監察",
+            "喺隔離環境還原"
+          ],
+          "answer": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "explain": "先揀乾淨備份，隔離還原驗證，確認安全先接回生產。",
+          "errorType": "careless",
+          "hint": "還原次序",
+          "explanationLayers": {
+            "answer": "揀選未受感染嘅備份 → 喺隔離環境還原 → 掃描同驗證還原系統乾淨 → 重新接回生產網絡並監察",
+            "why": "直接接回生產可能將惡意程式帶返入去。",
+            "whyNot": "驗證係接回生產前嘅必要步驟。",
+            "keyword": "restore-verify-reconnect",
+            "memory": "揀備份、隔離還原、驗證、接回。"
+          }
         }
       ],
       "cards": [
@@ -732,21 +1936,21 @@
     {
       "id": "comptia-security-demo-mock-1",
       "title": "模擬考卷一（全範疇）",
-      "count": 8,
+      "count": 30,
       "minutes": 0,
       "noReturn": false
     },
     {
       "id": "comptia-security-demo-mock-2",
       "title": "模擬考卷二（不可返回練習）",
-      "count": 8,
+      "count": 30,
       "minutes": 0,
       "noReturn": true
     },
     {
       "id": "comptia-security-demo-mock-3",
       "title": "模擬考卷三（衝刺快測）",
-      "count": 5,
+      "count": 10,
       "minutes": 0,
       "noReturn": false
     }

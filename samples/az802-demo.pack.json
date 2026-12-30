@@ -121,6 +121,98 @@
           "answer": 0,
           "explain": "正確要點：OU 係管理委派同 GPO 套用嘅單位；GPO 繼承次序 Site→Domain→OU，Enforced 優先。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n1",
+          "type": "single",
+          "q": "（自創練習題）一間學校分校機房冇駐場 IT，門鎖亦唔算穩陣，但分校要就地登入驗證。最合適部署邊種網域控制站？",
+          "options": [
+            "可寫入網域控制站並快取所有密碼",
+            "唯讀網域控制站（RODC），並用 Password Replication Policy 只容許分校用戶快取",
+            "只放一部工作組電腦，唔加入網域",
+            "將 PDC Emulator 搬去分校"
+          ],
+          "answer": 1,
+          "explain": "RODC 適合實體保安較弱嘅分校，快取範圍可再收窄。",
+          "errorType": "concept",
+          "hint": "題眼：branch office、physical security、only cache",
+          "explanationLayers": {
+            "answer": "RODC＋受限密碼複寫原則",
+            "why": "RODC 預設唔快取密碼，可按原則只快取分校需要嘅帳戶，被盜影響較細。",
+            "whyNot": "可寫入 DC 風險高；工作組冇集中驗證；PDC Emulator 唔應因分校需求搬走。",
+            "keyword": "RODC、Password Replication Policy",
+            "memory": "分校放唯讀副本，鎖匙只派俾分校人。"
+          }
+        },
+        {
+          "id": "az2-n2",
+          "type": "multi",
+          "q": "（自創練習題）學校 AD 出現兩個症狀：新用戶建立去到一半失敗、用戶改密碼後其他 DC 驗證不一致。邊兩項最可能要檢查？（揀兩個）",
+          "options": [
+            "RID Master 係咪可用、RID pool 有冇耗盡",
+            "Schema Master 係咪忙住改架構",
+            "Domain Naming Master 有冇新增網域",
+            "PDC Emulator 嘅密碼複寫同時間同步係咪正常",
+            "Infrastructure Master 有冇更新跨網域參照"
+          ],
+          "answer": [
+            0,
+            3
+          ],
+          "explain": "RID 同 PDC Emulator 分別對應新物件 SID 與密碼／時間問題。",
+          "errorType": "concept",
+          "hint": "題眼：new object creation、password change",
+          "explanationLayers": {
+            "answer": "檢查 RID Master 同 PDC Emulator",
+            "why": "新安全主體需要 RID；密碼變更會優先複寫去 PDC Emulator，佢亦係網域時間來源。",
+            "whyNot": "Schema、Domain Naming、Infrastructure 角色同呢兩個症狀唔直接相關。",
+            "keyword": "RID pool、PDC Emulator、password replication",
+            "memory": "新戶口搵 RID，改密碼搵 PDC。"
+          }
+        },
+        {
+          "id": "az2-n3",
+          "type": "case",
+          "q": "（自創練習題）情境：中學考試電腦 OU 設定咗 Block Inheritance，想避開網域層面嘅桌面限制；但網域嗰條 GPO 設定咗 Enforced。考試電腦最終會點？",
+          "options": [
+            "完全唔受網域 GPO 影響",
+            "仍受 Enforced 嘅網域 GPO 影響",
+            "只受本機原則影響",
+            "要重開機兩次先決定"
+          ],
+          "answer": 1,
+          "explain": "Enforced GPO 唔可以被 Block Inheritance 擋走。",
+          "errorType": "careless",
+          "hint": "題眼：Enforced vs Block Inheritance",
+          "explanationLayers": {
+            "answer": "仍受 Enforced GPO 影響",
+            "why": "Enforced 令該 GPO 喺衝突時優先，Block Inheritance 亦擋唔住佢。",
+            "whyNot": "Block 只擋非 Enforced 嘅上層 GPO；本機原則優先次序最低；重開機唔改變原則邏輯。",
+            "keyword": "Enforced、Block Inheritance、precedence",
+            "memory": "Enforced 係校長令，封鎖繼承都擋唔住。"
+          }
+        },
+        {
+          "id": "az2-n4",
+          "type": "single",
+          "q": "（自創練習題）社福機構想用 AGDLP 方式授權檔案夾：員工按部門入組，再俾資源權限。正確做法係？",
+          "options": [
+            "逐個用戶直接加 NTFS 權限",
+            "部門用戶入 Domain Local 群組，再將佢加入 Global 群組授權",
+            "部門用戶入 Global 群組，將 Global 群組加入資源所在網域嘅 Domain Local 群組，再俾 Domain Local 權限",
+            "全部人入 Universal 群組再俾完全控制"
+          ],
+          "answer": 2,
+          "explain": "AGDLP：帳戶→Global→Domain Local→權限。",
+          "errorType": "term",
+          "hint": "題眼：AGDLP、group scope",
+          "explanationLayers": {
+            "answer": "Global 群組巢狀入 Domain Local 群組再授權",
+            "why": "Global 按角色／部門收集帳戶，Domain Local 對應資源授權，方便跨網域同維護。",
+            "whyNot": "逐個授權難維護；次序倒轉唔符合 AGDLP；Universal 唔應濫用兼俾完全控制過寬。",
+            "keyword": "AGDLP、Global、Domain Local",
+            "memory": "人入部門組，部門組入資源組。"
+          }
         }
       ],
       "cards": [
@@ -352,6 +444,96 @@
           "answer": 0,
           "explain": "正確要點：本地 AD DS 與 Microsoft Entra ID 同步：密碼雜湊同步 vs 同盟驗證取捨。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n5",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：機構用 Password Hash Synchronization（PHS）做 Entra ID 驗證，本地 DC 暫時停機時，用戶仍可登入已同步嘅雲端服務。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "PHS 由 Entra ID 驗證，唔依賴本地 DC 即時在線。",
+          "errorType": "concept",
+          "hint": "題眼：PHS、on-premises outage",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "密碼雜湊已同步到 Entra ID，雲端登入可獨立完成。",
+            "whyNot": "No 係同盟驗證較接近嘅情況；PHS 唔使每次返本地驗證。",
+            "keyword": "Password Hash Synchronization、cloud authentication",
+            "memory": "雜湊上咗雲，本地停機都登到。"
+          }
+        },
+        {
+          "id": "az2-n6",
+          "type": "single",
+          "q": "（自創練習題）中小企財務系統放喺雲端，要求只有公司管理、合規嘅手提電腦先可由屋企登入；私人電腦即使密碼正確都要拒絕。應該用咩控制？",
+          "options": [
+            "只延長密碼長度",
+            "停用 MFA 以免誤判",
+            "將財務系統改用 HTTP",
+            "Conditional Access 要求 compliant／hybrid joined 裝置"
+          ],
+          "answer": 3,
+          "explain": "裝置狀態係 Conditional Access 嘅典型條件。",
+          "errorType": "concept",
+          "hint": "題眼：only compliant devices、from home",
+          "explanationLayers": {
+            "answer": "Conditional Access 檢查裝置合規狀態",
+            "why": "政策可同時睇用戶、應用程式同裝置狀態，唔合規就封鎖。",
+            "whyNot": "密碼長度唔分辨裝置；HTTP 降低保安；停 MFA 會更危險。",
+            "keyword": "Conditional Access、compliant device",
+            "memory": "認人之外，仲要認部機。"
+          }
+        },
+        {
+          "id": "az2-n7",
+          "type": "multi",
+          "q": "（自創練習題）IT 準備升級 Entra Connect Sync，想先試新設定又唔想影響現有同步。邊兩項做法合適？（揀兩個）",
+          "options": [
+            "新伺服器先啟用 Staging Mode 做驗證",
+            "直接停用舊伺服器再慢慢試",
+            "用 OU filtering 只同步試點部門做測試",
+            "將所有用戶密碼改做同一組方便測試",
+            "刪除同步規則再重建"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explain": "Staging Mode 加範圍篩選可安全試行。",
+          "errorType": "concept",
+          "hint": "題眼：test without affecting production sync",
+          "explanationLayers": {
+            "answer": "Staging Mode＋OU filtering 試點",
+            "why": "Staging 伺服器唔會主動匯出變更；OU 篩選可收窄試點範圍。",
+            "whyNot": "停舊機、改密碼、刪規則都會影響生產或保安。",
+            "keyword": "staging mode、OU filtering、pilot",
+            "memory": "先喺後台排練，唔好即刻換主角。"
+          }
+        },
+        {
+          "id": "az2-n8",
+          "type": "case",
+          "q": "（自創練習題）情境：小型 NGO 只有一部本地伺服器，冇預算維護同盟基礎設施，想用戶用同一密碼登入 Microsoft 365，管理盡量簡單。最合適嘅驗證方式係？",
+          "options": [
+            "部署 AD FS 同盟伺服器群組",
+            "Pass-through Authentication 加多部代理作高可用",
+            "Password Hash Synchronization，配合需要時嘅 Seamless SSO",
+            "要求用戶雲端同本地各記一組密碼"
+          ],
+          "answer": 2,
+          "explain": "PHS 基礎設施最少，適合簡單混合身分需求。",
+          "errorType": "concept",
+          "hint": "題眼：minimal infrastructure、same password",
+          "explanationLayers": {
+            "answer": "Password Hash Synchronization",
+            "why": "同步雜湊後由 Entra ID 驗證，唔使維護同盟或本地驗證代理。",
+            "whyNot": "AD FS 同 PTA 都要額外本地元件；兩組密碼增加支援負擔。",
+            "keyword": "PHS、minimal infrastructure",
+            "memory": "細機構用最少零件嗰套。"
+          }
         }
       ],
       "cards": [
@@ -575,6 +757,97 @@
           "answer": 0,
           "explain": "正確要點：Azure Arc 將本地伺服器納入 Azure 管理（原則、監控、更新）。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n9",
+          "type": "single",
+          "q": "（自創練習題）學校打算將檔案伺服器搬上 Azure，但唔清楚邊啲應用程式依賴佢、搬完效能同成本如何。第一步應該做咩？",
+          "options": [
+            "即刻關閉本地伺服器",
+            "先買最大型號 VM",
+            "用 Azure Migrate 做 discovery 同 assessment",
+            "將所有檔案改名再上載"
+          ],
+          "answer": 2,
+          "explain": "遷移前先盤點依賴、效能同成本。",
+          "errorType": "concept",
+          "hint": "題眼：dependencies、readiness、cost estimate",
+          "explanationLayers": {
+            "answer": "Azure Migrate discovery／assessment",
+            "why": "盤點可見依賴關係、規格建議同預估成本，減少搬完先發現問題。",
+            "whyNot": "即關機同盲買大 VM 都冒險；改名同遷移評估無關。",
+            "keyword": "discovery、assessment、dependencies",
+            "memory": "搬屋前先點貨，唔好搬完先知漏。"
+          }
+        },
+        {
+          "id": "az2-n10",
+          "type": "ordering",
+          "q": "（自創練習題）將本地 VM 遷移到 Azure 嘅合理次序排序（撳順序作答）。",
+          "options": [
+            "執行正式 cutover 並切換流量",
+            "盤點 VM 同應用程式依賴",
+            "做 test failover 驗證可開機同連通",
+            "啟用 replication 並監察同步狀態"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "explain": "先盤點、複寫、測試，最後先正式切換。",
+          "errorType": "careless",
+          "hint": "題眼：migrate sequence、test before cutover",
+          "explanationLayers": {
+            "answer": "盤點→複寫→測試→cutover",
+            "why": "測試 failover 要喺正式切換前驗證，確保 VM 同網絡可用。",
+            "whyNot": "未盤點就複寫易漏依賴；未測試就 cutover 風險最高。",
+            "keyword": "discovery、replication、test failover、cutover",
+            "memory": "點貨、搬貨、試開、正式入伙。"
+          }
+        },
+        {
+          "id": "az2-n11",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：Windows Admin Center 可以管理未加入網域嘅 Windows Server，只要提供合適嘅本機管理員憑證。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "WAC 可用本機憑證連接工作組伺服器。",
+          "errorType": "term",
+          "hint": "題眼：workgroup server、Windows Admin Center",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "WAC 支援以本機管理員帳戶連接非網域成員伺服器。",
+            "whyNot": "No 忽略咗工作組管理情境；網域加入唔係必要條件。",
+            "keyword": "Windows Admin Center、workgroup",
+            "memory": "唔入網域都管到，要啱鎖匙。"
+          }
+        },
+        {
+          "id": "az2-n12",
+          "type": "single",
+          "q": "（自創練習題）社福機構多部本地伺服器已接入 Azure Arc，想統一喺指定維護時段安裝更新並睇合規報告。最合適功能係？",
+          "options": [
+            "停用更新避免重開機",
+            "逐部機開 Windows Update 手動撳",
+            "用 DNS 輪詢派更新",
+            "Azure Update Manager 配合 maintenance configuration"
+          ],
+          "answer": 3,
+          "explain": "Arc 伺服器可由 Azure Update Manager 統一排程同報告。",
+          "errorType": "term",
+          "hint": "題眼：Arc-enabled、maintenance window、compliance",
+          "explanationLayers": {
+            "answer": "Azure Update Manager",
+            "why": "可集中評估、排程同報告 Arc 伺服器更新，配合維護時段減少影響。",
+            "whyNot": "手動逐部唔可擴展；DNS 唔派更新；停更新會累積漏洞。",
+            "keyword": "Azure Arc、Update Manager、maintenance window",
+            "memory": "入咗 Arc，就喺雲端排更新更表。"
+          }
         }
       ],
       "cards": [
@@ -800,6 +1073,103 @@
           "answer": 0,
           "explain": "正確要點：DNS 記錄：A/AAAA/CNAME/MX/SRV/PTR 用途要分清。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n13",
+          "type": "multi",
+          "q": "（自創練習題）學校 DNS 用 AD-integrated zone。邊兩項係佢嘅正確特點？（揀兩個）",
+          "options": [
+            "區域資料可隨 AD 複寫去其他 DC",
+            "可配合 secure dynamic updates，只俾已驗證電腦更新",
+            "所有記錄必須手動逐條輸入",
+            "唔可以有 PTR 記錄",
+            "只支援 IPv4 查詢"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "AD 整合區域支援複寫同安全動態更新。",
+          "errorType": "concept",
+          "hint": "題眼：AD-integrated、secure dynamic updates",
+          "explanationLayers": {
+            "answer": "AD 複寫＋secure dynamic updates",
+            "why": "區域存喺 AD，可多主複寫；安全更新減少偽冒記錄。",
+            "whyNot": "動態更新唔使全手動；PTR 同 IPv6 都支援。",
+            "keyword": "AD-integrated zone、secure dynamic update",
+            "memory": "DNS 入 AD，跟住 AD 一齊複寫。"
+          }
+        },
+        {
+          "id": "az2-n14",
+          "type": "single",
+          "q": "（自創練習題）總校同分校屬唔同子網，分校用戶要向總校 DHCP 伺服器拎 IP，但路由器預設唔轉發廣播。需要設定咩？",
+          "options": [
+            "DHCP relay agent／IP helper",
+            "加大子網遮罩到 /8",
+            "將所有電腦改做 APIPA",
+            "喺 DNS 加 MX 記錄"
+          ],
+          "answer": 0,
+          "explain": "跨子網 DHCP 需要 relay 將廣播轉做單播。",
+          "errorType": "concept",
+          "hint": "題眼：different subnet、broadcast not forwarded",
+          "explanationLayers": {
+            "answer": "DHCP relay agent",
+            "why": "Relay 接收分校廣播請求，轉交總校 DHCP 伺服器。",
+            "whyNot": "改遮罩會破壞網絡設計；APIPA 唔可正常路由；MX 係電郵記錄。",
+            "keyword": "DHCP relay、IP helper、broadcast",
+            "memory": "廣播過唔到河，Relay 做渡船。"
+          }
+        },
+        {
+          "id": "az2-n15",
+          "type": "ordering",
+          "q": "（自創練習題）用戶話「入唔到內聯網網站」，但其他網站正常。合理排錯次序係？（撳順序作答）",
+          "options": [
+            "檢查 DNS 記錄係咪指向正確 IP",
+            "用 ipconfig 確認本機 IP、閘道同 DNS 設定",
+            "用 nslookup 查內聯網站名解析結果",
+            "ping 閘道確認基本連通"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "explain": "先查本機設定同連通，再查名稱解析同記錄。",
+          "errorType": "careless",
+          "hint": "題眼：troubleshooting order、name resolution",
+          "explanationLayers": {
+            "answer": "本機設定→閘道→nslookup→DNS 記錄",
+            "why": "由近至遠分層排錯，避免未確認連通就改 DNS。",
+            "whyNot": "一開始改記錄可能改錯；nslookup 前要先知用緊邊個 DNS。",
+            "keyword": "ipconfig、gateway、nslookup",
+            "memory": "先查自己，再查條路，最後查門牌。"
+          }
+        },
+        {
+          "id": "az2-n16",
+          "type": "case",
+          "q": "（自創練習題）情境：學校手提電腦喺屋企開機未登入前，就要連返校內網絡拎 GPO 同做裝置管理；用戶登入後再連用戶隧道。最合適方案係？",
+          "options": [
+            "Always On VPN device tunnel＋user tunnel",
+            "叫用戶登入後手動開 PPTP",
+            "將校內伺服器全部公開到互聯網",
+            "只用電郵傳送設定檔"
+          ],
+          "answer": 0,
+          "explain": "Device tunnel 可喺登入前建立，user tunnel 登入後跟用戶權限。",
+          "errorType": "concept",
+          "hint": "題眼：before logon、device tunnel",
+          "explanationLayers": {
+            "answer": "Always On VPN 雙隧道",
+            "why": "裝置隧道支援登入前管理同 GPO；用戶隧道按用戶身分存取資源。",
+            "whyNot": "手動 PPTP 既唔自動亦唔安全；公開伺服器擴大攻擊面；電郵設定唔係連接方案。",
+            "keyword": "Always On VPN、device tunnel、pre-logon",
+            "memory": "部機未登入，隧道先開路。"
+          }
         }
       ],
       "cards": [
@@ -1023,6 +1393,101 @@
           "answer": 0,
           "explain": "正確要點：NTFS + 共享權限疊加取較嚴格；繼承中斷要小心。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n17",
+          "type": "single",
+          "q": "（自創練習題）檔案伺服器用 ReFS，管理員想利用佢嘅完整性串流偵測並修復靜默資料損壞。邊個講法正確？",
+          "options": [
+            "ReFS 完全唔支援任何完整性檢查",
+            "完整性串流等於異地備份",
+            "只要改副檔名做 .refs 就得",
+            "Integrity Streams 可用 checksum 偵測損壞，配合 Storage Spaces 可自動修復"
+          ],
+          "answer": 3,
+          "explain": "ReFS checksum 配合容錯儲存可偵測兼修復損壞。",
+          "errorType": "term",
+          "hint": "題眼：silent corruption、integrity streams",
+          "explanationLayers": {
+            "answer": "Integrity Streams＋Storage Spaces 修復",
+            "why": "Checksum 發現壞資料後，可由鏡像／同位副本修復。",
+            "whyNot": "ReFS 有完整性功能；改名冇作用；完整性唔等於獨立備份。",
+            "keyword": "ReFS、integrity streams、checksum",
+            "memory": "檔案有指紋，壞咗對得返。"
+          }
+        },
+        {
+          "id": "az2-n18",
+          "type": "multi",
+          "q": "（自創練習題）中小企想用 File Server Resource Manager（FSRM）減低勒索軟件同容量失控風險。邊兩項設定有幫助？（揀兩個）",
+          "options": [
+            "File screening 封鎖已知勒索軟件副檔名",
+            "Quota 限制用戶主目錄容量並發警告",
+            "將所有檔案夾權限改做 Everyone 完全控制",
+            "停用所有稽核同報告",
+            "將備份放喺同一個共享資料夾"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "檔案篩選同配額分別管類型同容量。",
+          "errorType": "concept",
+          "hint": "題眼：FSRM、quota、file screening",
+          "explanationLayers": {
+            "answer": "File screening＋Quota",
+            "why": "篩選可攔截可疑副檔名；配額防止單一用戶塞爆磁碟並及早警告。",
+            "whyNot": "Everyone 完全控制、停稽核、同碟備份都增加風險。",
+            "keyword": "FSRM、file screening、quota",
+            "memory": "管檔案類型，管容量上限。"
+          }
+        },
+        {
+          "id": "az2-n19",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：DFS Replication 唔可以當備份，因為用戶誤刪或勒索加密嘅檔案，變更會複寫去其他成員伺服器。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "複寫同步變更，包括刪除同加密，唔係版本備份。",
+          "errorType": "concept",
+          "hint": "題眼：replication is not backup、deletion replicates",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "DFS Replication 目標係一致性，誤刪同壞變更亦會同步。",
+            "whyNot": "No 混淆複寫同備份；備份需要獨立副本同保留版本。",
+            "keyword": "DFS Replication、backup、version retention",
+            "memory": "同步唔等於留底。"
+          }
+        },
+        {
+          "id": "az2-n20",
+          "type": "ordering",
+          "q": "（自創練習題）Storage Spaces 虛擬磁碟空間不足，要擴充容量。合理次序係？（撳順序作答）",
+          "options": [
+            "喺 Windows 擴充 volume／partition",
+            "將新實體磁碟加入 storage pool",
+            "確認備份同池健康狀態",
+            "擴大 virtual disk 大小"
+          ],
+          "answer": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "explain": "先確認健康同備份，加碟入池，再擴虛擬碟同卷。",
+          "errorType": "careless",
+          "hint": "題眼：expand Storage Spaces sequence",
+          "explanationLayers": {
+            "answer": "檢查→加碟入池→擴 virtual disk→擴 volume",
+            "why": "每一層要先有容量，上一層先擴得開。",
+            "whyNot": "未加碟就擴虛擬碟冇空間；未擴虛擬碟就擴 volume 亦唔得。",
+            "keyword": "storage pool、virtual disk、volume",
+            "memory": "由底層一層層擴上去。"
+          }
         }
       ],
       "cards": [
@@ -1249,6 +1714,98 @@
           "answer": 0,
           "explain": "正確要點：檢查點係短期快照，唔係備份；生產檢查點用 VSS。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n21",
+          "type": "case",
+          "q": "（自創練習題）情境：學校 Hyper-V 實驗室要建立支援 Secure Boot、UEFI 同由網絡開機嘅新 VM，唔需要舊式 BIOS 相容。應該揀邊種 VM 世代？",
+          "options": [
+            "Generation 1",
+            "Generation 2",
+            "將 VM 放喺工作組就自動支援",
+            "用檢查點代替世代選擇"
+          ],
+          "answer": 1,
+          "explain": "Gen2 支援 UEFI、Secure Boot 同網絡開機等功能。",
+          "errorType": "term",
+          "hint": "題眼：Secure Boot、UEFI、PXE",
+          "explanationLayers": {
+            "answer": "Generation 2",
+            "why": "Gen2 用 UEFI 韌體，支援 Secure Boot 同較新開機方式。",
+            "whyNot": "Gen1 用舊 BIOS 模式；工作組同檢查點同韌體世代無關。",
+            "keyword": "Generation 2、UEFI、Secure Boot",
+            "memory": "要新韌體功能，揀 Gen2。"
+          }
+        },
+        {
+          "id": "az2-n22",
+          "type": "single",
+          "q": "（自創練習題）一部 VM 平日用 2 GB RAM，月底結算短時間需要 8 GB。Hyper-V 邊項設定最慳資源又唔使成日手動改？",
+          "options": [
+            "固定派 16 GB",
+            "Dynamic Memory，設定 startup／minimum／maximum RAM",
+            "停用虛擬記憶體",
+            "將 VM 檢查點開到最大"
+          ],
+          "answer": 1,
+          "explain": "Dynamic Memory 按需求喺範圍內調整。",
+          "errorType": "concept",
+          "hint": "題眼：variable workload、memory range",
+          "explanationLayers": {
+            "answer": "Dynamic Memory",
+            "why": "平日少用就少派，繁忙時喺上限內增加，兼顧效能同密度。",
+            "whyNot": "固定大記憶體浪費；停虛擬記憶體有風險；檢查點唔派 RAM。",
+            "keyword": "Dynamic Memory、minimum、maximum",
+            "memory": "忙時加枱，閒時收枱。"
+          }
+        },
+        {
+          "id": "az2-n23",
+          "type": "multi",
+          "q": "（自創練習題）機構用 Hyper-V Replica 將 VM 複寫去另一地點做災難復原。邊兩項係正確規劃考慮？（揀兩個）",
+          "options": [
+            "按 RPO 揀 replication frequency",
+            "用 Kerberos 或憑證驗證複寫流量",
+            "複寫完成後就唔使再做任何備份",
+            "Replica VM 同主 VM 同時喺同一網絡開機運行",
+            "頻寬唔使評估"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "複寫頻率影響 RPO，驗證方式要按環境揀。",
+          "errorType": "concept",
+          "hint": "題眼：Hyper-V Replica、RPO、authentication",
+          "explanationLayers": {
+            "answer": "複寫頻率＋驗證方式",
+            "why": "頻率決定最多遺失幾多資料；跨網域／不受信任環境常用憑證驗證。",
+            "whyNot": "Replica 唔取代備份；雙開會衝突；頻寬必須評估。",
+            "keyword": "Hyper-V Replica、RPO、certificate authentication",
+            "memory": "複寫幾密，決定唔見幾多。"
+          }
+        },
+        {
+          "id": "az2-n24",
+          "type": "single",
+          "q": "（自創練習題）培訓實驗室幾部 VM 只需要互相通訊，唔可以連到 Hyper-V 主機，亦唔可以出互聯網。虛擬交換器應該揀邊種？",
+          "options": [
+            "External",
+            "Internal",
+            "Private",
+            "將所有 VM 接去主機 Wi-Fi"
+          ],
+          "answer": 2,
+          "explain": "Private switch 只俾 VM 之間通訊。",
+          "errorType": "term",
+          "hint": "題眼：VMs only、no host、isolated lab",
+          "explanationLayers": {
+            "answer": "Private virtual switch",
+            "why": "Private 交換器隔離主機同外部網絡，只連接同一主機上嘅 VM。",
+            "whyNot": "External 可出外；Internal 可連主機；Wi-Fi 會破壞隔離。",
+            "keyword": "Private switch、isolation",
+            "memory": "實驗室關門自己傾。"
+          }
         }
       ],
       "cards": [
@@ -1472,6 +2029,97 @@
           "answer": 0,
           "explain": "正確要點：容錯移轉叢集 (Failover Cluster)：節點故障自動接手。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n25",
+          "type": "ordering",
+          "q": "（自創練習題）建立 Failover Cluster 前後嘅合理次序係？（撳順序作答）",
+          "options": [
+            "設定叢集角色同優先擁有者",
+            "執行 Validate a Configuration Wizard",
+            "準備節點、網絡同共享儲存",
+            "建立叢集並設定 quorum"
+          ],
+          "answer": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "explain": "先準備同驗證，後建立叢集同角色。",
+          "errorType": "careless",
+          "hint": "題眼：cluster validation before creation",
+          "explanationLayers": {
+            "answer": "準備→驗證→建立／quorum→角色",
+            "why": "驗證可喺正式建立前發現硬件、網絡同儲存問題。",
+            "whyNot": "未驗證就建叢集易將問題帶入生產；角色要等叢集存在先設定。",
+            "keyword": "cluster validation、quorum、role",
+            "memory": "先驗身，後組隊。"
+          }
+        },
+        {
+          "id": "az2-n26",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：Network Load Balancing（NLB）適合取代 Failover Cluster 嚟保護有狀態嘅 SQL Server 資料庫服務。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "NLB 分散無狀態流量，唔處理資料庫接手同共享狀態。",
+          "errorType": "concept",
+          "hint": "題眼：NLB vs failover cluster、stateful",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "資料庫高可用需要叢集／Always On 等方案處理狀態同接手，NLB 只分流量。",
+            "whyNot": "Yes 混淆負載平衡同容錯移轉。",
+            "keyword": "NLB、stateful、failover cluster",
+            "memory": "分流唔等於接手。"
+          }
+        },
+        {
+          "id": "az2-n27",
+          "type": "single",
+          "q": "（自創練習題）叢集入面多部 VM 分散喺唔同節點，但想共用同一個 volume 而唔使每部 VM 一隻 LUN。邊項技術最合適？",
+          "options": [
+            "DHCP failover",
+            "DFS Namespace",
+            "Cluster Shared Volumes（CSV）",
+            "BitLocker To Go"
+          ],
+          "answer": 2,
+          "explain": "CSV 俾多個叢集節點同時存取同一 volume。",
+          "errorType": "term",
+          "hint": "題眼：multiple nodes、same volume",
+          "explanationLayers": {
+            "answer": "Cluster Shared Volumes",
+            "why": "CSV 簡化 VM 儲存管理，節點可同時存取同一共享卷。",
+            "whyNot": "DFS 管路徑；DHCP failover 管 IP 派發；BitLocker To Go 管可攜碟加密。",
+            "keyword": "CSV、shared volume",
+            "memory": "一隻卷，多節點共用。"
+          }
+        },
+        {
+          "id": "az2-n28",
+          "type": "single",
+          "q": "（自創練習題）管理員要 patch 叢集節點 A，想先將上面嘅角色平順搬去其他節點再維護。應該做咩？",
+          "options": [
+            "直接拔電源",
+            "Pause 節點並 Drain Roles",
+            "刪除叢集再重建",
+            "停用 quorum"
+          ],
+          "answer": 1,
+          "explain": "Drain Roles 會將角色搬走先維護。",
+          "errorType": "concept",
+          "hint": "題眼：patch node、move roles gracefully",
+          "explanationLayers": {
+            "answer": "Pause＋Drain Roles",
+            "why": "排空角色可減少服務中斷，維護完再 resume 並按需要 failback。",
+            "whyNot": "拔電會觸發非計劃接手；刪叢集同停 quorum 都過激兼危險。",
+            "keyword": "drain roles、pause node、maintenance",
+            "memory": "維修前先請客搬枱。"
+          }
         }
       ],
       "cards": [
@@ -1699,6 +2347,96 @@
           "answer": 0,
           "explain": "正確要點：Windows Defender 防火牆入站/出站規則；只開必要埠。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n29",
+          "type": "multi",
+          "q": "（自創練習題）學校想減少本機管理員密碼被盜後橫向移動嘅風險。邊兩項措施最對症？（揀兩個）",
+          "options": [
+            "Windows LAPS 為每部機設定獨一無二、自動輪換嘅本機管理員密碼",
+            "所有電腦共用同一個本機管理員密碼方便支援",
+            "Credential Guard 隔離 LSASS 憑證",
+            "停用 Windows Update",
+            "俾所有教師 Domain Admin"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explain": "LAPS 防一組密碼通殺，Credential Guard 保護憑證。",
+          "errorType": "concept",
+          "hint": "題眼：local admin password、lateral movement",
+          "explanationLayers": {
+            "answer": "LAPS＋Credential Guard",
+            "why": "獨一密碼令一部機被盜唔會開晒全部；Credential Guard 減少憑證竊取。",
+            "whyNot": "共用密碼、全員管理員、停更新都擴大風險。",
+            "keyword": "LAPS、Credential Guard、lateral movement",
+            "memory": "每部機一把鎖，憑證入保險箱。"
+          }
+        },
+        {
+          "id": "az2-n30",
+          "type": "case",
+          "q": "（自創練習題）情境：社福機構仲有一部舊掃描器只支援 SMBv1，但檔案伺服器已停用 SMBv1。點處理最安全又唔即刻買新機？",
+          "options": [
+            "喺所有伺服器重新啟用 SMBv1",
+            "將掃描器隔離喺受限 VLAN，只容許佢連去指定接收主機，並計劃淘汰",
+            "將檔案伺服器防火牆全關",
+            "俾掃描器 Domain Admin 權限"
+          ],
+          "answer": 1,
+          "explain": "舊協定要隔離同收窄存取，同時安排淘汰。",
+          "errorType": "concept",
+          "hint": "題眼：legacy SMBv1、isolate、compensating control",
+          "explanationLayers": {
+            "answer": "隔離舊裝置＋限制連接",
+            "why": "收窄攻擊面，唔好為一部舊機降低成個網絡保安。",
+            "whyNot": "全開 SMBv1、關防火牆、俾高權限都係擴大風險。",
+            "keyword": "SMBv1、segmentation、legacy device",
+            "memory": "舊機入隔離房，唔好開晒大門。"
+          }
+        },
+        {
+          "id": "az2-n31",
+          "type": "single",
+          "q": "（自創練習題）機構想用政策只容許已簽署、受信任嘅應用程式喺伺服器執行，封鎖未知程式。邊項最合適？",
+          "options": [
+            "加大回收站",
+            "只改桌面背景警告用戶",
+            "停用 PowerShell 圖示",
+            "Windows Defender Application Control（WDAC）"
+          ],
+          "answer": 3,
+          "explain": "WDAC 以程式碼完整性政策控制可執行程式。",
+          "errorType": "term",
+          "hint": "題眼：allow only trusted signed apps",
+          "explanationLayers": {
+            "answer": "WDAC",
+            "why": "WDAC 可按簽署者、雜湊等規則容許受信任程式，封鎖未知執行檔。",
+            "whyNot": "背景警告、收起圖示、回收站都唔係執行控制。",
+            "keyword": "WDAC、code integrity、allowlisting",
+            "memory": "名單以外，唔准入場。"
+          }
+        },
+        {
+          "id": "az2-n32",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：Just Enough Administration（JEA）可以俾支援人員經受限 PowerShell 端點只執行指定指令，而唔使俾佢哋完整本機管理員權限。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "JEA 正係用受限端點落實最小權限。",
+          "errorType": "term",
+          "hint": "題眼：JEA、constrained endpoint、only specific cmdlets",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "JEA 角色能力檔可限制可用指令同參數，並記錄操作。",
+            "whyNot": "No 忽略咗 JEA 嘅委派管理用途。",
+            "keyword": "JEA、constrained endpoint、least privilege",
+            "memory": "只俾需要嗰幾條指令。"
+          }
         }
       ],
       "cards": [
@@ -1922,6 +2660,103 @@
           "answer": 0,
           "explain": "正確要點：事件檢視器 (Event Viewer) 按來源/級別篩選錯誤。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n33",
+          "type": "ordering",
+          "q": "（自創練習題）伺服器效能排錯嘅合理次序係？（撳順序作答）",
+          "options": [
+            "按證據調整一項設定並驗證效果",
+            "收集正常時期 baseline",
+            "用 Performance Monitor 搵瓶頸計數器",
+            "對照 Event Log 搵同時段錯誤"
+          ],
+          "answer": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "explain": "先有 baseline，先搵瓶頸同事件，最後改一項驗證。",
+          "errorType": "careless",
+          "hint": "題眼：baseline、bottleneck、verify change",
+          "explanationLayers": {
+            "answer": "Baseline→計數器→事件→改一項驗證",
+            "why": "有正常基準先知異常程度；逐項改先知邊樣有效。",
+            "whyNot": "未收集證據就改設定，難以判斷因果。",
+            "keyword": "baseline、Performance Monitor、Event Log",
+            "memory": "先知正常係點，先知邊度唔正常。"
+          }
+        },
+        {
+          "id": "az2-n34",
+          "type": "single",
+          "q": "（自創練習題）學校有幾十部伺服器，想集中收集 Security Event Log 去一部 collector 分析，唔想逐部登入睇。最合適做法係？",
+          "options": [
+            "停用 Security 日誌減負荷",
+            "逐部機用記事本開日誌",
+            "Windows Event Forwarding 去集中收集器",
+            "將日誌印出嚟逐頁睇"
+          ],
+          "answer": 2,
+          "explain": "Event Forwarding 專為集中收集事件而設。",
+          "errorType": "term",
+          "hint": "題眼：centrally collect event logs",
+          "explanationLayers": {
+            "answer": "Windows Event Forwarding",
+            "why": "訂閱可將指定事件轉發去 collector，方便集中查詢同警報。",
+            "whyNot": "逐部睇唔可擴展；停日誌失去證據；列印唔係分析方法。",
+            "keyword": "Event Forwarding、collector subscription",
+            "memory": "日誌集中寄去一處。"
+          }
+        },
+        {
+          "id": "az2-n35",
+          "type": "single",
+          "q": "（自創練習題）Performance Monitor 顯示 Memory\\Pages/sec 長時間好高，Available MBytes 好低，磁碟亦忙。最可能瓶頸係？",
+          "options": [
+            "記憶體不足，系統頻繁 paging",
+            "DNS 記錄太多",
+            "顯示器解像度太高",
+            "用戶密碼太長"
+          ],
+          "answer": 0,
+          "explain": "高 paging 加低可用記憶體指向 RAM 壓力。",
+          "errorType": "concept",
+          "hint": "題眼：Pages/sec、Available MBytes",
+          "explanationLayers": {
+            "answer": "記憶體不足",
+            "why": "RAM 唔夠令系統用磁碟做分頁，拖慢整體效能。",
+            "whyNot": "DNS、解像度、密碼長度同呢組計數器無關。",
+            "keyword": "Pages/sec、memory pressure",
+            "memory": "成日搬去硬碟，即係枱面唔夠位。"
+          }
+        },
+        {
+          "id": "az2-n36",
+          "type": "multi",
+          "q": "（自創練習題）機構伺服器已接入 Azure，想用 Azure Monitor 及早發現服務異常。邊兩項做法合適？（揀兩個）",
+          "options": [
+            "設定 heartbeat／效能計數器警報通知 IT",
+            "將日誌送去 Log Analytics workspace 做查詢同趨勢分析",
+            "等用戶投訴先睇日誌",
+            "只喺出事後刪除所有日誌",
+            "停用所有警報避免滋擾"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "警報加集中日誌可主動發現同追查。",
+          "errorType": "concept",
+          "hint": "題眼：Azure Monitor、alert、Log Analytics",
+          "explanationLayers": {
+            "answer": "警報＋Log Analytics",
+            "why": "計數器／heartbeat 警報及早通知；集中日誌方便跨機查詢。",
+            "whyNot": "等投訴、刪日誌、停警報都係被動或破壞證據。",
+            "keyword": "Azure Monitor、alert、Log Analytics",
+            "memory": "有警報，有紀錄，先追到源頭。"
+          }
         }
       ],
       "cards": [
@@ -2153,6 +2988,97 @@
           "answer": 0,
           "explain": "正確要點：3-2-1 原則：3 份副本、2 種媒體、1 份異地。",
           "errorType": "concept"
+        },
+        {
+          "id": "az2-n37",
+          "type": "yesno",
+          "q": "（自創練習題）Yes/No：Windows Server Backup 嘅 Bare Metal Recovery 備份包含還原整部伺服器所需嘅關鍵卷同系統狀態等資料。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Bare metal recovery 目標係還原到空白硬件。",
+          "errorType": "term",
+          "hint": "題眼：bare metal recovery、critical volumes",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "Bare Metal Recovery 會備份關鍵卷，支援由復原環境還原整機。",
+            "whyNot": "No 低估咗 bare metal 選項嘅範圍。",
+            "keyword": "bare metal recovery、system state",
+            "memory": "成部機冇咗，都可以由備份起返。"
+          }
+        },
+        {
+          "id": "az2-n38",
+          "type": "ordering",
+          "q": "（自創練習題）AD 物件被誤刪，要做 authoritative restore 令還原版本複寫去其他 DC。合理次序係？（撳順序作答）",
+          "options": [
+            "重新開機並監察複寫去其他 DC",
+            "以 Directory Services Restore Mode 開機",
+            "用 ntdsutil 將還原物件標記為 authoritative",
+            "還原包含該物件嘅 System State 備份"
+          ],
+          "answer": [
+            1,
+            3,
+            2,
+            0
+          ],
+          "explain": "先入 DSRM 還原，再標記 authoritative，最後複寫。",
+          "errorType": "careless",
+          "hint": "題眼：authoritative restore、DSRM、ntdsutil",
+          "explanationLayers": {
+            "answer": "DSRM→還原→ntdsutil 標記→複寫",
+            "why": "Authoritative 標記提高版本號，令還原資料贏過刪除複寫。",
+            "whyNot": "未還原就標記冇意義；未標記就開機，刪除可能再複寫返嚟。",
+            "keyword": "DSRM、authoritative restore、ntdsutil",
+            "memory": "還原完要宣佈：呢個版本先算數。"
+          }
+        },
+        {
+          "id": "az2-n39",
+          "type": "single",
+          "q": "（自創練習題）學校校務系統要求最多遺失 4 小時資料（RPO 4 小時），而家每晚只備份一次。應該點改？",
+          "options": [
+            "維持每晚一次，已經足夠",
+            "只做檢查點唔做備份",
+            "改為每星期一次",
+            "改為最少每 4 小時備份／複寫一次，並測試還原"
+          ],
+          "answer": 3,
+          "explain": "備份頻率要短過或等於 RPO。",
+          "errorType": "concept",
+          "hint": "題眼：RPO 4 hours、nightly backup",
+          "explanationLayers": {
+            "answer": "最少每 4 小時備份一次",
+            "why": "每晚一次最壞遺失約一日資料，唔符合 4 小時 RPO。",
+            "whyNot": "每星期更差；檢查點唔係備份。",
+            "keyword": "RPO、backup frequency",
+            "memory": "RPO 幾耐，備份就要幾密。"
+          }
+        },
+        {
+          "id": "az2-n40",
+          "type": "case",
+          "q": "（自創練習題）情境：中小企檔案伺服器怕勒索軟件刪埋雲端備份，想備份有 soft delete／不可變保留，誤刪後一段時間內仍可還原。揀備份方案時最應該確認邊項？",
+          "options": [
+            "備份介面顏色係咪好睇",
+            "Recovery Services vault 嘅 soft delete／immutability 設定同保留期",
+            "備份檔名夠唔夠短",
+            "係咪可以俾所有用戶刪除備份"
+          ],
+          "answer": 1,
+          "explain": "Soft delete／不可變保留可防備份被即時刪走。",
+          "errorType": "concept",
+          "hint": "題眼：ransomware、soft delete、immutable backup",
+          "explanationLayers": {
+            "answer": "確認 soft delete／immutability",
+            "why": "保留期內即使備份被刪或加密攻擊，仍有機會還原乾淨版本。",
+            "whyNot": "顏色同檔名無關；俾所有人刪備份正正係風險。",
+            "keyword": "soft delete、immutable vault、retention",
+            "memory": "備份要鎖住，唔好一刪就冇。"
+          }
         }
       ],
       "cards": [
@@ -2452,21 +3378,21 @@
     {
       "id": "az802-mock-1",
       "title": "模擬考卷一（全範疇）",
-      "count": 10,
+      "count": 30,
       "minutes": 0,
       "noReturn": false
     },
     {
       "id": "az802-mock-2",
       "title": "模擬考卷二（不可返回區段練習）",
-      "count": 10,
+      "count": 30,
       "minutes": 0,
       "noReturn": true
     },
     {
       "id": "az802-mock-3",
       "title": "模擬考卷三（衝刺快測）",
-      "count": 5,
+      "count": 10,
       "minutes": 0,
       "noReturn": false
     }
