@@ -1,10 +1,10 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "released": "2026-12-30",
   "url": "https://github.com/matthewksc1219/cert-anvil-studio",
   "notes": {
-    "zh-Hant": "新增 Cisco CCNA Cybersecurity（200-201 CCNACBR v1.2）範本包（5 模塊、15 題五層詳解、17 張翻卡）同官方考試目錄條目；官方核實 120 分鐘、英文、五範疇權重，題數同合格分官方未公布如實標示。",
-    "zh-Hans": "新增 Cisco CCNA Cybersecurity（200-201 CCNACBR v1.2）模板包（5 模块、15 题五层详解、17 张翻卡）和官方考试目录条目；官方核实 120 分钟、英文、五范畴权重，题数和合格分官方未公布如实标示。",
-    "en": "Adds the Cisco CCNA Cybersecurity (200-201 CCNACBR v1.2) template pack (5 modules, 15 questions with five-layer explanations, 17 flashcards) and its official catalog entry; officially verified 120 minutes, English, five domain weights, with question count and passing score honestly marked as unpublished."
+    "zh-Hant": "科技台協同整合第一批：AZ-802 範本包模塊影片分頁接科技台精讀 EP1–EP13 已播集數連結，CCNA／Security+ 精讀整理中誠實標示；新增 docs/TECH_CHANNEL_SYNERGY.md 說明欄範本；電視台網站溫習資料頁加入證途鑄考入口卡。",
+    "zh-Hans": "科技台协同整合第一批：AZ-802 范本包模块影片分页接科技台精读 EP1–EP13 已播集数链接，CCNA／Security+ 精读整理中诚实标示；新增 docs/TECH_CHANNEL_SYNERGY.md 说明栏范本；电视台网站温习资料页加入证途铸考入口卡。",
+    "en": "Tech-channel synergy batch 1: AZ-802 pack video tabs link to aired intensive episodes EP1–EP13; CCNA/Security+ honestly marked in preparation; new docs/TECH_CHANNEL_SYNERGY.md description template; CertAnvil entry card added to the TV network study page."
   }
 }

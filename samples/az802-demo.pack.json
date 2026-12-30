@@ -189,7 +189,20 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP2 AD DS 深入（一）",
+              "url": "https://youtu.be/XQVYTTMN8RU"
+            },
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP3 AD DS（二）使用者・群組・GPO",
+              "url": "https://youtu.be/M5uLBwmWmzA"
+            },
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP13 森林網域設計深入",
+              "url": "https://youtu.be/e2zflSwdlk0"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -407,7 +420,12 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP5 混合身分深入",
+              "url": "https://youtu.be/SNyOMOyr2MA"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -625,7 +643,12 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP1 全科地圖＋情境模擬題＋考試技巧",
+              "url": "https://youtu.be/dL9J9hg2fUU"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -845,7 +868,12 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP7 IP 位址深入",
+              "url": "https://youtu.be/N0YRwpsrdm0"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -1063,7 +1091,16 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP8 儲存深入",
+              "url": "https://youtu.be/0nTmiuRo53k"
+            },
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP9 檔案服務深入",
+              "url": "https://youtu.be/NqSyY7XUCyM"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -1280,7 +1317,12 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP6 虛擬化深入",
+              "url": "https://youtu.be/j0iTulyDjZI"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -1498,7 +1540,12 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP4 複寫深入",
+              "url": "https://youtu.be/CctR_3vMFek"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -1720,7 +1767,12 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP10 保安深入",
+              "url": "https://youtu.be/5W96UKQRgbk"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -1938,7 +1990,16 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP11 監測深入",
+              "url": "https://youtu.be/fuWRFh7ITYw"
+            },
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP12 進階排錯深入",
+              "url": "https://youtu.be/JOIkAwGN0uo"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -2160,7 +2221,12 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀 EP12 進階排錯深入（復原相關）",
+              "url": "https://youtu.be/JOIkAwGN0uo"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",

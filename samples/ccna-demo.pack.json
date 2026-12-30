@@ -187,7 +187,12 @@
           ]
         },
         "video": {
-          "chapters": [],
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀集數整理中 — 溫習資料頁",
+              "url": "https://ai-virtual-tv-network-hk.pages.dev/exam-notes.html"
+            }
+          ],
           "speedPlan": [
             "1.25x 快速掃概念",
             "1x 跟做 Lab 段落",
@@ -324,7 +329,17 @@
           "back": "吻合路由中揀前綴最長（最具體）嗰條"
         }
       ],
-      "blueprintDomain": "IP Connectivity"
+      "blueprintDomain": "IP Connectivity",
+      "tabs": {
+        "video": {
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀集數整理中 — 溫習資料頁",
+              "url": "https://ai-virtual-tv-network-hk.pages.dev/exam-notes.html"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "vlan",
@@ -387,7 +402,17 @@
           "back": "Trunk 帶多 VLAN；Access 只屬一個 VLAN"
         }
       ],
-      "blueprintDomain": "Network Access"
+      "blueprintDomain": "Network Access",
+      "tabs": {
+        "video": {
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀集數整理中 — 溫習資料頁",
+              "url": "https://ai-virtual-tv-network-hk.pages.dev/exam-notes.html"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "security-auto",
@@ -450,7 +475,17 @@
           "back": "隱含拒絕（implicit deny）"
         }
       ],
-      "blueprintDomain": "Security Fundamentals"
+      "blueprintDomain": "Security Fundamentals",
+      "tabs": {
+        "video": {
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀集數整理中 — 溫習資料頁",
+              "url": "https://ai-virtual-tv-network-hk.pages.dev/exam-notes.html"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "ip-services",
@@ -514,7 +549,17 @@
           "front": "DHCP DORA？",
           "back": "Discover→Offer→Request→Acknowledge"
         }
-      ]
+      ],
+      "tabs": {
+        "video": {
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀集數整理中 — 溫習資料頁",
+              "url": "https://ai-virtual-tv-network-hk.pages.dev/exam-notes.html"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "automation",
@@ -578,7 +623,17 @@
           "front": "GET vs POST？",
           "back": "GET 讀取；POST 建立"
         }
-      ]
+      ],
+      "tabs": {
+        "video": {
+          "chapters": [
+            {
+              "title": "科技台《學 AI・用科技 HK》精讀集數整理中 — 溫習資料頁",
+              "url": "https://ai-virtual-tv-network-hk.pages.dev/exam-notes.html"
+            }
+          ]
+        }
+      }
     }
   ],
   "examFormat": {

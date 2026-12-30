@@ -1,4 +1,8 @@
 # Changelog
+## v1.3.1（2026-12-30）
+- 科技台協同整合第一批（Kenny 批准）：AZ-802 範本包 10 模塊影片分頁接科技台《學 AI・用科技 HK》精讀 EP1–EP13 已播集數真連結（來源電視台網站 exam-notes 集數資料，2026-12-30 核實）；CCNA／Security+ 精讀未開，誠實標「整理中」連溫習資料頁，唔造假連結。影片分頁加協同說明（三語）。
+- 新增 docs/TECH_CHANNEL_SYNERGY.md：協同模式、精讀片說明欄標準段落範本（?pack= 連結、hashtag、AI 披露）、片尾口播、考試對照表、每週對齊流程。
+- 電視台網站溫習資料頁加證途鑄考入口卡（AZ-802 練習包＋全部範本包），已部署並讀回正式站核實。
 ## v1.3.0（2026-12-30）
 - 每週擴充第二批：新增 Cisco CCNA Cybersecurity 範本包（`ccna-cybersecurity-demo`，總數 14 包），按 Academy Format：工具箱（心法/速算紅線表/排錯反射表/官方資源）、5 模塊對應官方五範疇（每模塊五分頁、8 個英文單字、零跳步 Lab 指令、香港案例轉譯）、15 條自創練習題（單選/多選/Yes-No/情境/排序，全部五層詳解）、3 套模擬考、17 張翻卡。
 - 官方核實（2026-12-30，Cisco 官方考試頁＋v1.2 考綱 PDF）：路線圖原稱 CyberOps Associate，官方現行名稱 CCNA Cybersecurity，考試 200-201 CCNACBR v1.2、120 分鐘、英文、考試費 US$300 或 Learning Credits、五範疇權重 20/25/20/20/15%；題數同合格分官方頁未公布，如實標未核實唔估數字。官方考試目錄加入 CCNA Cybersecurity 條目。
