@@ -29,18 +29,23 @@
 |---|---|---|---|
 | Microsoft AZ-104 Azure Administrator | `az104-demo` | 考綱 2026-04-17 版五範疇權重+合格 700 已核實（官方 Study Guide，2026-12-23）；時長/題數/語言清單官方未列標未核實 | 待深化（補題量至每模塊 8–10 題） |
 
+## 每週批次（2026-12-30，v1.3.0）已完成
+
+| 考試 | 包 id | 官方格式核實 | 狀態 |
+|---|---|---|---|
+| Cisco CCNA Cybersecurity 200-201 CCNACBR v1.2（路線圖原稱 CyberOps Associate，官方現行名稱已更新） | `ccna-cybersecurity-demo` | 120 分鐘／英文／US$300 或 Learning Credits／五範疇權重 20/25/20/20/15% 已核實（Cisco 官方考試頁＋v1.2 考綱 PDF，2026-12-30）；題數／合格分官方未公布標未核實 | 待深化（補題量至每模塊 8–10 題） |
+
 ## 待加入優先次序（每週排程跟住做，按 Kenny 路線 Microsoft→Cisco→AI→雲端）
 
 | 優先 | 考試 | 狀態 | 備註 |
 |---|---|---|---|
-| 1 | Cisco CyberOps Associate | 未開始 | Cisco 安全方向（下週預告） |
-| 2 | Cisco DevNet Associate | 未開始 | Cisco 自動化方向，同 CCNA 自動化範疇銜接 |
-| 3 | AWS Solutions Architect Associate | 未開始 | 雲端架構主線 |
-| 4 | Google Associate Cloud Engineer | 未開始 | Google 雲端實作 |
-| 5 | ISC2 CC (Certified in Cybersecurity) | 未開始 | 安全入門，官方格式先核實 |
-| 6 | PMI CAPM | 未開始 | 項目管理入門，官方格式先核實（目錄已列未核實） |
-| 7 | PMI PMP | 未開始 | CAPM 之後，官方格式先核實 |
-| 8 | Microsoft AI-103 Azure AI Apps and Agents Developer | 未開始 | AI-901 之後嘅 AI 路線 |
+| 1 | Cisco DevNet Associate | 未開始 | Cisco 自動化方向，同 CCNA 自動化範疇銜接（下週預告） |
+| 2 | AWS Solutions Architect Associate | 未開始 | 雲端架構主線 |
+| 3 | Google Associate Cloud Engineer | 未開始 | Google 雲端實作 |
+| 4 | ISC2 CC (Certified in Cybersecurity) | 未開始 | 安全入門，官方格式先核實 |
+| 5 | PMI CAPM | 未開始 | 項目管理入門，官方格式先核實（目錄已列未核實） |
+| 6 | PMI PMP | 未開始 | CAPM 之後，官方格式先核實 |
+| 7 | Microsoft AI-103 Azure AI Apps and Agents Developer | 未開始 | AI-901 之後嘅 AI 路線 |
 
 ## 深化計劃（現有包逐個補滿）
 1. **官方格式核實補完**：AWS CLF、CompTIA Security+/Network+、ITIL 4、PMI CAPM/PMP 官方時長/題數/合格/權重（等官方頁擷取恢復或經瀏覽器核實），核實後填 examFormat + 目錄。

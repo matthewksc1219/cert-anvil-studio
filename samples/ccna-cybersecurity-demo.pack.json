@@ -1,0 +1,1904 @@
+{
+  "schemaVersion": "1.1",
+  "id": "ccna-cybersecurity-demo",
+  "name": "Cisco CCNA Cybersecurity (200-201 CCNACBR) 示範包",
+  "certification": {
+    "name": "Cisco CCNA Cybersecurity — Understanding Cisco Cybersecurity Operations Fundamentals (200-201 CCNACBR) v1.2",
+    "vendor": "Cisco",
+    "level": "Associate (CCNA)",
+    "officialSyllabusUrl": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf",
+    "examLanguage": "English（官方考試頁）",
+    "passingScore": "官方考試頁未公布（未核實，唔估數字）",
+    "durationMinutes": 120
+  },
+  "prerequisites": [
+    "網絡基礎（TCP/IP、常見協定）",
+    "Windows／Linux 基本操作",
+    "基本資訊安全概念"
+  ],
+  "pathway": {
+    "stage": "cybersecurity-operations",
+    "order": 1,
+    "next": []
+  },
+  "estimatedHours": 90,
+  "tags": [
+    "cisco",
+    "cybersecurity",
+    "soc",
+    "security"
+  ],
+  "resources": [
+    {
+      "title": "Cisco 200-201 CCNACBR 官方考試頁",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html"
+    },
+    {
+      "title": "Cisco 200-201 CCNACBR v1.2 官方考綱 PDF",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf"
+    },
+    {
+      "title": "Cisco CCNA Cybersecurity 官方認證頁",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccna-cybersecurity/exams-and-training.html"
+    }
+  ],
+  "examFormat": {
+    "durationMinutes": 120,
+    "questionCount": null,
+    "questionCountNote": "官方考試頁未公布固定題數（2026-12-30 核實，唔估數字）",
+    "questionTypes": [
+      "single",
+      "multi",
+      "yesno",
+      "case",
+      "ordering"
+    ],
+    "passingScore": "官方考試頁未公布（未核實，唔估數字）",
+    "languages": [
+      "English"
+    ],
+    "delivery": "以官方為準（未核實交付細節）",
+    "retakePolicy": "以 Cisco 官方政策為準（未核實）",
+    "blueprint": [
+      {
+        "domain": "Security Concepts",
+        "weight": 20
+      },
+      {
+        "domain": "Security Monitoring",
+        "weight": 25
+      },
+      {
+        "domain": "Host-Based Analysis",
+        "weight": 20
+      },
+      {
+        "domain": "Network Intrusion Analysis",
+        "weight": 20
+      },
+      {
+        "domain": "Security Policies and Procedures",
+        "weight": 15
+      }
+    ],
+    "blueprintNote": "官方 v1.2 考綱五範疇權重 20/25/20/20/15%。",
+    "officialLinks": [
+      {
+        "title": "Cisco 200-201 CCNACBR 官方考試頁",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html"
+      },
+      {
+        "title": "Cisco 200-201 CCNACBR v1.2 官方考綱 PDF",
+        "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf"
+      },
+      {
+        "title": "Cisco CCNA Cybersecurity 官方認證頁",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccna-cybersecurity/exams-and-training.html"
+      }
+    ],
+    "lastVerified": "2026-12-30",
+    "status": "現行（200-201 CCNACBR v1.2；路線圖原稱 CyberOps Associate，官方現行名稱 CCNA Cybersecurity；考試費 US$300 或 Cisco Learning Credits，官方考試頁）"
+  },
+  "toolbox": {
+    "mindset": [
+      "先分清係邊個範疇：概念、監控、主機、網絡入侵、政策程序，再揀工具。",
+      "見到 regular interval 諗 beaconing/C2；見到 benign alerted 諗假陽性；見到 volatile 諗優先收集。",
+      "題目問「第一步」通常係隔離／保留證據，唔係重裝或刪除。"
+    ],
+    "quickTables": [
+      {
+        "title": "官方格式速查（2026-12-30 核實）",
+        "rows": [
+          [
+            "考試",
+            "200-201 CCNACBR v1.2"
+          ],
+          [
+            "時長",
+            "120 分鐘"
+          ],
+          [
+            "語言",
+            "English"
+          ],
+          [
+            "考試費",
+            "US$300 或 Learning Credits"
+          ],
+          [
+            "題數／合格分",
+            "官方未公布（唔估）"
+          ]
+        ]
+      },
+      {
+        "title": "五範疇權重",
+        "rows": [
+          [
+            "Security Concepts",
+            "20%"
+          ],
+          [
+            "Security Monitoring",
+            "25%"
+          ],
+          [
+            "Host-Based Analysis",
+            "20%"
+          ],
+          [
+            "Network Intrusion Analysis",
+            "20%"
+          ],
+          [
+            "Security Policies and Procedures",
+            "15%"
+          ]
+        ]
+      }
+    ],
+    "reflexTable": [
+      {
+        "situation": "規律間隔向外連線",
+        "action": "懷疑 C2 beaconing，查目的地同程序"
+      },
+      {
+        "situation": "警報太多睇唔切",
+        "action": "查假陽性比例，調校規則唔好關閉偵測"
+      },
+      {
+        "situation": "主機疑似中毒",
+        "action": "先隔離網絡、保留證據，唔即刻重裝"
+      },
+      {
+        "situation": "加密流量睇唔到內容",
+        "action": "改睇元數據：IP、埠、SNI、流量模式"
+      }
+    ],
+    "resources": [
+      {
+        "title": "Cisco 200-201 CCNACBR 官方考試頁",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html"
+      },
+      {
+        "title": "Cisco 200-201 CCNACBR v1.2 官方考綱 PDF",
+        "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf"
+      },
+      {
+        "title": "Cisco CCNA Cybersecurity 官方認證頁",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccna-cybersecurity/exams-and-training.html"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "security-concepts",
+      "title": "安全概念 (Security Concepts)",
+      "weight": 20,
+      "blueprintDomain": "Security Concepts",
+      "estimatedMinutes": 720,
+      "theory": [
+        "CIA 三元組：機密性 (Confidentiality)、完整性 (Integrity)、可用性 (Availability)；答題先分清受損係邊一項。",
+        "縱深防禦 (Defense in Depth)：網絡、端點、應用、雲端、容器多層控制，單一層失效唔等於全盤失守；SIEM 收集關聯、SOAR 自動化回應流程。",
+        "風險 (Risk) 係威脅利用弱點造成影響嘅可能性同嚴重性組合；威脅 (Threat)、弱點 (Vulnerability)、漏洞利用 (Exploit) 唔好撈亂。",
+        "存取控制模型：DAC 由擁有者決定、MAC 由系統標籤強制、RBAC 按角色、ABAC 按屬性；AAA 係認證、授權、記帳。CVSS 用攻擊向量／複雜度／所需權限／用戶互動等評分。"
+      ],
+      "videos": [],
+      "lab": [
+        "喺自己練習環境列出一個小型辦公室嘅資產同資料分類，標示邊啲係 PII。",
+        "為每個資產寫低 CIA 邊項最重要，同對應一層控制（例如 MFA、備份、加密）。",
+        "用 CVSS 計算器（官方 FIRST 網站）試評一個假設弱點，記錄向量字串各項點影響分數。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "機密性／完整性／可用性",
+          "en": "CIA Triad",
+          "note": ""
+        },
+        {
+          "zh": "縱深防禦",
+          "en": "Defense in Depth",
+          "note": ""
+        },
+        {
+          "zh": "安全資訊與事件管理",
+          "en": "SIEM",
+          "note": ""
+        },
+        {
+          "zh": "安全編排自動化與回應",
+          "en": "SOAR",
+          "note": ""
+        },
+        {
+          "zh": "威脅情報",
+          "en": "Threat Intelligence (TI)",
+          "note": ""
+        },
+        {
+          "zh": "威脅獵捕",
+          "en": "Threat Hunting",
+          "note": ""
+        },
+        {
+          "zh": "角色為本存取控制",
+          "en": "Role-Based Access Control (RBAC)",
+          "note": ""
+        },
+        {
+          "zh": "通用弱點評分系統",
+          "en": "CVSS",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccnacyber-q1",
+          "q": "（自創練習題）勒索軟件加密咗檔案伺服器，令員工開唔到檔案，主要受損係 CIA 邊一項？",
+          "options": [
+            "可用性 (Availability)",
+            "機密性 (Confidentiality)",
+            "完整性 (Integrity)",
+            "不可否認性"
+          ],
+          "answer": 0,
+          "explain": "檔案用唔到係可用性受損；若資料被偷先係機密性，內容被竄改先係完整性。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "可用性 (Availability)",
+            "why": "檔案用唔到係可用性受損；若資料被偷先係機密性，內容被竄改先係完整性。",
+            "whyNot": "機密性講未授權披露；完整性講未授權修改；不可否認性唔係 CIA 三元組之一。",
+            "keyword": "encrypted / cannot access files",
+            "memory": "開唔到＝可用性；俾人睇到＝機密性；俾人改咗＝完整性。"
+          },
+          "hint": "題眼：encrypted / cannot access files"
+        },
+        {
+          "id": "ccnacyber-q2",
+          "q": "（自創練習題）邊啲屬於縱深防禦嘅例子？（揀兩項）",
+          "options": [
+            "防火牆加端點防護分層部署",
+            "只靠一條超長密碼",
+            "MFA 加最小權限",
+            "將所有伺服器放同一網段唔分段"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explain": "多層、多種控制互相補位先係縱深防禦。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "防火牆加端點防護分層部署、MFA 加最小權限",
+            "why": "多層、多種控制互相補位先係縱深防禦。",
+            "whyNot": "單一密碼係單點；唔分段令橫向移動更容易，相反削弱防禦。",
+            "keyword": "layered / multiple controls",
+            "memory": "一層唔夠，要層層疊。"
+          },
+          "hint": "題眼：layered / multiple controls",
+          "type": "multi"
+        },
+        {
+          "id": "ccnacyber-q3",
+          "q": "（自創練習題）Yes/No：CVSS 攻擊向量係 Network 嘅弱點，通常比需要實體接觸 (Physical) 嘅弱點更值得優先處理。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "網絡可達代表攻擊者唔使到場，暴露面大，通常優先級較高（仲要睇其他指標）。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "Yes",
+            "why": "網絡可達代表攻擊者唔使到場，暴露面大，通常優先級較高（仲要睇其他指標）。",
+            "whyNot": "揀 No 會忽略攻擊向量對暴露面嘅影響。",
+            "keyword": "attack vector: network vs physical",
+            "memory": "越遠都打到，越要快補。"
+          },
+          "hint": "題眼：attack vector: network vs physical",
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "CIA 三元組係咩？",
+          "back": "Confidentiality、Integrity、Availability"
+        },
+        {
+          "front": "SIEM 同 SOAR 分別做咩？",
+          "back": "SIEM 收集關聯日誌；SOAR 自動化回應流程"
+        },
+        {
+          "front": "RBAC 同 ABAC 差別？",
+          "back": "RBAC 按角色；ABAC 按用戶／資源／環境屬性"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "CIA 三元組：機密性 (Confidentiality)、完整性 (Integrity)、可用性 (Availability)；答題先分清受損係邊一項。",
+            "縱深防禦 (Defense in Depth)：網絡、端點、應用、雲端、容器多層控制，單一層失效唔等於全盤失守；SIEM 收集關聯、SOAR 自動化回應流程。",
+            "風險 (Risk) 係威脅利用弱點造成影響嘅可能性同嚴重性組合；威脅 (Threat)、弱點 (Vulnerability)、漏洞利用 (Exploit) 唔好撈亂。",
+            "存取控制模型：DAC 由擁有者決定、MAC 由系統標籤強制、RBAC 按角色、ABAC 按屬性；AAA 係認證、授權、記帳。CVSS 用攻擊向量／複雜度／所需權限／用戶互動等評分。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Security Concepts",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf",
+              "note": "官方範疇名稱短引；詳情以官方考綱 PDF 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "考試時長",
+              "limit": "120 分鐘（官方考試頁）"
+            },
+            {
+              "item": "範疇權重",
+              "limit": "20%（官方 v1.2 考綱）"
+            }
+          ],
+          "diagram": {
+            "title": "安全概念 (Security Concepts) 關係圖",
+            "nodes": [
+              {
+                "label": "CIA Triad",
+                "detail": "機密性／完整性／可用性"
+              },
+              {
+                "label": "Defense in Depth",
+                "detail": "縱深防禦"
+              },
+              {
+                "label": "SIEM",
+                "detail": "安全資訊與事件管理"
+              },
+              {
+                "label": "SOAR",
+                "detail": "安全編排自動化與回應"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "CIA Triad",
+              "zh": "機密性／完整性／可用性",
+              "example": ""
+            },
+            {
+              "en": "Defense in Depth",
+              "zh": "縱深防禦",
+              "example": ""
+            },
+            {
+              "en": "SIEM",
+              "zh": "安全資訊與事件管理",
+              "example": ""
+            },
+            {
+              "en": "SOAR",
+              "zh": "安全編排自動化與回應",
+              "example": ""
+            },
+            {
+              "en": "Threat Intelligence (TI)",
+              "zh": "威脅情報",
+              "example": ""
+            },
+            {
+              "en": "Threat Hunting",
+              "zh": "威脅獵捕",
+              "example": ""
+            },
+            {
+              "en": "Role-Based Access Control (RBAC)",
+              "zh": "角色為本存取控制",
+              "example": ""
+            },
+            {
+              "en": "CVSS",
+              "zh": "通用弱點評分系統",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方考綱對應範疇：Security Concepts",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "CIA 三元組：機密性 (Confidentiality)、完整性 (Integrity)、可用性 (Availability)；答題先分清受損係邊一項。",
+            "縱深防禦 (Defense in Depth)：網絡、端點、應用、雲端、容器多層控制，單一層失效唔等於全盤失守；SIEM 收集關聯、SOAR 自動化回應流程。",
+            "風險 (Risk) 係威脅利用弱點造成影響嘅可能性同嚴重性組合；威脅 (Threat)、弱點 (Vulnerability)、漏洞利用 (Exploit) 唔好撈亂。"
+          ],
+          "searchKeywords": [
+            "CCNACBR CIA triad defense in depth",
+            "CVSS attack vector explained"
+          ],
+          "sandbox": {
+            "title": "官方考試頁（Prepare for your exam）",
+            "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html",
+            "note": "官方備考選項入口；Lab 只喺自己授權嘅練習環境做，唔好掃描或攻擊任何第三方系統。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "喺自己練習環境列出一個小型辦公室嘅資產同資料分類，標示邊啲係 PII。",
+            "為每個資產寫低 CIA 邊項最重要，同對應一層控制（例如 MFA、備份、加密）。",
+            "用 CVSS 計算器（官方 FIRST 網站）試評一個假設弱點，記錄向量字串各項點影響分數。"
+          ],
+          "commands": [
+            {
+              "cmd": "ping -c 4 127.0.0.1",
+              "note": "確認本機網絡堆疊正常（練習環境）"
+            },
+            {
+              "cmd": "whoami",
+              "note": "確認目前身分，呼應 AAA 認證概念"
+            },
+            {
+              "cmd": "id",
+              "note": "睇用戶同群組，呼應 RBAC 角色概念"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；只喺自己授權環境練習。"
+            }
+          ],
+          "blindTyping": {
+            "target": "ping -c 4 127.0.0.1",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "SIEM 主要負責收集同關聯日誌",
+              "SOAR 可以自動化回應流程",
+              "CVSS 分數愈高代表弱點愈唔嚴重",
+              "RBAC 按角色授權"
+            ],
+            "answer": 2,
+            "explain": "CVSS 分數愈高代表嚴重性愈高。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港學校怕學生資料外洩，又怕勒索軟件令教學系統停擺。",
+              "need": "機密性用加密＋最小權限；可用性用離線備份＋還原演練，兩項分開諗。"
+            },
+            {
+              "scenario": "社福機構同事共用一個管理員帳戶出事後查唔到邊個做。",
+              "need": "AAA 記帳＋RBAC 個人帳戶，先追溯得到。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "邊個做過咩要查得返",
+              "keywords": "accounting / audit trail",
+              "answer": "AAA 記帳"
+            },
+            {
+              "need": "按職位俾權限唔按人",
+              "keywords": "role-based",
+              "answer": "RBAC"
+            },
+            {
+              "need": "一層被攻破仲有其他層",
+              "keywords": "layered controls",
+              "answer": "Defense in Depth"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "security-monitoring",
+      "title": "安全監控 (Security Monitoring)",
+      "weight": 25,
+      "blueprintDomain": "Security Monitoring",
+      "estimatedMinutes": 900,
+      "theory": [
+        "攻擊面 (Attack Surface) 係所有可被攻擊嘅入口總和；弱點係個別可利用缺陷，兩者唔同層次。",
+        "監控數據來源：TCP dump／完整封包擷取睇內容、NetFlow 睇流量摘要、NGFW／傳統防火牆、網頁同電郵過濾各提供唔同可見度。",
+        "NAT/PAT、隧道、Tor、加密、封裝、負載平衡都會影響數據可見度；加密流量唔解密就睇唔到內容，只能睇元數據。",
+        "攻擊分類：網絡（DoS/DDoS/MitM）、網頁（SQL injection、XSS、命令注入）、社交工程（包括生成式 AI 偽造）、端點（緩衝溢出、C2、勒索軟件）；證書／PKI 影響信任同加密。"
+      ],
+      "videos": [],
+      "lab": [
+        "喺自己練習虛擬機開 Wireshark 擷取自己嘅 DNS 查詢，搵出查詢同回應封包。",
+        "用 tcpdump 擷取 10 個封包存檔，再用 Wireshark 開返對比。",
+        "檢查瀏覽器開一個 HTTPS 網站時證書嘅發行者、有效期同主體名稱。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "攻擊面",
+          "en": "Attack Surface",
+          "note": ""
+        },
+        {
+          "zh": "完整封包擷取",
+          "en": "Full Packet Capture",
+          "note": ""
+        },
+        {
+          "zh": "流量摘要記錄",
+          "en": "NetFlow",
+          "note": ""
+        },
+        {
+          "zh": "下一代防火牆",
+          "en": "Next-Gen Firewall (NGFW)",
+          "note": ""
+        },
+        {
+          "zh": "中間人攻擊",
+          "en": "Man-in-the-Middle (MitM)",
+          "note": ""
+        },
+        {
+          "zh": "跨站腳本",
+          "en": "Cross-Site Scripting (XSS)",
+          "note": ""
+        },
+        {
+          "zh": "命令與控制",
+          "en": "Command and Control (C2)",
+          "note": ""
+        },
+        {
+          "zh": "公開金鑰基礎設施",
+          "en": "PKI",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccnacyber-q4",
+          "q": "（自創練習題）SOC 想知邊部內部主機同外部 IP 通訊最多，但唔需要睇內容，最合適數據係？",
+          "options": [
+            "NetFlow 流量摘要",
+            "完整封包擷取",
+            "電郵內容過濾記錄",
+            "證書吊銷清單"
+          ],
+          "answer": 0,
+          "explain": "NetFlow 提供來源／目的地／埠／流量量等摘要，適合流量分析又唔使存全部內容。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "NetFlow 流量摘要",
+            "why": "NetFlow 提供來源／目的地／埠／流量量等摘要，適合流量分析又唔使存全部內容。",
+            "whyNot": "完整擷取成本高又涉及內容；電郵記錄同證書清單答唔到流量問題。",
+            "keyword": "who talked to whom / volume, no payload",
+            "memory": "NetFlow 睇「邊個同邊個講幾多」，PCAP 睇「講咗咩」。"
+          },
+          "hint": "題眼：who talked to whom / volume, no payload"
+        },
+        {
+          "id": "ccnacyber-q5",
+          "q": "（自創練習題）情境：一部工作站每 60 秒向同一外部 IP 發出細小 HTTPS 請求，間隔好規律。最可能係咩？",
+          "options": [
+            "C2 心跳通訊 (beaconing)",
+            "正常 Windows 更新",
+            "DNS 快取污染",
+            "SQL injection"
+          ],
+          "answer": 0,
+          "explain": "規律間隔、細小請求係惡意程式向 C2 報到嘅典型 beaconing 模式。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "C2 心跳通訊 (beaconing)",
+            "why": "規律間隔、細小請求係惡意程式向 C2 報到嘅典型 beaconing 模式。",
+            "whyNot": "更新通常唔會咁規律細小；DNS 污染同 SQL injection 模式唔同。",
+            "keyword": "regular interval / beaconing",
+            "memory": "規律心跳＝可能 C2 報到。"
+          },
+          "hint": "題眼：regular interval / beaconing",
+          "type": "case",
+          "scenario": "情境：SOC 喺代理日誌見到一部工作站每 60 秒向同一外部 IP 發細小 HTTPS 請求，持續 6 小時。"
+        },
+        {
+          "id": "ccnacyber-q6",
+          "q": "（自創練習題）Yes/No：流量經加密之後，監控工具喺唔解密情況下仍然可以睇到封包內容嚟做內容檢測。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "加密保護內容；唔解密只能睇元數據（IP、埠、SNI、流量模式），內容檢測做唔到。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "加密保護內容；唔解密只能睇元數據（IP、埠、SNI、流量模式），內容檢測做唔到。",
+            "whyNot": "揀 Yes 忽略咗加密對可見度嘅影響，呢個正係考綱重點。",
+            "keyword": "encryption impact on visibility",
+            "memory": "加密咗，內容睇唔到，元數據仲喺度。"
+          },
+          "hint": "題眼：encryption impact on visibility",
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "NetFlow 同完整封包擷取差別？",
+          "back": "NetFlow 係摘要；完整擷取有實際內容"
+        },
+        {
+          "front": "beaconing 係咩跡象？",
+          "back": "規律間隔向外連線，可能 C2 報到"
+        },
+        {
+          "front": "邊啲技術會降低可見度？",
+          "back": "NAT、隧道、Tor、加密、封裝、負載平衡等"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "攻擊面 (Attack Surface) 係所有可被攻擊嘅入口總和；弱點係個別可利用缺陷，兩者唔同層次。",
+            "監控數據來源：TCP dump／完整封包擷取睇內容、NetFlow 睇流量摘要、NGFW／傳統防火牆、網頁同電郵過濾各提供唔同可見度。",
+            "NAT/PAT、隧道、Tor、加密、封裝、負載平衡都會影響數據可見度；加密流量唔解密就睇唔到內容，只能睇元數據。",
+            "攻擊分類：網絡（DoS/DDoS/MitM）、網頁（SQL injection、XSS、命令注入）、社交工程（包括生成式 AI 偽造）、端點（緩衝溢出、C2、勒索軟件）；證書／PKI 影響信任同加密。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Security Monitoring",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf",
+              "note": "官方範疇名稱短引；詳情以官方考綱 PDF 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "考試時長",
+              "limit": "120 分鐘（官方考試頁）"
+            },
+            {
+              "item": "範疇權重",
+              "limit": "25%（官方 v1.2 考綱）"
+            }
+          ],
+          "diagram": {
+            "title": "安全監控 (Security Monitoring) 關係圖",
+            "nodes": [
+              {
+                "label": "Attack Surface",
+                "detail": "攻擊面"
+              },
+              {
+                "label": "Full Packet Capture",
+                "detail": "完整封包擷取"
+              },
+              {
+                "label": "NetFlow",
+                "detail": "流量摘要記錄"
+              },
+              {
+                "label": "Next-Gen Firewall (NGFW)",
+                "detail": "下一代防火牆"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Attack Surface",
+              "zh": "攻擊面",
+              "example": ""
+            },
+            {
+              "en": "Full Packet Capture",
+              "zh": "完整封包擷取",
+              "example": ""
+            },
+            {
+              "en": "NetFlow",
+              "zh": "流量摘要記錄",
+              "example": ""
+            },
+            {
+              "en": "Next-Gen Firewall (NGFW)",
+              "zh": "下一代防火牆",
+              "example": ""
+            },
+            {
+              "en": "Man-in-the-Middle (MitM)",
+              "zh": "中間人攻擊",
+              "example": ""
+            },
+            {
+              "en": "Cross-Site Scripting (XSS)",
+              "zh": "跨站腳本",
+              "example": ""
+            },
+            {
+              "en": "Command and Control (C2)",
+              "zh": "命令與控制",
+              "example": ""
+            },
+            {
+              "en": "PKI",
+              "zh": "公開金鑰基礎設施",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方考綱對應範疇：Security Monitoring",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "攻擊面 (Attack Surface) 係所有可被攻擊嘅入口總和；弱點係個別可利用缺陷，兩者唔同層次。",
+            "監控數據來源：TCP dump／完整封包擷取睇內容、NetFlow 睇流量摘要、NGFW／傳統防火牆、網頁同電郵過濾各提供唔同可見度。",
+            "NAT/PAT、隧道、Tor、加密、封裝、負載平衡都會影響數據可見度；加密流量唔解密就睇唔到內容，只能睇元數據。"
+          ],
+          "searchKeywords": [
+            "NetFlow vs packet capture SOC",
+            "beaconing C2 detection"
+          ],
+          "sandbox": {
+            "title": "官方考試頁（Prepare for your exam）",
+            "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html",
+            "note": "官方備考選項入口；Lab 只喺自己授權嘅練習環境做，唔好掃描或攻擊任何第三方系統。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "喺自己練習虛擬機開 Wireshark 擷取自己嘅 DNS 查詢，搵出查詢同回應封包。",
+            "用 tcpdump 擷取 10 個封包存檔，再用 Wireshark 開返對比。",
+            "檢查瀏覽器開一個 HTTPS 網站時證書嘅發行者、有效期同主體名稱。"
+          ],
+          "commands": [
+            {
+              "cmd": "tcpdump -i any -c 10 -w practice.pcap",
+              "note": "擷取 10 個封包存檔（只喺自己授權環境）"
+            },
+            {
+              "cmd": "ss -tulpn",
+              "note": "列出本機聆聽埠同程序"
+            },
+            {
+              "cmd": "openssl s_client -connect example.com:443 -servername example.com </dev/null",
+              "note": "睇 TLS 證書鏈（公開網站練習）"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；只喺自己授權環境練習。"
+            }
+          ],
+          "blindTyping": {
+            "target": "tcpdump -i any -c 10 -w practice.pcap",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "NetFlow 主要係流量摘要唔係完整內容",
+              "加密可以降低監控可見度",
+              "SQL injection 係網絡層攻擊",
+              "XSS 係網頁應用攻擊"
+            ],
+            "answer": 2,
+            "explain": "SQL injection 係網頁應用層攻擊，唔係網絡層。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港零售店分店流量全部經 NAT 出街，SOC 查唔到邊部機連去惡意 IP。",
+              "need": "要保留 NAT 轉換記錄同時間同步，先可追溯內部主機。"
+            },
+            {
+              "scenario": "員工收到 AI 模仿老闆聲音嘅訊息叫佢轉帳。",
+              "need": "社交工程（生成式 AI）；用另一渠道核實＋付款雙重確認。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "睇流量摘要唔睇內容",
+              "keywords": "flow / metadata / session data",
+              "answer": "NetFlow"
+            },
+            {
+              "need": "睇封包實際內容",
+              "keywords": "full packet capture / payload",
+              "answer": "TCP dump／PCAP"
+            },
+            {
+              "need": "扮老闆呃員工",
+              "keywords": "social engineering / impersonation",
+              "answer": "社交工程防範流程"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "host-based-analysis",
+      "title": "主機分析 (Host-Based Analysis)",
+      "weight": 20,
+      "blueprintDomain": "Host-Based Analysis",
+      "estimatedMinutes": 720,
+      "theory": [
+        "端點技術：主機入侵偵測 (HIDS)、防惡意軟件／防毒、主機防火牆，配合規則、簽名同預測式 AI 監控主機活動。",
+        "識 Windows／Linux 作業系統組件（程序、服務、登錄檔、事件日誌）先分得清正常定異常。",
+        "歸因 (Attribution) 涉及資產、威脅行為者、入侵指標 (IoC)、攻擊指標 (IoA) 同證據鏈 (Chain of Custody)。",
+        "證據類型分最佳證據、佐證證據、間接證據；要識睇 OS／SIEM／SOAR／應用／命令列日誌，同惡意軟件沙盒分析報告（雜湊、URL、系統事件、網絡行為）。"
+      ],
+      "videos": [],
+      "lab": [
+        "喺自己練習機列出目前執行中程序，揀一個講出佢嘅路徑同父程序。",
+        "開事件檢視器（Windows）或 journalctl（Linux）搵最近一次登入失敗記錄。",
+        "計一個練習檔案嘅 SHA-256 雜湊，改一個字元再計，觀察完全唔同。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "主機入侵偵測",
+          "en": "Host-Based Intrusion Detection (HIDS)",
+          "note": ""
+        },
+        {
+          "zh": "入侵指標",
+          "en": "Indicators of Compromise (IoC)",
+          "note": ""
+        },
+        {
+          "zh": "攻擊指標",
+          "en": "Indicators of Attack (IoA)",
+          "note": ""
+        },
+        {
+          "zh": "證據鏈",
+          "en": "Chain of Custody",
+          "note": ""
+        },
+        {
+          "zh": "沙盒／引爆室",
+          "en": "Sandbox / Detonation Chamber",
+          "note": ""
+        },
+        {
+          "zh": "雜湊值",
+          "en": "Hash",
+          "note": ""
+        },
+        {
+          "zh": "事件日誌",
+          "en": "Event Log",
+          "note": ""
+        },
+        {
+          "zh": "佐證證據",
+          "en": "Corroborative Evidence",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccnacyber-q7",
+          "q": "（自創練習題）沙盒報告顯示一個檔案會連去某 URL 並寫入啟動資料夾。呢啲資料最適合用作？",
+          "options": [
+            "提取 IoC（雜湊、URL、檔案路徑）做全網搜尋",
+            "即刻刪除所有日誌",
+            "證明檔案安全",
+            "取代備份"
+          ],
+          "answer": 0,
+          "explain": "沙盒行為可提取雜湊、URL、路徑等 IoC，喺其他主機搜尋有冇同樣跡象。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "提取 IoC（雜湊、URL、檔案路徑）做全網搜尋",
+            "why": "沙盒行為可提取雜湊、URL、路徑等 IoC，喺其他主機搜尋有冇同樣跡象。",
+            "whyNot": "刪日誌毀證據；會寫啟動項唔代表安全；同備份無關。",
+            "keyword": "sandbox report / hashes / URLs",
+            "memory": "沙盒出 IoC，拎去全網搵同黨。"
+          },
+          "hint": "題眼：sandbox report / hashes / URLs"
+        },
+        {
+          "id": "ccnacyber-q8",
+          "q": "（自創練習題）邊啲係主機層面嘅監控技術？（揀兩項）",
+          "options": [
+            "HIDS",
+            "主機防火牆",
+            "海底電纜監聽",
+            "衛星影像分析"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "HIDS 同主機防火牆都喺單一主機層面監控／控制。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "HIDS、主機防火牆",
+            "why": "HIDS 同主機防火牆都喺單一主機層面監控／控制。",
+            "whyNot": "海底電纜同衛星唔係主機技術。",
+            "keyword": "endpoint / host-based",
+            "memory": "host-based＝睇住部機本身。"
+          },
+          "hint": "題眼：endpoint / host-based",
+          "type": "multi"
+        },
+        {
+          "id": "ccnacyber-q9",
+          "q": "（自創練習題）將事件處理次序排啱：",
+          "options": [
+            "保留證據同日誌",
+            "隔離受影響主機網絡",
+            "重裝系統恢復服務",
+            "記錄證據鏈"
+          ],
+          "answer": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "explain": "先隔離止血，再保留證據、記錄證據鏈，最後先重裝恢復；次序錯會毀證據或擴散。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "隔離受影響主機網絡、保留證據同日誌、記錄證據鏈、重裝系統恢復服務",
+            "why": "先隔離止血，再保留證據、記錄證據鏈，最後先重裝恢復；次序錯會毀證據或擴散。",
+            "whyNot": "未隔離就重裝會毀證據；未記錄證據鏈證據可信度受質疑。",
+            "keyword": "isolate first, preserve evidence",
+            "memory": "先隔離、後取證、最後重裝。"
+          },
+          "hint": "題眼：isolate first, preserve evidence",
+          "type": "ordering"
+        }
+      ],
+      "cards": [
+        {
+          "front": "IoC 同 IoA 差別？",
+          "back": "IoC 係已入侵跡象；IoA 係攻擊進行中跡象"
+        },
+        {
+          "front": "沙盒報告睇咩？",
+          "back": "雜湊、URL、系統事件、網絡行為"
+        },
+        {
+          "front": "點解唔即刻重裝中毒機？",
+          "back": "會毀滅證據，先隔離同保留日誌"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "端點技術：主機入侵偵測 (HIDS)、防惡意軟件／防毒、主機防火牆，配合規則、簽名同預測式 AI 監控主機活動。",
+            "識 Windows／Linux 作業系統組件（程序、服務、登錄檔、事件日誌）先分得清正常定異常。",
+            "歸因 (Attribution) 涉及資產、威脅行為者、入侵指標 (IoC)、攻擊指標 (IoA) 同證據鏈 (Chain of Custody)。",
+            "證據類型分最佳證據、佐證證據、間接證據；要識睇 OS／SIEM／SOAR／應用／命令列日誌，同惡意軟件沙盒分析報告（雜湊、URL、系統事件、網絡行為）。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Host-Based Analysis",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf",
+              "note": "官方範疇名稱短引；詳情以官方考綱 PDF 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "考試時長",
+              "limit": "120 分鐘（官方考試頁）"
+            },
+            {
+              "item": "範疇權重",
+              "limit": "20%（官方 v1.2 考綱）"
+            }
+          ],
+          "diagram": {
+            "title": "主機分析 (Host-Based Analysis) 關係圖",
+            "nodes": [
+              {
+                "label": "Host-Based Intrusion Detection (HIDS)",
+                "detail": "主機入侵偵測"
+              },
+              {
+                "label": "Indicators of Compromise (IoC)",
+                "detail": "入侵指標"
+              },
+              {
+                "label": "Indicators of Attack (IoA)",
+                "detail": "攻擊指標"
+              },
+              {
+                "label": "Chain of Custody",
+                "detail": "證據鏈"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Host-Based Intrusion Detection (HIDS)",
+              "zh": "主機入侵偵測",
+              "example": ""
+            },
+            {
+              "en": "Indicators of Compromise (IoC)",
+              "zh": "入侵指標",
+              "example": ""
+            },
+            {
+              "en": "Indicators of Attack (IoA)",
+              "zh": "攻擊指標",
+              "example": ""
+            },
+            {
+              "en": "Chain of Custody",
+              "zh": "證據鏈",
+              "example": ""
+            },
+            {
+              "en": "Sandbox / Detonation Chamber",
+              "zh": "沙盒／引爆室",
+              "example": ""
+            },
+            {
+              "en": "Hash",
+              "zh": "雜湊值",
+              "example": ""
+            },
+            {
+              "en": "Event Log",
+              "zh": "事件日誌",
+              "example": ""
+            },
+            {
+              "en": "Corroborative Evidence",
+              "zh": "佐證證據",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方考綱對應範疇：Host-Based Analysis",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "端點技術：主機入侵偵測 (HIDS)、防惡意軟件／防毒、主機防火牆，配合規則、簽名同預測式 AI 監控主機活動。",
+            "識 Windows／Linux 作業系統組件（程序、服務、登錄檔、事件日誌）先分得清正常定異常。",
+            "歸因 (Attribution) 涉及資產、威脅行為者、入侵指標 (IoC)、攻擊指標 (IoA) 同證據鏈 (Chain of Custody)。"
+          ],
+          "searchKeywords": [
+            "host based analysis HIDS IoC IoA",
+            "malware sandbox report reading"
+          ],
+          "sandbox": {
+            "title": "官方考試頁（Prepare for your exam）",
+            "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html",
+            "note": "官方備考選項入口；Lab 只喺自己授權嘅練習環境做，唔好掃描或攻擊任何第三方系統。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "喺自己練習機列出目前執行中程序，揀一個講出佢嘅路徑同父程序。",
+            "開事件檢視器（Windows）或 journalctl（Linux）搵最近一次登入失敗記錄。",
+            "計一個練習檔案嘅 SHA-256 雜湊，改一個字元再計，觀察完全唔同。"
+          ],
+          "commands": [
+            {
+              "cmd": "ps aux",
+              "note": "列出 Linux 程序"
+            },
+            {
+              "cmd": "journalctl -n 50",
+              "note": "睇最近 50 條系統日誌"
+            },
+            {
+              "cmd": "sha256sum practice.txt",
+              "note": "計檔案雜湊做完整性核對"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；只喺自己授權環境練習。"
+            }
+          ],
+          "blindTyping": {
+            "target": "ps aux",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "HIDS 監控單一主機活動",
+              "IoC 係已入侵嘅跡象",
+              "改一個字元雜湊值只會改少少",
+              "證據鏈記錄證據經手過程"
+            ],
+            "answer": 2,
+            "explain": "雜湊有雪崩效應，改少少輸出完全唔同。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港診所電腦懷疑中勒索軟件，職員想即刻重裝部機。",
+              "need": "先隔離網絡、保留證據同日誌，唔好即刻重裝毀滅證據。"
+            },
+            {
+              "scenario": "學校伺服器日誌顯示半夜有管理員登入。",
+              "need": "對照 IoC、登入來源同時間，判斷係正常維護定入侵。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "已入侵嘅證據",
+              "keywords": "indicators of compromise",
+              "answer": "IoC"
+            },
+            {
+              "need": "攻擊進行中嘅跡象",
+              "keywords": "indicators of attack",
+              "answer": "IoA"
+            },
+            {
+              "need": "證據經手記錄",
+              "keywords": "chain of custody",
+              "answer": "證據鏈文件"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "network-intrusion-analysis",
+      "title": "網絡入侵分析 (Network Intrusion Analysis)",
+      "weight": 20,
+      "blueprintDomain": "Network Intrusion Analysis",
+      "estimatedMinutes": 720,
+      "theory": [
+        "事件要對應返來源技術：IDS/IPS、防火牆、網絡應用控制、代理日誌、防毒、NetFlow 交易數據，各有唔同視角。",
+        "真陽性／假陽性／真陰性／假陰性：假陽性浪費人力、假陰性漏放真攻擊，調校規則要平衡。",
+        "深度封包檢測 (DPI) 睇內容；封包過濾睇標頭；狀態防火牆追蹤連線狀態。Inline 攔截可以即時阻擋，TAP／監控只複製流量分析唔阻擋。",
+        "PCAP 分析：來源／目的地地址同埠、協定、載荷；識 Ethernet／IPv4／IPv6／TCP／UDP／ICMP／DNS／HTTP 等標頭欄位；用 Wireshark 由 TCP 串流提取檔案；基本正規表示式搜尋模式。"
+      ],
+      "videos": [],
+      "lab": [
+        "喺自己練習 PCAP 用 Wireshark 篩選 dns，睇查詢名稱同回應 IP。",
+        "跟隨一條 TCP 串流（Follow TCP Stream），分清邊啲係請求邊啲係回應。",
+        "寫一條簡單 regex 喺練習日誌搵出所有 IPv4 地址。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "入侵偵測／防禦系統",
+          "en": "IDS/IPS",
+          "note": ""
+        },
+        {
+          "zh": "假陽性",
+          "en": "False Positive",
+          "note": ""
+        },
+        {
+          "zh": "假陰性",
+          "en": "False Negative",
+          "note": ""
+        },
+        {
+          "zh": "深度封包檢測",
+          "en": "Deep Packet Inspection (DPI)",
+          "note": ""
+        },
+        {
+          "zh": "流量複製埠",
+          "en": "TAP / Traffic Monitoring",
+          "note": ""
+        },
+        {
+          "zh": "封包擷取檔",
+          "en": "PCAP",
+          "note": ""
+        },
+        {
+          "zh": "載荷",
+          "en": "Payload",
+          "note": ""
+        },
+        {
+          "zh": "正規表示式",
+          "en": "Regular Expression (Regex)",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccnacyber-q10",
+          "q": "（自創練習題）IDS 對一次正常軟件更新發出入侵警報，呢個係？",
+          "options": [
+            "假陽性 (False Positive)",
+            "假陰性 (False Negative)",
+            "真陽性 (True Positive)",
+            "真陰性 (True Negative)"
+          ],
+          "answer": 0,
+          "explain": "正常活動被誤報係假陽性；太多會造成警報疲勞。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "假陽性 (False Positive)",
+            "why": "正常活動被誤報係假陽性；太多會造成警報疲勞。",
+            "whyNot": "假陰性係漏放；真陽性係真攻擊被捉；真陰性係正常活動無警報。",
+            "keyword": "benign activity alerted",
+            "memory": "誤報＝假陽性，漏報＝假陰性。"
+          },
+          "hint": "題眼：benign activity alerted"
+        },
+        {
+          "id": "ccnacyber-q11",
+          "q": "（自創練習題）情境：分析員要由 PCAP 提取一個經 HTTP 下載嘅檔案嚟檢查。應該用咩方法？",
+          "options": [
+            "Wireshark 跟隨 TCP 串流／匯出物件",
+            "刪除 PCAP",
+            "只睇 NetFlow 總量",
+            "重啟交換機"
+          ],
+          "answer": 0,
+          "explain": "Wireshark 可跟隨 TCP 串流並匯出 HTTP 物件，喺隔離環境檢查檔案。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "Wireshark 跟隨 TCP 串流／匯出物件",
+            "why": "Wireshark 可跟隨 TCP 串流並匯出 HTTP 物件，喺隔離環境檢查檔案。",
+            "whyNot": "刪 PCAP 毀證據；NetFlow 無內容；重啟交換機無幫助。",
+            "keyword": "extract file from TCP stream / PCAP",
+            "memory": "PCAP 有內容先提取到檔案。"
+          },
+          "hint": "題眼：extract file from TCP stream / PCAP",
+          "type": "case",
+          "scenario": "情境：PCAP 記錄咗一部主機經 HTTP 下載不明檔案，分析員要拎個檔案出嚟喺隔離環境檢查。"
+        },
+        {
+          "id": "ccnacyber-q12",
+          "q": "（自創練習題）Yes/No：TAP 監控模式會即時阻擋惡意流量，Inline IPS 就只會複製流量。",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "啱啱相反：Inline IPS 喺流量路徑上可阻擋；TAP 只複製流量俾分析，唔阻擋。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "No",
+            "why": "啱啱相反：Inline IPS 喺流量路徑上可阻擋；TAP 只複製流量俾分析，唔阻擋。",
+            "whyNot": "揀 Yes 將兩者功能調轉。",
+            "keyword": "inline vs tap",
+            "memory": "Inline 企喺路中間先擋到；TAP 喺旁邊睇。"
+          },
+          "hint": "題眼：inline vs tap",
+          "type": "yesno"
+        }
+      ],
+      "cards": [
+        {
+          "front": "假陽性／假陰性差別？",
+          "back": "假陽性誤報；假陰性漏放真攻擊"
+        },
+        {
+          "front": "Inline 同 TAP 差別？",
+          "back": "Inline 可阻擋；TAP 只複製分析"
+        },
+        {
+          "front": "PCAP 分析睇咩元素？",
+          "back": "來源／目的地、埠、協定、載荷"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "事件要對應返來源技術：IDS/IPS、防火牆、網絡應用控制、代理日誌、防毒、NetFlow 交易數據，各有唔同視角。",
+            "真陽性／假陽性／真陰性／假陰性：假陽性浪費人力、假陰性漏放真攻擊，調校規則要平衡。",
+            "深度封包檢測 (DPI) 睇內容；封包過濾睇標頭；狀態防火牆追蹤連線狀態。Inline 攔截可以即時阻擋，TAP／監控只複製流量分析唔阻擋。",
+            "PCAP 分析：來源／目的地地址同埠、協定、載荷；識 Ethernet／IPv4／IPv6／TCP／UDP／ICMP／DNS／HTTP 等標頭欄位；用 Wireshark 由 TCP 串流提取檔案；基本正規表示式搜尋模式。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Network Intrusion Analysis",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf",
+              "note": "官方範疇名稱短引；詳情以官方考綱 PDF 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "考試時長",
+              "limit": "120 分鐘（官方考試頁）"
+            },
+            {
+              "item": "範疇權重",
+              "limit": "20%（官方 v1.2 考綱）"
+            }
+          ],
+          "diagram": {
+            "title": "網絡入侵分析 (Network Intrusion Analysis) 關係圖",
+            "nodes": [
+              {
+                "label": "IDS/IPS",
+                "detail": "入侵偵測／防禦系統"
+              },
+              {
+                "label": "False Positive",
+                "detail": "假陽性"
+              },
+              {
+                "label": "False Negative",
+                "detail": "假陰性"
+              },
+              {
+                "label": "Deep Packet Inspection (DPI)",
+                "detail": "深度封包檢測"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "IDS/IPS",
+              "zh": "入侵偵測／防禦系統",
+              "example": ""
+            },
+            {
+              "en": "False Positive",
+              "zh": "假陽性",
+              "example": ""
+            },
+            {
+              "en": "False Negative",
+              "zh": "假陰性",
+              "example": ""
+            },
+            {
+              "en": "Deep Packet Inspection (DPI)",
+              "zh": "深度封包檢測",
+              "example": ""
+            },
+            {
+              "en": "TAP / Traffic Monitoring",
+              "zh": "流量複製埠",
+              "example": ""
+            },
+            {
+              "en": "PCAP",
+              "zh": "封包擷取檔",
+              "example": ""
+            },
+            {
+              "en": "Payload",
+              "zh": "載荷",
+              "example": ""
+            },
+            {
+              "en": "Regular Expression (Regex)",
+              "zh": "正規表示式",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方考綱對應範疇：Network Intrusion Analysis",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "事件要對應返來源技術：IDS/IPS、防火牆、網絡應用控制、代理日誌、防毒、NetFlow 交易數據，各有唔同視角。",
+            "真陽性／假陽性／真陰性／假陰性：假陽性浪費人力、假陰性漏放真攻擊，調校規則要平衡。",
+            "深度封包檢測 (DPI) 睇內容；封包過濾睇標頭；狀態防火牆追蹤連線狀態。Inline 攔截可以即時阻擋，TAP／監控只複製流量分析唔阻擋。"
+          ],
+          "searchKeywords": [
+            "false positive false negative SOC",
+            "Wireshark extract file TCP stream"
+          ],
+          "sandbox": {
+            "title": "官方考試頁（Prepare for your exam）",
+            "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html",
+            "note": "官方備考選項入口；Lab 只喺自己授權嘅練習環境做，唔好掃描或攻擊任何第三方系統。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "喺自己練習 PCAP 用 Wireshark 篩選 dns，睇查詢名稱同回應 IP。",
+            "跟隨一條 TCP 串流（Follow TCP Stream），分清邊啲係請求邊啲係回應。",
+            "寫一條簡單 regex 喺練習日誌搵出所有 IPv4 地址。"
+          ],
+          "commands": [
+            {
+              "cmd": "tshark -r practice.pcap -Y dns",
+              "note": "用 tshark 篩選 DNS 封包"
+            },
+            {
+              "cmd": "grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' practice.log | sort | uniq -c",
+              "note": "用 regex 提取 IP 並統計"
+            },
+            {
+              "cmd": "tcpdump -r practice.pcap -nn port 53",
+              "note": "讀 PCAP 只睇 DNS 埠"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；只喺自己授權環境練習。"
+            }
+          ],
+          "blindTyping": {
+            "target": "tshark -r practice.pcap -Y dns",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "假陰性即漏放真攻擊",
+              "TAP 只複製流量唔阻擋",
+              "Inline IPS 可以即時阻擋",
+              "假陽性代表真攻擊被捉到"
+            ],
+            "answer": 3,
+            "explain": "假陽性係誤報，唔係真攻擊被捉。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港物流公司 IDS 日日幾百個警報，分析員睇唔切。",
+              "need": "假陽性太多要調校規則同加白名單，唔係關閉 IDS。"
+            },
+            {
+              "scenario": "網店流量經代理出去，查入侵時只見代理 IP。",
+              "need": "要代理日誌對應返內部用戶／主機。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "誤報",
+              "keywords": "false positive",
+              "answer": "調校規則"
+            },
+            {
+              "need": "漏報",
+              "keywords": "false negative",
+              "answer": "補偵測覆蓋"
+            },
+            {
+              "need": "即時阻擋",
+              "keywords": "inline blocking",
+              "answer": "IPS inline 模式"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    },
+    {
+      "id": "policies-procedures",
+      "title": "安全政策與程序 (Security Policies and Procedures)",
+      "weight": 15,
+      "blueprintDomain": "Security Policies and Procedures",
+      "estimatedMinutes": 540,
+      "theory": [
+        "管理概念：資產管理、配置管理、流動裝置管理 (MDM)、修補管理、弱點管理，係 SOC 日常根基。",
+        "NIST SP 800-61 事件處理：準備 → 偵測與分析 → 遏制、根除與恢復 → 事件後分析（經驗教訓），並對應各持份者角色。",
+        "NIST SP 800-86 鑑證概念：證據收集次序（易失數據優先）、數據完整性、數據保存、易失數據收集。",
+        "網絡剖析（總吞吐量、會話時長、使用埠、關鍵資產位址空間）同伺服器剖析（聆聽埠、登入用戶、執行程序、任務、應用）建立正常基線；受保護數據包括 PII、PSI、PHI、知識產權；Cyber Kill Chain 同 Diamond Model 分類入侵；SOC 指標包括偵測／遏制／回應／控制時間。"
+      ],
+      "videos": [],
+      "lab": [
+        "為自己練習環境列資產清單：裝置、用途、負責人、修補狀態。",
+        "寫一頁事件回應聯絡表（假設情境）：邊個決定隔離、邊個通知管理層。",
+        "記錄一部練習伺服器嘅聆聽埠同執行程序，作為伺服器剖析基線。"
+      ],
+      "caseStudy": "香港場景轉譯：見香港案例分頁。",
+      "terms": [
+        {
+          "zh": "資產管理",
+          "en": "Asset Management",
+          "note": ""
+        },
+        {
+          "zh": "修補管理",
+          "en": "Patch Management",
+          "note": ""
+        },
+        {
+          "zh": "弱點管理",
+          "en": "Vulnerability Management",
+          "note": ""
+        },
+        {
+          "zh": "事件回應計劃",
+          "en": "Incident Response Plan",
+          "note": ""
+        },
+        {
+          "zh": "遏制／根除／恢復",
+          "en": "Containment, Eradication, Recovery",
+          "note": ""
+        },
+        {
+          "zh": "易失數據",
+          "en": "Volatile Data",
+          "note": ""
+        },
+        {
+          "zh": "個人可識別資訊",
+          "en": "PII",
+          "note": ""
+        },
+        {
+          "zh": "網絡剖析",
+          "en": "Network Profiling",
+          "note": ""
+        }
+      ],
+      "questions": [
+        {
+          "id": "ccnacyber-q13",
+          "q": "（自創練習題）按 NIST SP 800-61，事件處理正確次序係？",
+          "options": [
+            "準備 → 偵測與分析 → 遏制根除恢復 → 事件後分析",
+            "遏制 → 準備 → 分析 → 恢復",
+            "事件後分析 → 偵測 → 準備 → 遏制",
+            "恢復 → 偵測 → 準備 → 分析"
+          ],
+          "answer": 0,
+          "explain": "NIST SP 800-61 四階段：準備、偵測與分析、遏制／根除／恢復、事件後分析。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "準備 → 偵測與分析 → 遏制根除恢復 → 事件後分析",
+            "why": "NIST SP 800-61 四階段：準備、偵測與分析、遏制／根除／恢復、事件後分析。",
+            "whyNot": "其他選項次序錯亂，唔符合官方流程。",
+            "keyword": "NIST SP 800-61 phases",
+            "memory": "備、測、遏、學——四步記實。"
+          },
+          "hint": "題眼：NIST SP 800-61 phases"
+        },
+        {
+          "id": "ccnacyber-q14",
+          "q": "（自創練習題）鑑證收集證據時，邊樣應該最優先？",
+          "options": [
+            "記憶體等易失數據",
+            "硬碟完整映像",
+            "打印出嚟嘅報告",
+            "備份磁帶"
+          ],
+          "answer": 0,
+          "explain": "易失數據（記憶體、網絡連線）關機即失，按易失程度次序優先收集。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "記憶體等易失數據",
+            "why": "易失數據（記憶體、網絡連線）關機即失，按易失程度次序優先收集。",
+            "whyNot": "硬碟映像重要但較穩定；報告同磁帶唔會即刻消失。",
+            "keyword": "order of volatility / volatile data first",
+            "memory": "越易消失，越先收集。"
+          },
+          "hint": "題眼：order of volatility / volatile data first"
+        },
+        {
+          "id": "ccnacyber-q15",
+          "q": "（自創練習題）邊啲屬於受保護數據？（揀兩項）",
+          "options": [
+            "PII 個人可識別資訊",
+            "PHI 受保護健康資訊",
+            "公開天氣預報",
+            "公司公開地址"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "PII 同 PHI 係考綱明列受保護數據，仲有 PSI 同知識產權。",
+          "errorType": "concept",
+          "explanationLayers": {
+            "answer": "PII 個人可識別資訊、PHI 受保護健康資訊",
+            "why": "PII 同 PHI 係考綱明列受保護數據，仲有 PSI 同知識產權。",
+            "whyNot": "公開資訊唔屬於受保護數據。",
+            "keyword": "protected data: PII / PHI",
+            "memory": "PII、PHI、PSI、IP——四類要保護。"
+          },
+          "hint": "題眼：protected data: PII / PHI",
+          "type": "multi"
+        }
+      ],
+      "cards": [
+        {
+          "front": "NIST SP 800-61 四階段？",
+          "back": "準備、偵測與分析、遏制根除恢復、事件後分析"
+        },
+        {
+          "front": "證據收集次序原則？",
+          "back": "易失數據優先（order of volatility）"
+        },
+        {
+          "front": "SOC 指標有邊啲？",
+          "back": "偵測、遏制、回應、控制時間"
+        }
+      ],
+      "tabs": {
+        "theory": {
+          "keyPoints": [
+            "管理概念：資產管理、配置管理、流動裝置管理 (MDM)、修補管理、弱點管理，係 SOC 日常根基。",
+            "NIST SP 800-61 事件處理：準備 → 偵測與分析 → 遏制、根除與恢復 → 事件後分析（經驗教訓），並對應各持份者角色。",
+            "NIST SP 800-86 鑑證概念：證據收集次序（易失數據優先）、數據完整性、數據保存、易失數據收集。",
+            "網絡剖析（總吞吐量、會話時長、使用埠、關鍵資產位址空間）同伺服器剖析（聆聽埠、登入用戶、執行程序、任務、應用）建立正常基線；受保護數據包括 PII、PSI、PHI、知識產權；Cyber Kill Chain 同 Diamond Model 分類入侵；SOC 指標包括偵測／遏制／回應／控制時間。"
+          ],
+          "officialExcerpts": [
+            {
+              "quote": "Security Policies and Procedures",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf",
+              "note": "官方範疇名稱短引；詳情以官方考綱 PDF 為準。"
+            }
+          ],
+          "redLines": [
+            {
+              "item": "考試時長",
+              "limit": "120 分鐘（官方考試頁）"
+            },
+            {
+              "item": "範疇權重",
+              "limit": "15%（官方 v1.2 考綱）"
+            }
+          ],
+          "diagram": {
+            "title": "安全政策與程序 (Security Policies and Procedures) 關係圖",
+            "nodes": [
+              {
+                "label": "Asset Management",
+                "detail": "資產管理"
+              },
+              {
+                "label": "Patch Management",
+                "detail": "修補管理"
+              },
+              {
+                "label": "Vulnerability Management",
+                "detail": "弱點管理"
+              },
+              {
+                "label": "Incident Response Plan",
+                "detail": "事件回應計劃"
+              }
+            ]
+          },
+          "vocab": [
+            {
+              "en": "Asset Management",
+              "zh": "資產管理",
+              "example": ""
+            },
+            {
+              "en": "Patch Management",
+              "zh": "修補管理",
+              "example": ""
+            },
+            {
+              "en": "Vulnerability Management",
+              "zh": "弱點管理",
+              "example": ""
+            },
+            {
+              "en": "Incident Response Plan",
+              "zh": "事件回應計劃",
+              "example": ""
+            },
+            {
+              "en": "Containment, Eradication, Recovery",
+              "zh": "遏制／根除／恢復",
+              "example": ""
+            },
+            {
+              "en": "Volatile Data",
+              "zh": "易失數據",
+              "example": ""
+            },
+            {
+              "en": "PII",
+              "zh": "個人可識別資訊",
+              "example": ""
+            },
+            {
+              "en": "Network Profiling",
+              "zh": "網絡剖析",
+              "example": ""
+            }
+          ]
+        },
+        "video": {
+          "chapters": [
+            {
+              "title": "官方考綱對應範疇：Security Policies and Procedures",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf"
+            }
+          ],
+          "speedPlan": [
+            "1.25x 快速掃概念",
+            "1x 跟做 Lab 段落",
+            "難段 0.75x 重聽並做筆記"
+          ],
+          "mustCatch": [
+            "管理概念：資產管理、配置管理、流動裝置管理 (MDM)、修補管理、弱點管理，係 SOC 日常根基。",
+            "NIST SP 800-61 事件處理：準備 → 偵測與分析 → 遏制、根除與恢復 → 事件後分析（經驗教訓），並對應各持份者角色。",
+            "NIST SP 800-86 鑑證概念：證據收集次序（易失數據優先）、數據完整性、數據保存、易失數據收集。"
+          ],
+          "searchKeywords": [
+            "NIST SP 800-61 incident handling phases",
+            "order of volatility forensics"
+          ],
+          "sandbox": {
+            "title": "官方考試頁（Prepare for your exam）",
+            "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnacbr.html",
+            "note": "官方備考選項入口；Lab 只喺自己授權嘅練習環境做，唔好掃描或攻擊任何第三方系統。"
+          }
+        },
+        "lab": {
+          "steps": [
+            "為自己練習環境列資產清單：裝置、用途、負責人、修補狀態。",
+            "寫一頁事件回應聯絡表（假設情境）：邊個決定隔離、邊個通知管理層。",
+            "記錄一部練習伺服器嘅聆聽埠同執行程序，作為伺服器剖析基線。"
+          ],
+          "commands": [
+            {
+              "cmd": "ss -tlnp",
+              "note": "列出聆聽埠（伺服器剖析）"
+            },
+            {
+              "cmd": "last -n 10",
+              "note": "睇最近登入記錄"
+            },
+            {
+              "cmd": "uptime",
+              "note": "睇運行時間，輔助判斷有冇異常重啟"
+            }
+          ],
+          "checkpoints": [
+            {
+              "expect": "完成步驟後能講出每步目的同預期輸出，唔係照抄；只喺自己授權環境練習。"
+            }
+          ],
+          "blindTyping": {
+            "target": "ss -tlnp",
+            "hint": "先睇一次指令結構，再遮住盲打核對。"
+          },
+          "spotError": {
+            "prompt": "邊句講法有錯？",
+            "options": [
+              "易失數據要優先收集",
+              "事件後分析總結經驗教訓",
+              "修補管理唔屬於安全程序",
+              "PII 係受保護數據"
+            ],
+            "answer": 2,
+            "explain": "修補管理係考綱明列嘅管理概念之一。"
+          }
+        },
+        "hkCase": {
+          "cases": [
+            {
+              "scenario": "香港安老院舍系統有住客健康資料，屬邊類受保護數據？",
+              "need": "PHI（受保護健康資訊），同時涉及 PII，要嚴格存取控制。"
+            },
+            {
+              "scenario": "中小企出事後老闆問點解咁耐先發現。",
+              "need": "用 SOC 指標（偵測時間等）量化同改善監控。"
+            }
+          ],
+          "translationTable": [
+            {
+              "need": "出事點處理嘅計劃",
+              "keywords": "incident response plan",
+              "answer": "NIST SP 800-61"
+            },
+            {
+              "need": "先收集邊啲證據",
+              "keywords": "order of volatility",
+              "answer": "易失數據優先"
+            },
+            {
+              "need": "幾耐先發現入侵",
+              "keywords": "time to detect",
+              "answer": "SOC 指標"
+            }
+          ]
+        },
+        "quiz": {
+          "questions": []
+        }
+      }
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "ccna-cybersecurity-demo-mock-1",
+      "title": "模擬考卷一（全範疇）",
+      "count": 15,
+      "minutes": 0,
+      "noReturn": false
+    },
+    {
+      "id": "ccna-cybersecurity-demo-mock-2",
+      "title": "模擬考卷二（不可返回區段練習）",
+      "count": 15,
+      "minutes": 0,
+      "noReturn": true
+    },
+    {
+      "id": "ccna-cybersecurity-demo-mock-3",
+      "title": "模擬考卷三（衝刺快測）",
+      "count": 5,
+      "minutes": 0,
+      "noReturn": false
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "200-201 CCNACBR 時長同語言？",
+      "back": "120 分鐘、English（官方考試頁）",
+      "moduleId": "security-concepts"
+    },
+    {
+      "front": "邊個範疇權重最高？",
+      "back": "Security Monitoring 25%",
+      "moduleId": "security-monitoring"
+    }
+  ]
+}

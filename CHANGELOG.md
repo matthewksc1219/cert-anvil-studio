@@ -1,4 +1,7 @@
 # Changelog
+## v1.3.0（2026-12-30）
+- 每週擴充第二批：新增 Cisco CCNA Cybersecurity 範本包（`ccna-cybersecurity-demo`，總數 14 包），按 Academy Format：工具箱（心法/速算紅線表/排錯反射表/官方資源）、5 模塊對應官方五範疇（每模塊五分頁、8 個英文單字、零跳步 Lab 指令、香港案例轉譯）、15 條自創練習題（單選/多選/Yes-No/情境/排序，全部五層詳解）、3 套模擬考、17 張翻卡。
+- 官方核實（2026-12-30，Cisco 官方考試頁＋v1.2 考綱 PDF）：路線圖原稱 CyberOps Associate，官方現行名稱 CCNA Cybersecurity，考試 200-201 CCNACBR v1.2、120 分鐘、英文、考試費 US$300 或 Learning Credits、五範疇權重 20/25/20/20/15%；題數同合格分官方頁未公布，如實標未核實唔估數字。官方考試目錄加入 CCNA Cybersecurity 條目。
 ## v1.2.0（2026-12-23）
 - 每週擴充第一批：新增 Microsoft AZ-104 Azure Administrator 範本包（`az104-demo`，總數 13 包），按 Academy Format：工具箱（心法/速算紅線表/排錯反射表/官方資源）、5 模塊對應官方五範疇（每模塊五分頁、8 個英文單字、零跳步 Lab 指令、香港案例轉譯）、15 條自創練習題（單選/多選/Yes-No/情境/排序，全部五層詳解）、3 套模擬考、17 張翻卡。
 - 官方核實（2026-12-23，Microsoft Learn Study Guide）：考綱 2026-04-17 版五範疇權重 20–25/15–20/20–25/15–20/10–15%、合格 700 或以上、Associate 認證每年免費線上評估續期、官方免費 Practice Assessment；時長/題數/語言清單/交付官方 Study Guide 未列，如實標未核實唔估數字。官方考試目錄加入 AZ-104 條目。

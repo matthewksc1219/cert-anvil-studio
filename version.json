@@ -1,10 +1,10 @@
 {
-  "version": "1.2.0",
-  "released": "2026-12-23",
+  "version": "1.3.0",
+  "released": "2026-12-30",
   "url": "https://github.com/matthewksc1219/cert-anvil-studio",
   "notes": {
-    "zh-Hant": "新增 Microsoft AZ-104 Azure Administrator 範本包（5 模塊、15 題五層詳解、17 張翻卡）同官方考試目錄條目。",
-    "zh-Hans": "新增 Microsoft AZ-104 Azure Administrator 模板包（5 模块、15 题五层详解、17 张翻卡）和官方考试目录条目。",
-    "en": "Adds the Microsoft AZ-104 Azure Administrator template pack (5 modules, 15 questions with five-layer explanations, 17 flashcards) and its official catalog entry."
+    "zh-Hant": "新增 Cisco CCNA Cybersecurity（200-201 CCNACBR v1.2）範本包（5 模塊、15 題五層詳解、17 張翻卡）同官方考試目錄條目；官方核實 120 分鐘、英文、五範疇權重，題數同合格分官方未公布如實標示。",
+    "zh-Hans": "新增 Cisco CCNA Cybersecurity（200-201 CCNACBR v1.2）模板包（5 模块、15 题五层详解、17 张翻卡）和官方考试目录条目；官方核实 120 分钟、英文、五范畴权重，题数和合格分官方未公布如实标示。",
+    "en": "Adds the Cisco CCNA Cybersecurity (200-201 CCNACBR v1.2) template pack (5 modules, 15 questions with five-layer explanations, 17 flashcards) and its official catalog entry; officially verified 120 minutes, English, five domain weights, with question count and passing score honestly marked as unpublished."
   }
 }
