@@ -133,6 +133,16 @@ const pd=paceBarData();T('pacebar completion 0-100', pd.completion>=0&&pd.comple
 T('catalog 15 entries', OFFICIAL_CATALOG.length===15);
 T('all packs validate', BUILTIN_PACKS.every(p=>validatePack(p).length===0));
 // guess provider
+// v1.5 labs zone
+S.packId='az802-demo';T('labs az802 resources>=6', LAB_RESOURCES['az802-demo'].length>=6);
+T('labs cmd az802>=10 ccna>=10', CMD_TASKS['az802-demo'].length>=10&&CMD_TASKS['ccna-demo'].length>=10);
+T('labs trouble>=6 azure>=4', Object.values(TROUBLE_SIMS).flat().length>=6&&AZURE_SIMS.length>=4);
+T('labs other pack empty', labTotals().total>0);S.packId='az104-demo';T('labs az104 coming soon total 0', labTotals().total===0);S.packId='az802-demo';
+T('checkCmd powershell', checkCmd(CMD_TASKS['az802-demo'][0],'Get-ADUser -Filter *')&&!checkCmd(CMD_TASKS['az802-demo'][0],'rm -rf /'));
+T('checkCmd ios abbrev', checkCmd(CMD_TASKS['ccna-demo'][0],'sh ip int br'));
+const sc=subnetCalc('192.168.1.130',26);T('subnet /26', sc.network==='192.168.1.128'&&sc.broadcast==='192.168.1.191'&&sc.mask==='255.255.255.192'&&sc.hosts===62);
+T('lab mastery ratio null other module', (()=>{S.packId='az104-demo';const r=labModuleRatio('x');S.packId='az802-demo';return r===null})());
+prog().labsDone['cmd-az-1']=true;T('lab ratio counts done', labModuleRatio('adds')>0);
 T('guess groq key', guessProvider('gsk_abc')==='groq');
 T('guess anthropic key', guessProvider('sk-ant-abc')==='anthropic');
 console.log(`NODE ${ok} passed, ${fail} failed`);process.exit(fail?1:0);
@@ -143,6 +153,11 @@ if r.returncode != 0:
     print(r.stderr[-2000:])
 check("node engine logic tests", r.returncode == 0)
 
+# 5b. v1.5 實操專區標記
+for marker in ["view-labs", "renderLabs", "LAB_RESOURCES", "CMD_TASKS", "TROUBLE_SIMS", "AZURE_SIMS", "subnetCalc", "tabLabs"]:
+    check(f"labs marker: {marker}", marker in HTML)
+check("labs verified date present", HTML.count("2026-12-30") >= 3)
+
 # 6. 整合介面存在
 for marker in ["certanvil:load-pack", "certanvil:get-progress", "certanvil:handoff-pack", 'URLSearchParams']:
     check(f"integration: {marker}", marker in HTML)
@@ -152,7 +167,7 @@ manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"
 check("manifest icons 192+512", {i["sizes"] for i in manifest["icons"]} >= {"192x192", "512x512"})
 check("sw.js exists", (ROOT / "sw.js").exists())
 for f in ["assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png", "docs/TEMPLATE_PACK_SCHEMA.md",
-          "docs/INTEGRATION.md", "docs/PRODUCT_COMPARISON.md", "docs/ACADEMY_FORMAT.md", "docs/EXAM_ROADMAP.md", "README.md", "CHANGELOG.md", "LICENSE",
+          "docs/INTEGRATION.md", "docs/PRODUCT_COMPARISON.md", "docs/ACADEMY_FORMAT.md", "docs/EXAM_ROADMAP.md", "docs/LAB_RESOURCES.md", "README.md", "CHANGELOG.md", "LICENSE",
           ".github/workflows/build.yml", "scripts/automate.py"]:
     check(f"file {f}", (ROOT / f).exists())
 

@@ -1,10 +1,10 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "released": "2026-12-30",
   "url": "https://github.com/matthewksc1219/cert-anvil-studio",
   "notes": {
-    "zh-Hant": "全真模擬考場加強：AZ-802／CCNA／Security+ 三包各擴至 60 條自創練習題（五題型混合、五層詳解、按範疇分佈）；全屏專注考場（唔即時俾答案、交卷先出分）；成績報告加範疇強弱、錯因、準備度參考同弱點跳科技台精讀；歷次模擬走勢存本機。",
-    "zh-Hans": "全真模拟考场加强：AZ-802／CCNA／Security+ 三包各扩至 60 条自创练习题（五题型混合、五层详解、按范畴分布）；全屏专注考场（不即时给答案、交卷才出分）；成绩报告加范畴强弱、错因、准备度参考和弱点跳科技台精读；历次模拟走势存本机。",
-    "en": "Mock exam hall upgrade: AZ-802/CCNA/Security+ packs expanded to 60 original questions each (five types, five-layer explanations, blueprint spread); full-screen focus exam mode with marking on submission; domain/error/readiness report with weakness links to tech-channel intensive episodes; mock history trend stored on device."
+    "zh-Hant": "實操模擬專區（E 專區）：AZ-802／CCNA／Security+ 三包加入官方免費實操資源目錄（2026-12-30 逐個核實，帳戶綁卡如實標示）同自家模擬器——PowerShell／Cisco IOS 指令各 12 任務、7 個排錯情境、子網計算練習、4 個雲端主控台模擬任務；完成計入掌握度，做完可跳 3 題快測。其餘包整理中。",
+    "zh-Hans": "实操模拟专区（E 专区）：AZ-802／CCNA／Security+ 三包加入官方免费实操资源目录（2026-12-30 逐个核实，帐户绑卡如实标示）同自家模拟器——PowerShell／Cisco IOS 指令各 12 任务、7 个排错情境、子网计算练习、4 个云端主控台模拟任务；完成计入掌握度，做完可跳 3 题快测。其余包整理中。",
+    "en": "Hands-on lab zone (Zone E): AZ-802/CCNA/Security+ packs gain a verified official free lab resource directory (checked 2026-12-30, account/card requirements labelled) plus built-in simulators — 12 PowerShell and 12 Cisco IOS command tasks, 7 troubleshooting scenarios, subnet practice, and 4 cloud console simulation tasks. Completion counts toward mastery with a 3-question quick test. Other packs are in preparation."
   }
 }

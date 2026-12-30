@@ -3,7 +3,7 @@
 import hashlib, json, pathlib, subprocess, sys, zipfile, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 NAME = f"cert-anvil-studio-v{VERSION}"
 
 def main():
@@ -17,7 +17,7 @@ def main():
     include = ["index.html", "README.md", "CHANGELOG.md", "LICENSE", "manifest.webmanifest",
                "sw.js", "template-pack.schema.json", "assets/icon.svg", "assets/icon-192.png",
                "assets/icon-512.png", "docs/TEMPLATE_PACK_SCHEMA.md", "docs/INTEGRATION.md",
-               "docs/PRODUCT_COMPARISON.md", "docs/ACADEMY_FORMAT.md", "docs/EXAM_ROADMAP.md", "docs/TECH_CHANNEL_SYNERGY.md",
+               "docs/PRODUCT_COMPARISON.md", "docs/ACADEMY_FORMAT.md", "docs/EXAM_ROADMAP.md", "docs/TECH_CHANNEL_SYNERGY.md", "docs/LAB_RESOURCES.md",
                "samples/ccna-demo.pack.json", "samples/az802-demo.pack.json",
                "samples/azure-ai-demo.pack.json", "samples/az900-demo.pack.json", "samples/az104-demo.pack.json", "samples/ccna-cybersecurity-demo.pack.json",
                "samples/aws-aif-demo.pack.json", "samples/aws-clf-demo.pack.json",

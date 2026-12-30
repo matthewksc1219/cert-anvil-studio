@@ -1,4 +1,9 @@
 # Changelog
+## v1.5.0（2026-12-30）
+- 實操模擬專區（E 專區，Kenny 批准）：AZ-802／CCNA／Security+ 三包先行，其餘包架構預留誠實標「整理中」。
+- 官方／可信免費實操資源目錄：AZ-802 6 項（Microsoft Learn、Study Guide、Practice Assessment 清單、Evaluation Center 180 日評估版、Hyper-V 文件、Azure 免費帳戶成本守門明示要綁卡唔推介開戶）、CCNA 5 項（Packet Tracer、NetAcad 下載、DevNet Sandbox、CML-Free、Learning Network 練習）、Security+ 6 項（TryHackMe 免費房間／Pre Security／SOC Level 1、LetsDefend Basic、BTLO、CompTIA 官方練習題）；2026-12-30 逐個核實官方頁，免費範圍／帳戶／綁卡如實標示，查唔到寫未核實（清單見 docs/LAB_RESOURCES.md）。按模塊對應、白話用途、預計時間、做完勾選。
+- 自家瀏覽器內模擬器（原創、iPad／手機、鍵盤可操作）：PowerShell 同 Cisco IOS 指令各 12 任務（打啱過關、錯有提示、可睇答案重做）、7 個排錯情境逐步診斷、子網計算隨機練習計分、4 個雲端主控台模擬任務（標明模擬唔係真 Azure）。
+- 實操完成計入模塊掌握度（題庫 60%＋模塊完成 25%＋實操 15%，冇實操模塊維持 70/30），做完可跳 3 題快測；一般模式大字大掣、進階模式齊全核實細節，三語齊全。
 ## v1.4.0（2026-12-30）
 - 全真模擬考場加強第二批（Kenny 批准）：AZ-802 新增 40 題、CCNA 新增 47 題、Security+ 新增 52 題，三包各達 60 條自創練習題（現有題保留，五題型混合、全部五層詳解、按官方範疇權重分佈，嚴禁 exam dumps）。模擬考卷升至 30／30／10 題。
 - 考場模式：全屏專注介面（隱藏導航＋嘗試瀏覽器全屏）、倒數計時、唔即時俾答案、交卷先出分；標記／回顧／不可返回區段保留，手機版面唔逼。
